@@ -291,6 +291,11 @@ export type SystemLanguage = {
                 NoActiveTranslationsSelected: string;
                 Translations: string;
                 StickyToggleInfo: string;
+                ResourceTabs: string;
+                Tafsir: string;
+                TafsirComingSoon: string;
+                Hadith: string;
+                HadithLoadError: string;
               };
               VerseTransliterations: {
                 NoTransliterationAvailable: string;

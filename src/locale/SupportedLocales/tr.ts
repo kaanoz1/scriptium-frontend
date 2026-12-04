@@ -394,7 +394,12 @@ export const tr: SystemLanguage = {
                 NoActiveTranslationsSelected: "Bir çeviri seçmediniz.",
                 StickyToggleInfo:
                   "Sayfayı kaydırırken bu tablonun ekranda sabit kalması için bu ayarı açın.",
-                Translations: "Çeviri",
+                Translations: "Çeviriler",
+                ResourceTabs: "Ayet kaynakları",
+                Tafsir: "Tefsir",
+                TafsirComingSoon: "Tefsir yakında eklenecek.",
+                Hadith: "Hadis",
+                HadithLoadError: "Bu ayeti alıntılayan hadisler yüklenemedi.",
               },
             },
           },
