@@ -1,5 +1,7 @@
 import { HadithMessages } from "@/locale/SupportedLocales/Hadith/types";
 import { JarhTadilMessages } from "@/locale/SupportedLocales/JarhTadil/types";
+import { StatisticsMessages } from "@/locale/SupportedLocales/Statistics/types";
+import { DevelopersMessages } from "@/locale/SupportedLocales/Developers/types";
 
 // TODO: Will be extended.
 
@@ -114,6 +116,7 @@ export type SystemLanguage = {
     };
   };
   Pages: {
+    Statistics: StatisticsMessages;
     Home: {
       HeroSubtitle: string;
       Eyebrow: string;
@@ -352,6 +355,13 @@ export type SystemLanguage = {
               Occurrences: string;
               SearchPlaceholder: string;
             };
+            Sort: {
+              Label: string;
+              Occurrences: string;
+              Alphabetical: string;
+              Ascending: string;
+              Descending: string;
+            };
           };
         };
       };
@@ -424,9 +434,22 @@ export type SystemLanguage = {
         Title: string;
         Description: string;
       };
-      DataSuppliers: {
+      DataSources: {
         Title: string;
         Description: string;
+        Groups: {
+          Quran: string;
+          Hadith: string;
+        };
+        Datasets: {
+          QuranText: { Title: string; Description: string };
+          QuranTranslations: { Title: string; Description: string };
+          QuranTransliteration: { Title: string; Description: string };
+          QuranWordsAndRoots: { Title: string; Description: string };
+          ChapterMeanings: { Title: string; Description: string };
+          HadithCorpus: { Title: string; Description: string };
+          JarhTadil: { Title: string; Description: string };
+        };
       };
       Contact: {
         Title: string;
@@ -444,6 +467,7 @@ export type SystemLanguage = {
         Description: string;
       };
     };
+    Developers: DevelopersMessages;
   };
   Terms: {
     General: {

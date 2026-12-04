@@ -259,5 +259,8 @@ export const trHadith: HadithMessages = {
     None: "Külliyatta bu ayeti alıntılayan hadis yok.",
     CitingThisVerse: "Bu ayeti alıntılayan hadisler ({count})",
     SeeAll: "Tümünü gör",
+    ArabicOnly: "Yalnızca Arapça",
+    ArabicOnlyHint:
+      "Bu atıflar yalnızca Arapça hadis külliyatından gelir. Rivayetler orijinal Arapça metinleriyle gösterilir; tercümeleri henüz mevcut değildir.",
   },
 };

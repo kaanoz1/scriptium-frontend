@@ -1,5 +1,7 @@
 import { trHadith } from "@/locale/SupportedLocales/Hadith/tr";
 import { trJarhTadil } from "@/locale/SupportedLocales/JarhTadil/tr";
+import { trStatistics } from "@/locale/SupportedLocales/Statistics/tr";
+import { trDevelopers } from "@/locale/SupportedLocales/Developers/tr";
 // noinspection GrazieInspectionRunner
 
 import { SystemLanguage } from "@/locale/SystemLanguage";
@@ -113,6 +115,7 @@ export const tr: SystemLanguage = {
     },
   },
   Pages: {
+    Statistics: trStatistics,
     Home: {
       HeroSubtitle: "Evrensel teoloji kütüphanesi.",
       Eyebrow: "Açık teoloji kütüphanesi",
@@ -404,6 +407,13 @@ export const tr: SystemLanguage = {
               Header: "Kökler",
               Description: "",
             },
+            Sort: {
+              Label: "Sırala",
+              Occurrences: "Tekrar sayısı",
+              Alphabetical: "Alfabetik",
+              Ascending: "Artan",
+              Descending: "Azalan",
+            },
           },
           Messages: {
             HighOccurrencesWarningTitle: "Çok fazla tekrar",
@@ -543,10 +553,51 @@ export const tr: SystemLanguage = {
         Description:
           "Scriptium şu anda Beta aşamasındadır. Zaman zaman tutarsız verilerle veya eksik özelliklerle karşılaşabilirsiniz. Herhangi bir sorun fark ederseniz, lütfen bize bildirin: ",
       },
-      DataSuppliers: {
-        Title: "Veri Sağlayıcıları",
+      DataSources: {
+        Title: "Veri Kaynakları",
         Description:
-          "Scriptium'un İslami metinlerine güç veren kapsamlı Kuran verilerini ve çevirilerini sağladıkları için aşağıdaki platformlara en derin şükranlarımızı sunarız.",
+          "Scriptium'daki her veri kümesi ve nereden geldiği. Çalışmalarını erişilebilir kıldıkları için bu projelere içtenlikle teşekkür ederiz.",
+        Groups: {
+          Quran: "Kur'an",
+          Hadith: "Hadis ve Raviler",
+        },
+        Datasets: {
+          QuranText: {
+            Title: "Kur'an metni",
+            Description:
+              "Altı varyantta Arapça metin: Osmanî, sade ve bunların minimal/düz/temiz baskıları.",
+          },
+          QuranTranslations: {
+            Title: "Kur'an mealleri",
+            Description:
+              "Mütercimleriyle birlikte meal baskıları.",
+          },
+          QuranTransliteration: {
+            Title: "Transliterasyon",
+            Description:
+              "Her ayetin Latin harfleriyle okunuşu.",
+          },
+          QuranWordsAndRoots: {
+            Title: "Kelimeler ve kökler",
+            Description:
+              "Kelime kelime ayrıştırma ve her kelimenin Arapça kökü.",
+          },
+          ChapterMeanings: {
+            Title: "Sure adları ve anlamları",
+            Description:
+              "Scriptium tarafından derlenen sure adları ve anlamları.",
+          },
+          HadithCorpus: {
+            Title: "Hadis külliyatı",
+            Description:
+              "Kitaplar, rivayetler, senedler, hükümler, konular ve Kur'an alıntıları; yalnızca Arapça.",
+          },
+          JarhTadil: {
+            Title: "Cerh ve ta'dil",
+            Description:
+              "Ravi biyografileri ve münekkitlerin onlar hakkındaki sözleri; yalnızca Arapça.",
+          },
+        },
       },
       Contact: {
         Title: "İletişim",
@@ -567,6 +618,7 @@ export const tr: SystemLanguage = {
           "Bağış ve destek seçenekleri şu anda devre dışıdır, ancak bizi destekleme isteğinizi takdir ediyoruz!",
       },
     },
+    Developers: trDevelopers,
   },
   Terms: {
     General: {

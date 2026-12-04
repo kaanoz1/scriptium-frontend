@@ -315,5 +315,8 @@ export const enHadith = {
     None: "No hadith in the corpus quotes this verse.",
     CitingThisVerse: "Hadith citing this verse ({count})",
     SeeAll: "See all",
+    ArabicOnly: "Arabic only",
+    ArabicOnlyHint:
+      "These references come from the Arabic-only hadith corpus. The narrations are shown in their original Arabic; translations are not available yet.",
   },
 } as const;

@@ -1,5 +1,7 @@
 import { enHadith } from "@/locale/SupportedLocales/Hadith/en";
 import { enJarhTadil } from "@/locale/SupportedLocales/JarhTadil/en";
+import { enStatistics } from "@/locale/SupportedLocales/Statistics/en";
+import { enDevelopers } from "@/locale/SupportedLocales/Developers/en";
 import { SystemLanguage } from "@/locale/SystemLanguage";
 
 export const en: SystemLanguage = {
@@ -108,6 +110,7 @@ export const en: SystemLanguage = {
     },
   },
   Pages: {
+    Statistics: enStatistics,
     Home: {
       HeroSubtitle: "Theology library.",
       Eyebrow: "Open theology library",
@@ -406,6 +409,13 @@ export const en: SystemLanguage = {
               Header: "Roots of Qur'an",
               Description: "",
             },
+            Sort: {
+              Label: "Sort by",
+              Occurrences: "Occurrences",
+              Alphabetical: "Alphabetical",
+              Ascending: "Ascending",
+              Descending: "Descending",
+            },
           },
           Messages: {
             HighOccurrencesWarningTitle: "High number of occurrences",
@@ -545,10 +555,51 @@ export const en: SystemLanguage = {
         Description:
           "Scriptium is currently in Beta. You may occasionally encounter incoherent data or incomplete features. If you spot any issues, please help us by reporting them to ",
       },
-      DataSuppliers: {
-        Title: "Data Suppliers",
+      DataSources: {
+        Title: "Data Sources",
         Description:
-          "We extend our deepest gratitude to the following platforms for providing the comprehensive Quranic data and translations that power Scriptium's Islamic texts.",
+          "Every dataset on Scriptium and where it comes from. We are deeply grateful to these projects for making their work available.",
+        Groups: {
+          Quran: "Qur'an",
+          Hadith: "Hadith & Narrators",
+        },
+        Datasets: {
+          QuranText: {
+            Title: "Qur'an text",
+            Description:
+              "Arabic text in six variants: Uthmani, simple and their minimal/plain/clean editions.",
+          },
+          QuranTranslations: {
+            Title: "Qur'an translations",
+            Description:
+              "Translation editions with their translators.",
+          },
+          QuranTransliteration: {
+            Title: "Transliteration",
+            Description:
+              "Latin-script reading of every verse.",
+          },
+          QuranWordsAndRoots: {
+            Title: "Words and roots",
+            Description:
+              "Word-by-word segmentation and the Arabic root of each word.",
+          },
+          ChapterMeanings: {
+            Title: "Chapter names and meanings",
+            Description:
+              "Surah names and their meanings, compiled by Scriptium.",
+          },
+          HadithCorpus: {
+            Title: "Hadith corpus",
+            Description:
+              "Books, narrations, chains of transmission, grades, topics and Qur'an quotations, in Arabic only.",
+          },
+          JarhTadil: {
+            Title: "Jarh wa ta'dil",
+            Description:
+              "Narrator biographies and the critics' statements about them, in Arabic only.",
+          },
+        },
       },
       Contact: {
         Title: "Contact Us",
@@ -568,6 +619,7 @@ export const en: SystemLanguage = {
           "Funding options are currently disabled, but we appreciate your willingness to support us!",
       },
     },
+    Developers: enDevelopers,
   },
   Terms: {
     General: {
