@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { THadithListItem, TPaged } from "@/dto/Islam/Hadith/ArabicOnly";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { TSerializedResponse } from "@/util/types/SerializedResponse";
-import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
 
 export const VERSE_HADITH_PAGE_SIZE = 10;
 
@@ -81,7 +80,6 @@ export const useVerseHadiths = (chapter: number, verse: number): VerseHadiths =>
   // Responses for a verse that is no longer on screen are dropped.
   const activeKey = useRef(key);
 
-  useEffect(() => HadithViewPreferences.getInstance().hydrate(), []);
 
   useEffect(() => {
     activeKey.current = key;

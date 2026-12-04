@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { THadithListItem, TPaged } from "@/dto/Islam/Hadith/ArabicOnly";
-import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
 import PageShell from "@/components/Page/PageShell";
 import PageHeader from "@/components/Page/PageHeader";
 import LoadingLink from "@/components/LoadingLink";
@@ -16,7 +15,6 @@ type Props = { chapter: number; verse: number; hadiths: TPaged<THadithListItem> 
 const Client: React.FC<Props> = ({ chapter, verse, hadiths }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith.Quran");
-  useEffect(() => HadithViewPreferences.getInstance().hydrate(), []);
   return (
     <PageShell size="lg">
       <HadithBreadcrumbs items={[{ label: `${chapter}:${verse}` }]} />

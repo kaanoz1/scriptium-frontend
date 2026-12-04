@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { LuSettings2 } from "react-icons/lu";
@@ -27,7 +27,6 @@ const SettingsButton: React.FC<Props> = observer(({ showToggles = true, showTree
   const prefs = HadithViewPreferences.getInstance();
   const fontPrefs = ArabicFontPreferences.getInstance();
 
-  useEffect(() => prefs.hydrate(), [prefs]);
 
   type Toggle = {
     key: "ShowIsnad" | "ShowIsnadTree" | "HighlightNarrators" | "HighlightQuran";

@@ -16,6 +16,8 @@ export class QuranViewPreferences {
     public static MAX_FONT_SIZE: number = 108;
     public static MIN_FONT_SIZE: number = 8;
 
+    private _hydrated: boolean = false;
+
     public readonly TranslationPreferences: QuranTranslationPreferences = QuranTranslationPreferences.getInstance();
 
     public static getInstance(): QuranViewPreferences {
@@ -30,7 +32,10 @@ export class QuranViewPreferences {
     }
 
     public hydrate() {
+        // A second call would register a second autorun.
+        if (this._hydrated) return;
         if (typeof window !== "undefined") {
+            this._hydrated = true;
             const savedData = localStorage.getItem("quran_view_prefs");
             if (savedData) {
                 try {

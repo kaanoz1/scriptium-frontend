@@ -5,6 +5,7 @@ import {autorun, makeAutoObservable} from "mobx";
 export class QuranTextVariationPreferences {
     private static _instance: QuranTextVariationPreferences | null = null;
     private _preferredVariations: Array<QuranTextVariations> = [QuranTextVariations.Simple];
+    private _hydrated: boolean = false;
 
     public static getInstance(): QuranTextVariationPreferences {
         if (this._instance === null)
@@ -18,7 +19,10 @@ export class QuranTextVariationPreferences {
     }
 
     public hydrate() {
+        // A second call would register a second autorun.
+        if (this._hydrated) return;
         if (typeof window !== "undefined") {
+            this._hydrated = true;
             const saved = localStorage.getItem("quran_variation_prefs");
             if (saved) {
                 try {

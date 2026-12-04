@@ -30,7 +30,6 @@ const IsnadTree: React.FC<Props> = observer(({ title, description, graph: initia
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
 
   // Children's effects run before the page's: make sure the saved choice is in.
-  useEffect(() => prefs.hydrate(), [prefs]);
 
   const show = prefs.showIsnadTree;
   // Fetch at most once; the request outlives re-renders (its own state

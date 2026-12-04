@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { TBookCategoryWithBooks, THadithListItem, THadithSearchMode, TPaged } from "@/dto/Islam/Hadith/ArabicOnly";
-import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
 import Main from "@/app/[locale]/i/h/ao/search/main";
 
 type Props = {
@@ -15,7 +14,6 @@ type Props = {
 };
 
 const Client: React.FC<Props> = (props) => {
-  useEffect(() => HadithViewPreferences.getInstance().hydrate(), []);
   return <Main {...props} />;
 };
 
