@@ -7,9 +7,12 @@ export class EnvGuard {
 
   private static readonly envMap: Record<string, string | undefined> = {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+    // Not NEXT_PUBLIC_, so it is read at runtime on the server instead of being baked into the build.
+    API_INTERNAL_URL: process.env.API_INTERNAL_URL,
   };
 
   private static readonly publicKeys = ["NEXT_PUBLIC_API_URL"];
+  // Optional, so it is not listed here: without it the server falls back to NEXT_PUBLIC_API_URL.
   private static readonly privateKeys: string[] = [];
 
   public static checkEnv(): void {
@@ -64,7 +67,13 @@ export class EnvGuard {
     return value;
   }
 
+  /**
+   * The browser always uses NEXT_PUBLIC_API_URL. The server prefers API_INTERNAL_URL, because inside
+   * Docker the address the browser uses (e.g. localhost) is not where the backend is.
+   */
   public static get ApiUrl(): string {
+    const isServer = typeof window === "undefined";
+    if (isServer && this.envMap.API_INTERNAL_URL) return this.envMap.API_INTERNAL_URL;
     return this.getValue("NEXT_PUBLIC_API_URL");
   }
 
