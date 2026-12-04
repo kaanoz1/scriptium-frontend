@@ -20,7 +20,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import LoadingLink from "@/components/LoadingLink";
 
 export type Props = {
@@ -36,7 +36,7 @@ const VerseWordTable: React.FC<Props> = observer(({ words }) => {
 
   const [isSticky, setIsSticky] = useState(true);
 
-  const arabicFont = QuranViewPreferences.getInstance().selectedArabicFont;
+  const arabicFont = ArabicFontPreferences.getInstance().font;
 
   return (
     <div

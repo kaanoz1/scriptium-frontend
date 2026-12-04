@@ -20,6 +20,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import {
   QuranTextVariationPreferences,
   QuranTextVariations,
@@ -89,13 +90,14 @@ const ToggleRow: React.FC<ToggleRowProps> = ({
 /** Reading settings dialog, shared by the chapter, verse and root pages. */
 const QuranConfigurationButton: React.FC = observer(() => {
   const viewSettings = QuranViewPreferences.getInstance();
+  const fontSettings = ArabicFontPreferences.getInstance();
   const variationSettings = QuranTextVariationPreferences.getInstance();
   const t = useTranslations(
     "Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.QuranConfigurationButton",
   );
   const locale = useLocale();
 
-  const selectedFont = viewSettings.selectedArabicFont;
+  const selectedFont = fontSettings.font;
 
   return (
     <Dialog>
@@ -208,7 +210,7 @@ const QuranConfigurationButton: React.FC = observer(() => {
                         type="button"
                         role="radio"
                         aria-checked={isSelected}
-                        onClick={() => (viewSettings.selectedArabicFont = font)}
+                        onClick={() => (fontSettings.font = font)}
                         className={cn(
                           "group relative flex min-w-0 flex-col gap-2 rounded-xl border p-3 text-left transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           isSelected

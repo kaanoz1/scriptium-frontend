@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { observer } from "mobx-react-lite";
 import { useLocale, useTranslations } from "next-intl";
 import { ChapterWithVerses } from "@/classes/Islam/Quran/Chapter/WithVerses";
-import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import { instrumentSerif } from "@/fonts";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +23,7 @@ const Header: React.FC<Props> = observer(({ chapter }) => {
   const meaning = chapter.meanings.find(
     (m) => m.language.code === locale,
   )?.text;
-  const selectedFont = QuranViewPreferences.getInstance().selectedArabicFont;
+  const selectedFont = ArabicFontPreferences.getInstance().font;
 
   const showBismillah = chapter.sequence !== 1 && chapter.sequence !== 9;
 

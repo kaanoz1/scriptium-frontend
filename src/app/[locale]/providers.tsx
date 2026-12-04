@@ -6,6 +6,7 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider } from "@/util/components/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
 import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 import { QuranTextVariationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTextVariationPreferences";
@@ -28,6 +29,9 @@ export default function Providers({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    // The font goes first: it reads the font the Qur'an preferences used to store,
+    // which QuranViewPreferences.hydrate() then rewrites without it.
+    ArabicFontPreferences.getInstance().hydrate();
     QuranViewPreferences.getInstance().hydrate();
     QuranTranslationPreferences.getInstance().hydrate();
     QuranTextVariationPreferences.getInstance().hydrate();

@@ -7,6 +7,7 @@ import LoadingLink from "@/components/LoadingLink";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { HadithComplete, HadithSegment } from "@/classes/Islam/Hadith/ArabicOnly/HadithComplete";
 import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import { hijri, rankInfo, TONE_STROKE } from "@/util/Islam/Hadith/Codes";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +27,7 @@ const HadithText: React.FC<Props> = observer(({ hadith }) => {
     <p
       dir="rtl"
       lang="ar"
-      className={cn(prefs.font.className, "text-pretty leading-[2.1] tracking-normal")}
+      className={cn(ArabicFontPreferences.getInstance().font.className, "text-pretty leading-[2.1] tracking-normal")}
       style={{ fontSize: prefs.fontSize }}
     >
       {visible.map((s) => (

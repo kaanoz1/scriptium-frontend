@@ -3,6 +3,7 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
 import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -24,7 +25,7 @@ const ReadingText: React.FC<Props> = observer(({ as: Tag = "p", scale = 1, minSi
   // Not rounded: rounding swallowed most 1px steps of the slider at scale < 1.
   const fontSize = Math.max(minSize, prefs.fontSize * scale);
   return (
-    <Tag dir="rtl" lang="ar" className={cn(prefs.font.className, className)} style={{ fontSize }}>
+    <Tag dir="rtl" lang="ar" className={cn(ArabicFontPreferences.getInstance().font.className, className)} style={{ fontSize }}>
       {children}
     </Tag>
   );

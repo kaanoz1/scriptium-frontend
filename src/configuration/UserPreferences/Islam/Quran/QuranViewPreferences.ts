@@ -1,8 +1,10 @@
 import {autorun, makeAutoObservable} from "mobx";
-import {ARABIC_FONT_INSTANCES} from "@/fonts/Arabic/_index";
 import {QuranTranslationPreferences} from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
-import {ArabicFont} from "@/fonts/Arabic/ArabicFont";
 
+/**
+ * How Qur'an pages are shown (persisted in localStorage).
+ * The Arabic font is shared with hadiths: see ArabicFontPreferences.
+ */
 export class QuranViewPreferences {
     private static _instance: QuranViewPreferences | null = null;
 
@@ -10,11 +12,9 @@ export class QuranViewPreferences {
     private _shouldTransliterationShown: boolean = true;
     private _shouldVerseTextShown: boolean = true;
 
-    private _selectedArabicFont: ArabicFont = ARABIC_FONT_INSTANCES.Amiri;
     private _fontSize: number = 32;
     public static MAX_FONT_SIZE: number = 108;
     public static MIN_FONT_SIZE: number = 8;
-
 
     public readonly TranslationPreferences: QuranTranslationPreferences = QuranTranslationPreferences.getInstance();
 
@@ -39,13 +39,6 @@ export class QuranViewPreferences {
                     this._shouldTranslationShown = parsed._shouldTranslationShown ?? true;
                     this._shouldTransliterationShown = parsed._shouldTransliterationShown ?? true;
                     this._shouldVerseTextShown = parsed._shouldVerseTextShown ?? true;
-
-                    if (parsed._selectedArabicFont?.name) {
-                        const fontEntry = Object.values(ARABIC_FONT_INSTANCES).find(
-                            f => f.name === parsed._selectedArabicFont.name
-                        );
-                        if (fontEntry) this._selectedArabicFont = fontEntry;
-                    }
                 } catch (error) {
                     console.error("Hydration failed", error);
                 }
@@ -57,7 +50,6 @@ export class QuranViewPreferences {
                     _shouldTranslationShown: this._shouldTranslationShown,
                     _shouldTransliterationShown: this._shouldTransliterationShown,
                     _shouldVerseTextShown: this._shouldVerseTextShown,
-                    _selectedArabicFont: { name: this._selectedArabicFont.name }
                 }));
             });
         }
@@ -97,14 +89,6 @@ export class QuranViewPreferences {
 
     public toggleVerseTextShown(): void {
         this.shouldVerseTextShown = !this.shouldVerseTextShown;
-    }
-
-    public get selectedArabicFont(): ArabicFont {
-        return this._selectedArabicFont;
-    }
-
-    public set selectedArabicFont(value: ArabicFont) {
-        this._selectedArabicFont = value;
     }
 
     public get fontSize(): number {

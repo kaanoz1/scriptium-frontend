@@ -11,6 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { ARABIC_FONT_INSTANCES } from "@/fonts/Arabic/_index";
 import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import { cn } from "@/lib/utils";
 
 /** Reading settings: Arabic font, size and annotation toggles. */
@@ -24,6 +25,7 @@ type Props = {
 const SettingsButton: React.FC<Props> = observer(({ showToggles = true, showTreeToggle = false }) => {
   const t = useTranslations("Pages.Islam.Hadith.Settings");
   const prefs = HadithViewPreferences.getInstance();
+  const fontPrefs = ArabicFontPreferences.getInstance();
 
   useEffect(() => prefs.hydrate(), [prefs]);
 
@@ -57,11 +59,11 @@ const SettingsButton: React.FC<Props> = observer(({ showToggles = true, showTree
               <button
                 key={f.name}
                 type="button"
-                onClick={() => (prefs.font = f)}
+                onClick={() => (fontPrefs.font = f)}
                 className={cn(
                   "rounded-lg border px-2 py-1.5 text-lg transition-colors",
                   f.className,
-                  prefs.font.name === f.name ? "border-foreground/40 bg-muted" : "border-border/60 hover:bg-muted/60",
+                  fontPrefs.font.name === f.name ? "border-foreground/40 bg-muted" : "border-border/60 hover:bg-muted/60",
                 )}
               >
                 <span dir="rtl">حدثنا</span>

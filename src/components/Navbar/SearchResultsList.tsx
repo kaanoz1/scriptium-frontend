@@ -19,7 +19,7 @@ import { VerseTranslationWithVerse } from "@/classes/Islam/Quran/VerseTranslatio
 import { RootPlain } from "@/classes/Islam/Quran/Root/Plain";
 import { ChapterComplete } from "@/classes/Islam/Quran/Chapter/Complete";
 import { TranslationSearchAlgorithm } from "@/components/Navbar/classes/TranslationSearchAlgorithm";
-import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import { useLoading } from "@/context/LoadingContext";
 
 type Props = {
@@ -55,7 +55,7 @@ const SearchResultsList: React.FC<Props> = observer(({ state, onNavigate }) => {
   const result = state.result;
 
   const arabicFontClassName =
-    QuranViewPreferences.getInstance().selectedArabicFont.className;
+    ArabicFontPreferences.getInstance().font.className;
 
   const goTo = (path: string) => {
     state.query = "";

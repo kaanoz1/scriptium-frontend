@@ -1,17 +1,17 @@
 import { makeAutoObservable } from "mobx";
-import { ARABIC_FONT_INSTANCES } from "@/fonts/Arabic/_index";
-import { ArabicFont } from "@/fonts/Arabic/ArabicFont";
 
 const STORAGE_KEY = "hadith_view_prefs";
 
-/** Reading preferences for hadith texts (persisted in localStorage). */
+/**
+ * Reading preferences for hadith texts (persisted in localStorage).
+ * The font itself is shared with the Qur'an: see ArabicFontPreferences.
+ */
 export class HadithViewPreferences {
   private static _instance: HadithViewPreferences | null = null;
 
   public static MIN_FONT_SIZE = 16;
   public static MAX_FONT_SIZE = 56;
 
-  private _font: ArabicFont = ARABIC_FONT_INSTANCES.Amiri;
   private _fontSize = 26;
   private _showIsnad = true;
   private _showIsnadTree = true;
@@ -35,8 +35,6 @@ export class HadithViewPreferences {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw);
-      const font = Object.values(ARABIC_FONT_INSTANCES).find((f) => f.name === parsed.font);
-      if (font) this._font = font;
       // Assign the fields, not the setters: a setter persists, and would write
       // the defaults of the fields not read yet back to storage.
       if (typeof parsed.fontSize === "number") this._fontSize = HadithViewPreferences.clampSize(parsed.fontSize);
@@ -56,7 +54,6 @@ export class HadithViewPreferences {
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify({
-          font: this._font.name,
           fontSize: this._fontSize,
           showIsnad: this._showIsnad,
           showIsnadTree: this._showIsnadTree,
@@ -67,14 +64,6 @@ export class HadithViewPreferences {
     } catch {
       // Storage unavailable (private mode): preferences last for this visit.
     }
-  }
-
-  get font() {
-    return this._font;
-  }
-  set font(value: ArabicFont) {
-    this._font = value;
-    this.persist();
   }
 
   get fontSize() {

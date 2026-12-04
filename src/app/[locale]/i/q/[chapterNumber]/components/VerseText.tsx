@@ -8,6 +8,7 @@ import {
   QuranTextVariations,
 } from "@/configuration/UserPreferences/Islam/Quran/QuranTextVariationPreferences";
 import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 
 type Props = {
   verse: VersePlain;
@@ -20,7 +21,7 @@ const VerseText: React.FC<Props> = observer(({ verse }) => {
   const preferences = variationPreferences.preferredVariations;
   const length = preferences.length;
 
-  const selectedFont = viewPreferences.selectedArabicFont;
+  const selectedFont = ArabicFontPreferences.getInstance().font;
   const fontSize = viewPreferences.fontSize;
 
   return (

@@ -5,7 +5,7 @@ import { motion, Variants } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { ChapterWithVerseCount } from "@/classes/Islam/Quran/Chapter/WithVerseCount";
-import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import LoadingLink from "@/components/LoadingLink";
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
 const ChapterCard: React.FC<Props> = observer(({ chapter }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Quran.Components.ChapterCard");
-  const selectedFont = QuranViewPreferences.getInstance().selectedArabicFont;
+  const selectedFont = ArabicFontPreferences.getInstance().font;
 
   const meaningText =
     chapter.meanings.find((meaning) => meaning.language.code === locale)

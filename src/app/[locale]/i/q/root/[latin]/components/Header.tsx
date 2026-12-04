@@ -6,7 +6,7 @@ import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { BarChart2 } from "lucide-react";
 import { RootUpToQuran } from "@/classes/Islam/Quran/Root/UpToQuran";
-import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 
 type Props = {
   root: RootUpToQuran;
@@ -17,7 +17,7 @@ const Header: React.FC<Props> = observer(({ root, actions }) => {
   const t = useTranslations("Pages.Islam.Quran.Root.Components.Header");
   const it = useTranslations("Terms.Islam.Quran.Root");
   const occurrences = root.words.length;
-  const arabicFont = QuranViewPreferences.getInstance().selectedArabicFont;
+  const arabicFont = ArabicFontPreferences.getInstance().font;
 
   const letters = [...root.text.replace(/\s/g, "")];
 
