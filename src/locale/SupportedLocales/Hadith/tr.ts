@@ -257,7 +257,6 @@ export const trHadith: HadithMessages = {
     Description: "Bu ayeti alıntılayan rivayetler.",
     OpenVerse: "Ayeti aç",
     None: "Külliyatta bu ayeti alıntılayan hadis yok.",
-    CitingThisVerse: "Bu ayeti alıntılayan hadisler ({count})",
     SeeAll: "Tümünü gör",
     ArabicOnly: "Yalnızca Arapça",
     ArabicOnlyHint:

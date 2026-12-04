@@ -9,7 +9,6 @@ import Breadcrumbs from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/compon
 import VerseTransliteration from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseTransliteration";
 import VerseTable from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseTable";
 import UtilToolButtons from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/UtilToolButtons";
-import VerseHadiths from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseHadiths";
 import VerseReadingGrid from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseReadingGrid";
 import PageShell from "@/components/Page/PageShell";
 import LoadingLink from "@/components/LoadingLink";
@@ -66,8 +65,6 @@ const Main: React.FC<Props> = observer(({ verse }) => {
       </motion.section>
 
       <VerseTable verse={verse} />
-
-      <VerseHadiths chapter={chapter.sequence} verse={verse.sequence} />
     </PageShell>
   );
 });

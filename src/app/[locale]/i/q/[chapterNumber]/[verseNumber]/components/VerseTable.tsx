@@ -23,7 +23,11 @@ const VerseTable: React.FC<Props> = ({verse}) => {
             </section>
 
             <section className="w-full xl:w-7/12 grow">
-                <VerseTranslationTable translationOfVerse={verse.translations}/>
+                <VerseTranslationTable
+                    chapter={verse.chapter.sequence}
+                    verse={verse.sequence}
+                    translationOfVerse={verse.translations}
+                />
             </section>
         </motion.div>
     );

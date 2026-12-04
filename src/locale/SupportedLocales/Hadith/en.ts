@@ -313,7 +313,6 @@ export const enHadith = {
     Description: "Narrations that quote this verse.",
     OpenVerse: "Open the verse",
     None: "No hadith in the corpus quotes this verse.",
-    CitingThisVerse: "Hadith citing this verse ({count})",
     SeeAll: "See all",
     ArabicOnly: "Arabic only",
     ArabicOnlyHint:
