@@ -1,38 +1,42 @@
 "use client";
 
-"use client";
-
 import { TranslationPlain } from "@/classes/Islam/Quran/Translation/Plain";
 import { VerseTranslationComplete } from "@/classes/Islam/Quran/VerseTranslation/Complete";
 import { TranslationComplete } from "@/classes/Islam/Quran/Translation/Complete";
-import { TTranslationComplete } from "@/dto/Islam/Quran/Translation/Complete";
 import { autorun, makeAutoObservable } from "mobx";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 
 type HasTranslationId = TranslationPlain | VerseTranslationComplete;
 
+const STORAGE_KEY = "quran_translation_prefs";
+
+/**
+ * The translations shown with Qur'an verses, in the user's order (persisted in localStorage as ids).
+ * The saved ids can only be resolved once the translation list has loaded, so they wait until then.
+ */
 export class QuranTranslationPreferences {
   private static _instance: QuranTranslationPreferences | null = null;
   private readonly defaultTranslationId = 1;
 
   private _allTranslations: Array<TranslationComplete> = [];
   private _preferredTranslations: Array<TranslationComplete> = [];
+  /** Ids read from storage, applied when the translation list arrives. */
+  private _savedIds: number[] | null = null;
+  private _hydrated = false;
+  private _isPersisting = false;
 
   private constructor() {
     makeAutoObservable(this);
-    this.preferredTranslations = this._allTranslations.filter(
-      (t) => t.id === this.defaultTranslationId,
-    );
   }
 
   public async initializeAsync() {
-    const translationsPlain = await BackendApi.TranslationController.list();
-    this._allTranslations = translationsPlain.data.map(
-      TranslationComplete.fromJson,
-    );
-    this.preferredTranslations = this._allTranslations.filter(
-      (t) => t.id === this.defaultTranslationId,
-    );
+    const response = await BackendApi.TranslationController.list();
+    // On failure keep what was saved: storing an empty choice now would erase it.
+    if (!response.ok || !Array.isArray(response.data)) {
+      console.error(`Could not load the translation list (status ${response.status}).`);
+      return;
+    }
+    this.setTranslations(response.data.map(TranslationComplete.fromJson));
   }
 
   public length() {
@@ -40,27 +44,51 @@ export class QuranTranslationPreferences {
   }
 
   public hydrate() {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("quran_translation_prefs");
-      if (saved) {
-        try {
-          const preferredIds: number[] = JSON.parse(saved);
-          this._preferredTranslations = this._allTranslations.filter((t) =>
-            preferredIds.includes(t.id),
-          );
-        } catch (e) {
-          console.error("Failed to hydrate QuranTranslationPreferences:", e);
-        }
-      }
-
-      autorun(() => {
-        const idsToSave = this._preferredTranslations.map((t) => t.id);
-        localStorage.setItem(
-          "quran_translation_prefs",
-          JSON.stringify(idsToSave),
-        );
-      });
+    if (this._hydrated || typeof window === "undefined") return;
+    this._hydrated = true;
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
+      if (Array.isArray(saved))
+        this._savedIds = saved.filter((id): id is number => typeof id === "number");
+    } catch (e) {
+      console.error("Failed to hydrate QuranTranslationPreferences:", e);
     }
+    // The list may have loaded first.
+    if (this._allTranslations.length > 0) this.applyPreferences();
+  }
+
+  private setTranslations(translations: Array<TranslationComplete>) {
+    this._allTranslations = translations;
+    this.applyPreferences();
+  }
+
+  /** The saved translations in their saved order, or the default when none of them exists any more. */
+  private applyPreferences() {
+    const byId = new Map(this._allTranslations.map((t) => [t.id, t]));
+    const restored = (this._savedIds ?? [])
+      .map((id) => byId.get(id))
+      .filter((t): t is TranslationComplete => t !== undefined);
+
+    this._preferredTranslations =
+      restored.length > 0
+        ? restored
+        : this._allTranslations.filter((t) => t.id === this.defaultTranslationId);
+
+    this.startPersisting();
+  }
+
+  /** Saves every later change. Started only after the saved choice is applied, so it never overwrites it. */
+  private startPersisting() {
+    if (this._isPersisting || !this._hydrated) return;
+    this._isPersisting = true;
+    autorun(() => {
+      const ids = this._preferredTranslations.map((t) => t.id);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+      } catch {
+        // Storage unavailable (private mode): the choice lasts for this visit.
+      }
+    });
   }
 
   public static getInstance(): QuranTranslationPreferences {
@@ -126,9 +154,6 @@ export class QuranTranslationPreferences {
   public initializeTranslations(
     translations: Array<TranslationComplete>,
   ): void {
-    this._allTranslations = translations;
-    this.preferredTranslations = translations.filter(
-      (t) => t.id === this.defaultTranslationId,
-    );
+    this.setTranslations(translations);
   }
 }
