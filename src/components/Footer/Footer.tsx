@@ -101,7 +101,7 @@ const Footer = () => {
           </Link>
 
           <Link
-            href={`${locale}/discord`}
+            href={`/${locale}/discord`}
             target="_blank"
             className="text-muted-foreground transition-all hover:text-[#5865F2] hover:scale-110"
           >
