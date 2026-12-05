@@ -16,6 +16,8 @@ import { VerseTranslationComplete } from "@/classes/Islam/Quran/VerseTranslation
 import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 import VerseHadithTab from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseHadithTab";
 import { useVerseHadiths } from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/logic/useVerseHadiths";
+import { groupTranslationsByLanguage } from "@/app/[locale]/i/q/logic/groupTranslationsByLanguage";
+import { TranslationComplete } from "@/classes/Islam/Quran/Translation/Complete";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -49,29 +51,32 @@ const VerseTranslationTable: React.FC<Props> = observer(
 
     const allTranslations = preferences.allTranslations;
     const preferredTranslations = preferences.preferredTranslations;
+    const preferredIds = new Set(preferredTranslations.map((pref) => pref.id));
 
-    const preferredIds = preferredTranslations.map((pref) => pref.id);
+    const sections: Array<{
+      key: string;
+      label: string;
+      isPreferred: boolean;
+      translations: Array<TranslationComplete>;
+    }> = [
+      {
+        key: "preferred",
+        label: t("YourTranslations"),
+        isPreferred: true,
+        translations: preferredTranslations,
+      },
+      ...groupTranslationsByLanguage(
+        allTranslations.filter((trans) => !preferredIds.has(trans.id)),
+        locale,
+      ).map((group) => ({
+        key: group.code,
+        label: group.label,
+        isPreferred: false,
+        translations: group.translations,
+      })),
+    ].filter((section) => section.translations.length > 0);
 
-    const sortedTranslations = [...allTranslations].sort((a, b) => {
-      const indexA = preferredIds.indexOf(a.id);
-      const indexB = preferredIds.indexOf(b.id);
-
-      if (indexA !== -1 && indexB !== -1) return indexA - indexB;
-      if (indexA !== -1) return -1;
-      if (indexB !== -1) return 1;
-      return 0;
-    });
-
-    const translationsShown = sortedTranslations.map((trans) => {
-      const found = translationOfVerse.find(
-        (tv) => tv.translation.id === trans.id,
-      );
-      return {
-        meta: trans,
-        content: found,
-        isPreferred: preferredIds.includes(trans.id),
-      };
-    });
+    const translationCount = allTranslations.length;
 
     const hadithCount =
       hadiths.status === "ready"
@@ -96,7 +101,7 @@ const VerseTranslationTable: React.FC<Props> = observer(
             <TabsPrimitive.Trigger value="translations" className={tabClassName}>
               <Languages size={15} className="hidden text-emerald-600 sm:block dark:text-emerald-400" />
               {t("Translations")}
-              <CountChip>{translationsShown.length.toLocaleString(locale)}</CountChip>
+              <CountChip>{translationCount.toLocaleString(locale)}</CountChip>
             </TabsPrimitive.Trigger>
 
             <Tooltip>
@@ -151,51 +156,70 @@ const VerseTranslationTable: React.FC<Props> = observer(
           value="translations"
           className={cn("outline-none", isSticky && "overflow-y-auto")}
         >
-          {translationsShown.length === 0 ? (
+          {translationCount === 0 ? (
             <div className="m-5 flex h-32 items-center justify-center rounded-xl border border-dashed bg-muted/30 text-sm text-muted-foreground">
               {t("NoActiveTranslationsSelected") || "No translations available."}
             </div>
           ) : (
-            <div className="flex flex-col divide-y">
-              {translationsShown.map(({ meta, content, isPreferred }) => {
-                const authorsNamedConcatenated = meta.authors
-                  .map((a) => a.name)
-                  .filter((a) => a != meta.name)
-                  .join(", ");
-
-                return (
-                  <div
-                    key={meta.id}
-                    className={`p-5 transition-colors hover:bg-muted/50 ${isPreferred ? "" : "opacity-80 bg-muted/10"}`}
+            <div className="flex flex-col">
+              {sections.map((section) => (
+                <section key={section.key} aria-labelledby={`verse-translations-${section.key}`}>
+                  <h3
+                    id={`verse-translations-${section.key}`}
+                    className={cn(
+                      "z-10 flex items-center gap-2 border-y border-border/60 bg-muted/80 px-5 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground backdrop-blur",
+                      isSticky && "sticky top-0",
+                    )}
                   >
-                    <header className="mb-3 flex flex-wrap items-center gap-2">
-                      <span
-                        className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
-                          isPreferred
-                            ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                            : "bg-secondary text-secondary-foreground"
-                        }`}
-                      >
-                        {meta.name}
-                      </span>
-                      <span className="text-xs font-medium italic text-muted-foreground">
-                        {authorsNamedConcatenated}
-                      </span>
-                    </header>
+                    {section.label}
+                    <CountChip>{section.translations.length.toLocaleString(locale)}</CountChip>
+                  </h3>
+                  <div className="flex flex-col divide-y">
+                    {section.translations.map((meta) => {
+                      const isPreferred = section.isPreferred;
+                      const content = translationOfVerse.find(
+                        (tv) => tv.translation.id === meta.id,
+                      );
+                      const authorsNamedConcatenated = meta.authors
+                        .map((a) => a.name)
+                        .filter((a) => a != meta.name)
+                        .join(", ");
 
-                    <main className="text-base leading-relaxed text-foreground/90">
-                      {content?.text ? (
-                        <p>{content.text}</p>
-                      ) : (
-                        <span className="italic text-muted-foreground/60">
-                          {t("VerseBoxTranslation.NoProvidedTranslation") ||
-                            "No translation provided."}
-                        </span>
-                      )}
-                    </main>
+                      return (
+                        <div
+                          key={meta.id}
+                          className={`p-5 transition-colors hover:bg-muted/50 ${isPreferred ? "" : "opacity-80 bg-muted/10"}`}
+                        >
+                          <header className="mb-3 flex flex-wrap items-center gap-2">
+                            <span
+                              className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                                isPreferred
+                                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                                  : "bg-secondary text-secondary-foreground"
+                              }`}
+                            >
+                              {meta.name}
+                            </span>
+                            <span className="text-xs font-medium italic text-muted-foreground">
+                              {authorsNamedConcatenated}
+                            </span>
+                          </header>
+
+                          <main className="text-base leading-relaxed text-foreground/90">
+                            {content?.text ? (
+                              <p>{content.text}</p>
+                            ) : (
+                              <span className="italic text-muted-foreground/60">
+                                {t("NoProvidedTranslation")}
+                              </span>
+                            )}
+                          </main>
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
+                </section>
+              ))}
             </div>
           )}
         </TabsPrimitive.Content>
