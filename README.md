@@ -68,36 +68,6 @@ This is the **final composition layer**, where:
 
 ---
 
-## Features:
-
-### Dynamic Sitemap
-
-Many pages depend on dynamic parameters. For example:
-
-```
-/a/b
-```
-
-Not all combinations of `a` and `b` are valid.
-
-#### How it works:
-
-- When a valid combination of parameters (`a`, `b`) is used:
-    - Data is successfully fetched
-    - The combination is stored on the server
-
-- When search engine bots (e.g., Googlebot) access the site:
-    - A `sitemap.xml` is dynamically generated
-    - Only **valid and previously verified routes** are included
-
-This ensures:
-
-- Accurate indexing
-- No invalid routes are exposed
-- Improved SEO performance
-
----
-
 ## License
 
 This project is licensed under the [MIT License](LICENCE) on behalf of Scriptium.
