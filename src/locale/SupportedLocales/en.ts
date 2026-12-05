@@ -83,6 +83,7 @@ export const en: SystemLanguage = {
       LanguageChange: {
         Header: "Change Language",
         Description: "Select the application language.",
+        AiNotice: "Translations are made by AI and may contain mistakes.",
       },
       Documentation: {
         About: {

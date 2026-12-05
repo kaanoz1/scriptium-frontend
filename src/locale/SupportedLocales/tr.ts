@@ -88,6 +88,7 @@ export const tr: SystemLanguage = {
       LanguageChange: {
         Header: "Dil Değiştir",
         Description: "Uygulama dilini seçin.",
+        AiNotice: "Çeviriler yapay zekâ tarafından yapılmaktadır, hatalı olabilir.",
       },
       Documentation: {
         About: {

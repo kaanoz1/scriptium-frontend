@@ -89,6 +89,7 @@ export type SystemLanguage = {
       LanguageChange: {
         Header: string;
         Description: string;
+        AiNotice: string;
       };
       Documentation: {
         About: {

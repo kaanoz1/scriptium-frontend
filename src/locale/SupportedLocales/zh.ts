@@ -81,6 +81,7 @@ export const zh: SystemLanguage = {
       LanguageChange: {
         Header: "切换语言",
         Description: "选择界面语言。",
+        AiNotice: "界面译文由 AI 生成，可能存在错误。",
       },
       Documentation: {
         About: {

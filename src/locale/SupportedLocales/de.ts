@@ -82,6 +82,7 @@ export const de: SystemLanguage = {
       LanguageChange: {
         Header: "Sprache ändern",
         Description: "Wählen Sie die Sprache der Anwendung.",
+        AiNotice: "Die Übersetzungen werden von einer KI erstellt und können Fehler enthalten.",
       },
       Documentation: {
         About: {
