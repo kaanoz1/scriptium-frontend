@@ -58,23 +58,21 @@ const QuickNavigationInformation = () => {
                   <Kbd>5</Kbd>
                 </div>
                 <span className="text-muted-foreground">
-                  {t("ExampleDescriptions.Surah")} 1,{" "}
-                  {t("ExampleDescriptions.Verse")} 5
+                  {t("ExampleDescriptions.SurahVerse", { surah: 1, verse: 5 })}
                 </span>
 
                 <div className="flex gap-1">
                   <Kbd>2.282</Kbd>
                 </div>
                 <span className="text-muted-foreground">
-                  {t("ExampleDescriptions.Surah")} 2,{" "}
-                  {t("ExampleDescriptions.Verse")} 282
+                  {t("ExampleDescriptions.SurahVerse", { surah: 2, verse: 282 })}
                 </span>
 
                 <div className="flex gap-1">
                   <Kbd>19</Kbd>
                 </div>
                 <span className="text-muted-foreground">
-                  {t("ExampleDescriptions.GoesToSurah")} 19
+                  {t("ExampleDescriptions.GoesToSurah", { surah: 19 })}
                 </span>
               </div>
             </div>

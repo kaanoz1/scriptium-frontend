@@ -16,9 +16,8 @@ export const tr: SystemLanguage = {
       ValidSeparators: "Geçerli Ayırıcılar:",
       ExampleDescriptions: {
         Header: "Örnekler",
-        Surah: "Sure",
-        Verse: "Ayet",
-        GoesToSurah: "Şu sureye gider:",
+        SurahVerse: "{surah}. sure, {verse}. ayet",
+        GoesToSurah: "{surah}. sureye gider",
         WarningDescription:
           "Hedefin varlığı navigasyon öncesi doğrulanmaz. Sure/Ayetin Kur'an'da mevcut olduğundan emin olun.",
       },
@@ -644,9 +643,11 @@ export const tr: SystemLanguage = {
         this: "Kur'an",
         Chapter: {
           this: "Sure",
+          Numbered: "{number}. Sure",
         },
         Verse: {
           this: "Ayet",
+          Numbered: "{number}. Ayet",
         },
         Root: {
           this: "Kök",

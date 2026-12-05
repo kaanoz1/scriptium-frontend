@@ -16,9 +16,7 @@ export type SystemLanguage = {
 
       ExampleDescriptions: {
         Header: string;
-
-        Surah: string;
-        Verse: string;
+        SurahVerse: string;
         GoesToSurah: string;
         WarningDescription: string;
       };
@@ -493,9 +491,11 @@ export type SystemLanguage = {
         this: string;
         Chapter: {
           this: string;
+          Numbered: string;
         };
         Verse: {
           this: string;
+          Numbered: string;
         };
         Root: {
           this: string;

@@ -13,9 +13,8 @@ export const en: SystemLanguage = {
       ValidSeparators: "VALID SEPARATORS:",
       ExampleDescriptions: {
         Header: "Examples",
-        Surah: "Surah",
-        Verse: "Verse",
-        GoesToSurah: "Goes to surah:",
+        SurahVerse: "Surah {surah}, verse {verse}",
+        GoesToSurah: "Goes to surah {surah}",
         WarningDescription:
           "Destination existence is not verified before navigation. Ensure the Surah/Verse exists in the Quran.",
       },
@@ -645,9 +644,11 @@ export const en: SystemLanguage = {
         this: "Qur'an",
         Chapter: {
           this: "Chapter",
+          Numbered: "Chapter {number}",
         },
         Verse: {
           this: "Verse",
+          Numbered: "Verse {number}",
         },
         Root: {
           this: "Root",

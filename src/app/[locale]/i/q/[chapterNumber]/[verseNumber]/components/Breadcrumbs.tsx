@@ -27,7 +27,7 @@ const Breadcrumbs: React.FC<Props> = observer(({ verse }) => {
           label: meaning ? `${chapter.sequence}. ${meaning}` : chapter.sequence,
           href: `/${locale}/i/q/${chapter.sequence}`,
         },
-        { label: `${t("Quran.Verse.this")} ${verse.sequence}` },
+        { label: t("Quran.Verse.Numbered", { number: verse.sequence }) },
       ]}
     />
   );
