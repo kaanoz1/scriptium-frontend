@@ -45,14 +45,10 @@ type Entry = {
   id: string;
   group: Group;
   label: string;
-  /** HTTP status or a short tag. */
   code: string;
   file: string;
-  /** Where it appears today (live) or where it could be used (draft). */
   usage: string;
-  /** Example URL shown in the fake address bar. */
   url: string;
-  /** Whether the component supports the embedded (fullPage=false) layout. */
   embeddable?: boolean;
   render?: (fullPage: boolean) => React.ReactNode;
 };
@@ -410,7 +406,6 @@ const Segmented = <T extends string>({
 );
 
 const Client: React.FC = () => {
-  // Restore the selection from the URL hash (e.g. /en/test/errors#rate-limit).
   const [selectedId, setSelectedId] = useState<string>(() => {
     const fromHash =
       typeof window === "undefined" ? "" : window.location.hash.slice(1);
@@ -433,7 +428,6 @@ const Client: React.FC = () => {
     [index, select],
   );
 
-  // ↑ / ↓ (or k / j) to step through entries.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
@@ -491,7 +485,6 @@ const Client: React.FC = () => {
         </header>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[17rem_1fr]">
-          {/* Sidebar */}
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <nav className="flex flex-col gap-5 rounded-2xl border border-border/60 bg-card/60 p-3 backdrop-blur-sm">
               {grouped.map(({ group, items }) => (
@@ -540,7 +533,6 @@ const Client: React.FC = () => {
             </nav>
           </aside>
 
-          {/* Preview */}
           <section className="flex min-w-0 flex-col gap-3">
             <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-border/60 bg-card/60 p-4 backdrop-blur-sm">
               <div className="min-w-0 space-y-1.5">
@@ -620,7 +612,6 @@ const Client: React.FC = () => {
               </div>
             </div>
 
-            {/* Fake browser frame */}
             <div
               className={cn(
                 "mx-auto w-full overflow-hidden rounded-2xl border border-border/70 bg-background shadow-xl shadow-black/[0.04] transition-[max-width] duration-300",
@@ -650,7 +641,6 @@ const Client: React.FC = () => {
                 ) : fullPage ? (
                   entry.render?.(true)
                 ) : (
-                  // Embedded: how it looks inside an existing page section.
                   <div className="p-6 md:p-10">
                     <div className="mb-4 h-10 w-2/3 rounded-xl bg-muted/60" />
                     <div className="rounded-2xl border border-border/60 bg-card/40">
