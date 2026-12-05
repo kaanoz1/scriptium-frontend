@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/scholar/client";
 import { statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
@@ -8,10 +9,10 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   return buildMetadata({
-    title: "Jarh wa Ta'dil Scholars — Critics of Hadith Narrators",
-    description:
-      "The scholars of narrator criticism and everything they said about hadith transmitters: over 1,000 critics and 127,000 statements.",
+    title: t("Scholars.Title"),
+    description: t("Scholars.Description"),
     path: `/${locale}/i/jt/ao/scholar`,
     locale,
   });
