@@ -11,7 +11,12 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer/Footer";
 import { localeAlternates, metadataMessages } from "@/lib/seo";
-import { DEFAULT_LOCALE, isLocale, OPEN_GRAPH_LOCALES } from "@/locale/config";
+import {
+  DEFAULT_LOCALE,
+  HREFLANGS,
+  isLocale,
+  OPEN_GRAPH_LOCALES,
+} from "@/locale/config";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -127,15 +132,13 @@ export default async function RootLayout({
 }>) {
   const { locale } = await params;
 
-  // TODO: This will be changed. For now, only English is supported
-
-  if (!locale || !["en"].includes(locale)) notFound();
+  if (!isLocale(locale)) notFound();
 
   const messages = await getMessages();
 
   return (
     <html
-      lang={locale}
+      lang={HREFLANGS[locale]}
       className={cn(
         "h-full antialiased",
         "font-sans",

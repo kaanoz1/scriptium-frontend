@@ -1,13 +1,15 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
+import { DEFAULT_LOCALE, LOCALES } from "@/locale/config";
 
 const intlMiddleware = createMiddleware({
-  locales: ["en"],
-  defaultLocale: "en",
+  locales: LOCALES,
+  defaultLocale: DEFAULT_LOCALE,
 });
 
-const isTestRoute = (pathname: string) => /^\/(en\/)?test(\/|$)/.test(pathname);
+const isTestRoute = (pathname: string) =>
+  new RegExp(`^/((${LOCALES.join("|")})/)?test(/|$)`).test(pathname);
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

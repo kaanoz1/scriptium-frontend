@@ -1,5 +1,8 @@
 import trTranslations from "@/locale/SupportedLocales/tr";
 import enTranslation from "@/locale/SupportedLocales/en";
+import deTranslations from "@/locale/SupportedLocales/de";
+import zhTranslations from "@/locale/SupportedLocales/zh";
+import { LOCALES } from "@/locale/config";
 import { SystemLanguage } from "@/locale/SystemLanguage";
 
 export type TLocaleInformation = {
@@ -22,6 +25,18 @@ export const SUPPORTED_LOCALES = {
     code: "tr",
     translations: trTranslations,
   },
+  de: {
+    nameEnglish: "German",
+    nameOwn: "Deutsch",
+    code: "de",
+    translations: deTranslations,
+  },
+  zh: {
+    nameEnglish: "Chinese",
+    nameOwn: "中文",
+    code: "zh",
+    translations: zhTranslations,
+  },
 } as const;
 
-export const SUPPORTED_LOCAL_KEYS = ["en", "tr"] as const;
+export const SUPPORTED_LOCAL_KEYS = LOCALES;
