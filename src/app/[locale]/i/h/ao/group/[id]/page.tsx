@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/group/[id]/client";
@@ -11,15 +12,20 @@ const getGroup = cache((id: number) => BackendApi.HadithArabicOnlyController.gro
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { locale, id } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const gid = positiveInt(id);
-  if (!gid) return errorMetadata("Not found");
+  if (!gid) return errorMetadata(t("Errors.NotFound"));
   const res = await getGroup(gid);
-  if (!res.ok) return errorMetadata(res.status === 404 ? "Not found" : "Error");
+  if (!res.ok) return errorMetadata(t(res.status === 404 ? "Errors.NotFound" : "Errors.Error"));
   const g = res.data.group;
   const sp = await searchParams;
   return buildMetadata({
-    title: `${truncate(g.text, 60)} — All Narrations`,
-    description: `${g.hadithCount.toLocaleString("en")} narrations of this hadith across ${res.data.books.length} books, with ${res.data.chainCount.toLocaleString("en")} chains and the merged isnad tree.`,
+    title: t("HadithGroup.Title", { text: truncate(g.text, 60) }),
+    description: t("HadithGroup.Description", {
+      count: g.hadithCount,
+      books: res.data.books.length,
+      chains: res.data.chainCount,
+    }),
     path: `/${locale}/i/h/ao/group/${g.id}`,
     locale,
     noindex: Boolean(sp.page || sp.book || sp.grade),
