@@ -128,10 +128,34 @@ export class QuranTranslationPreferences {
     return data.filter((item) => preferredIds.has(this.getTranslationId(item)));
   }
 
+  public get canRemove(): boolean {
+    return this._preferredTranslations.length > 1;
+  }
+
   public removePreferred(translation: TranslationComplete): void {
+    if (!this.canRemove) return;
     this._preferredTranslations = this._preferredTranslations.filter(
       (t) => t.id !== translation.id,
     );
+  }
+
+  public reorder(ids: number[]): void {
+    const byId = new Map(this._preferredTranslations.map((t) => [t.id, t]));
+    const reordered = ids
+      .map((id) => byId.get(id))
+      .filter((t): t is TranslationComplete => t !== undefined);
+    const rest = this._preferredTranslations.filter((t) => !ids.includes(t.id));
+    this._preferredTranslations = [...reordered, ...rest];
+  }
+
+  public move(translation: TranslationComplete, offset: number): void {
+    const from = this._preferredTranslations.findIndex((t) => t.id === translation.id);
+    if (from === -1) return;
+    const to = Math.min(Math.max(from + offset, 0), this._preferredTranslations.length - 1);
+    if (to === from) return;
+    const next = [...this._preferredTranslations];
+    next.splice(to, 0, ...next.splice(from, 1));
+    this._preferredTranslations = next;
   }
 
   public order<T extends HasTranslationId>(data: T[]): T[] {
