@@ -1,6 +1,7 @@
 import { deMetadata } from "@/locale/SupportedLocales/Metadata/de";
 import { deHadith } from "@/locale/SupportedLocales/Hadith/de";
 import { deJarhTadil } from "@/locale/SupportedLocales/JarhTadil/de";
+import { deErrors } from "@/locale/SupportedLocales/Errors/de";
 import { deStatistics } from "@/locale/SupportedLocales/Statistics/de";
 import { deDevelopers } from "@/locale/SupportedLocales/Developers/de";
 import { SystemLanguage } from "@/locale/SystemLanguage";
@@ -636,28 +637,7 @@ export const de: SystemLanguage = {
   },
   Util: {
     Components: {
-      Error: {
-        NotFound: {
-          Title: "Nicht gefunden",
-          DefaultDescription:
-            "Die Handschrift oder der Eintrag, den Sie suchen, ist in unserer Bibliothek nicht vorhanden.",
-        },
-        RateLimit: {
-          Title: "Nicht so schnell!",
-          DefaultDescription:
-            "Sie senden zu schnell Anfragen. Bitte warten Sie einen Moment, bevor Sie es erneut versuchen.",
-        },
-        ServerError: {
-          Title: "Interner Serverfehler",
-          DefaultDescription:
-            "Bei uns ist etwas schiefgelaufen. Unsere Schreiber sind bereits informiert und arbeiten an einer Lösung.",
-        },
-        UnknownError: {
-          Title: "Ein unbekannter Fehler ist aufgetreten",
-          DefaultDescription:
-            "Ihre Anfrage wurde unerwartet unterbrochen. Bitte laden Sie die Seite neu oder gehen Sie zurück.",
-        },
-      },
+      Error: deErrors,
       ThisPageIsUnderConstruction: {
         Header: "Im Aufbau",
         Description:

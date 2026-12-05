@@ -1,6 +1,7 @@
 import { trMetadata } from "@/locale/SupportedLocales/Metadata/tr";
 import { trHadith } from "@/locale/SupportedLocales/Hadith/tr";
 import { trJarhTadil } from "@/locale/SupportedLocales/JarhTadil/tr";
+import { trErrors } from "@/locale/SupportedLocales/Errors/tr";
 import { trStatistics } from "@/locale/SupportedLocales/Statistics/tr";
 import { trDevelopers } from "@/locale/SupportedLocales/Developers/tr";
 // noinspection GrazieInspectionRunner
@@ -659,28 +660,7 @@ export const tr: SystemLanguage = {
   },
   Util: {
     Components: {
-      Error: {
-        NotFound: {
-          Title: "Bulunamadı",
-          DefaultDescription:
-            "Aradığınız yazıt veya kayıt kütüphanemizde mevcut değil.",
-        },
-        RateLimit: {
-          Title: "Hop, biraz yavaşla!",
-          DefaultDescription:
-            "Çok hızlı istek gönderiyorsunuz. Lütfen tekrar denemeden önce bir süre bekleyin.",
-        },
-        ServerError: {
-          Title: "Sunucu Hatası",
-          DefaultDescription:
-            "Bizim tarafımızda bir sorun oluştu. Katiplerimiz bilgilendirildi ve bir çözüm üzerinde çalışıyorlar.",
-        },
-        UnknownError: {
-          Title: "Bilinmeyen Bir Hata Oluştu",
-          DefaultDescription:
-            "Beklenmedik bir anomali isteğinizi kesintiye uğrattı. Lütfen sayfayı yenilemeyi veya geri dönmeyi deneyin.",
-        },
-      },
+      Error: trErrors,
       ThisPageIsUnderConstruction: {
         Header: "Yapım Aşamasında",
         Description:

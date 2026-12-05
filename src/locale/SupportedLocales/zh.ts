@@ -1,6 +1,7 @@
 import { zhMetadata } from "@/locale/SupportedLocales/Metadata/zh";
 import { zhHadith } from "@/locale/SupportedLocales/Hadith/zh";
 import { zhJarhTadil } from "@/locale/SupportedLocales/JarhTadil/zh";
+import { zhErrors } from "@/locale/SupportedLocales/Errors/zh";
 import { zhStatistics } from "@/locale/SupportedLocales/Statistics/zh";
 import { zhDevelopers } from "@/locale/SupportedLocales/Developers/zh";
 import { SystemLanguage } from "@/locale/SystemLanguage";
@@ -609,24 +610,7 @@ export const zh: SystemLanguage = {
   },
   Util: {
     Components: {
-      Error: {
-        NotFound: {
-          Title: "未找到",
-          DefaultDescription: "您要找的抄本或条目不在我们的图书馆中。",
-        },
-        RateLimit: {
-          Title: "请慢一点！",
-          DefaultDescription: "您的请求过于频繁，请稍候再试。",
-        },
-        ServerError: {
-          Title: "服务器内部错误",
-          DefaultDescription: "我们这边出了点问题，已经通知相关人员，正在修复。",
-        },
-        UnknownError: {
-          Title: "发生未知错误",
-          DefaultDescription: "您的请求意外中断。请刷新页面或返回上一页。",
-        },
-      },
+      Error: zhErrors,
       ThisPageIsUnderConstruction: {
         Header: "建设中",
         Description: "我们正在全力完善这个页面，请稍后再来看看！",

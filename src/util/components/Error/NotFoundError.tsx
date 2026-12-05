@@ -12,9 +12,9 @@ const NotFoundError: React.FC<ErrorComponentProps> = ({
                                                           children
 
                                                       }) => {
-    const t = useTranslations("Util.Components.Error.NotFound");
+    const t = useTranslations("Util.Components.Error.Screens.NotFound");
 
-    const description = t("DefaultDescription");
+    const description = t("Description");
 
     return (
         <ErrorTemplate

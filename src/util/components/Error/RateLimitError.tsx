@@ -13,9 +13,9 @@ const RateLimitError: React.FC<ErrorComponentProps> = ({
                                                        }) => {
 
 
-    const t = useTranslations("Util.Components.Error.RateLimit");
+    const t = useTranslations("Util.Components.Error.Screens.RateLimit");
 
-    const description = t("DefaultDescription");
+    const description = t("Description");
 
     return (
         <ErrorTemplate

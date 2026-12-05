@@ -11,9 +11,9 @@ const ServerError: React.FC<ErrorComponentProps> = ({
                                                         fullPage = true,
                                                         children
                                                     }) => {
-    const t = useTranslations("Util.Components.Error.ServerError");
+    const t = useTranslations("Util.Components.Error.Screens.ServerError");
 
-    const description = t("DefaultDescription");
+    const description = t("Description");
 
     return (
         <ErrorTemplate

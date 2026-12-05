@@ -12,9 +12,9 @@ const UnknownError: React.FC<ErrorComponentProps> = ({
                                                          children
                                                      }) => {
 
-    const t = useTranslations("Util.Components.Error.UnknownError");
+    const t = useTranslations("Util.Components.Error.Screens.Unknown");
 
-    const description = t("DefaultDescription");
+    const description = t("Description");
     return (
         <ErrorTemplate
             icon={<FiAlertOctagon size={48}/>}

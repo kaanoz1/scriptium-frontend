@@ -1,5 +1,6 @@
 import { HadithMessages } from "@/locale/SupportedLocales/Hadith/types";
 import { JarhTadilMessages } from "@/locale/SupportedLocales/JarhTadil/types";
+import { ErrorMessages } from "@/locale/SupportedLocales/Errors/types";
 import { StatisticsMessages } from "@/locale/SupportedLocales/Statistics/types";
 import { DevelopersMessages } from "@/locale/SupportedLocales/Developers/types";
 import { MetadataMessages } from "@/locale/SupportedLocales/Metadata/types";
@@ -512,24 +513,7 @@ export type SystemLanguage = {
         Header: string;
         Description: string;
       };
-      Error: {
-        NotFound: {
-          Title: string;
-          DefaultDescription: string;
-        };
-        RateLimit: {
-          Title: string;
-          DefaultDescription: string;
-        };
-        ServerError: {
-          Title: string;
-          DefaultDescription: string;
-        };
-        UnknownError: {
-          Title: string;
-          DefaultDescription: string;
-        };
-      };
+      Error: ErrorMessages;
     };
   };
   Metadata: MetadataMessages;
