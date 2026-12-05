@@ -74,7 +74,7 @@ export default function Providers({ children }: { children: ReactNode }) {
               <>
                 <div
                   id="boot-cover"
-                  className="fixed inset-0 z-[100] bg-background"
+                  className="fixed inset-0 z-100 bg-background"
                   aria-hidden="true"
                 />
                 <noscript>
