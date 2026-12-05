@@ -9,7 +9,7 @@ type Props = {
 };
 
 const PINNED_CLASS_NAME =
-  "lg:sticky lg:top-[calc(var(--navbar-offset,5rem)+6rem)] lg:max-h-[calc(100vh_-_var(--navbar-offset,5rem)_-_8rem)] lg:overflow-y-auto lg:overscroll-contain";
+  "lg:sticky lg:top-[calc(var(--navbar-offset,5rem)+6rem)] lg:max-h-[calc(100vh_-_var(--navbar-offset,5rem)_-_8rem)] lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden";
 
 const VerseReadingColumn: React.FC<Props> = ({
   isPinned,
