@@ -235,6 +235,24 @@ export const en: SystemLanguage = {
           ChapterCard: {
             Verses: "Verses",
           },
+          TranslationPicker: {
+            Trigger: "Choose translations",
+            Title: "Translations",
+            Description:
+              "Choose the translations shown alongside the Arabic text, and the order they appear in.",
+            Done: "Done",
+            Selected: "Your translations",
+            OrderHint: "The first one is shown first. Drag to reorder.",
+            DragHandle: "Move {name}: drag, or use the arrow keys",
+            MoveUp: "Move {name} up",
+            MoveDown: "Move {name} down",
+            Remove: "Remove {name}",
+            KeepOne: "At least one translation stays selected.",
+            Moved: "{name} moved to position {position}.",
+            All: "All translations",
+            Search: "Search translations or translators…",
+            NoResults: "No translation matches your search.",
+          },
         },
         Chapter: {
           Components: {
@@ -287,12 +305,6 @@ export const en: SystemLanguage = {
                     Close: "Close",
                     CopySuccessful: "Text copied to clipboard!",
                     CopyFailed: "Failed to copy text. Please try again.",
-                  },
-                  QuranTranslationChangeButton: {
-                    Title: "Translations",
-                    Description:
-                      "Select the translations you would like to display alongside the Arabic text.",
-                    Done: "Done",
                   },
                   QuranConfigurationButton: {
                     Title: "Reading Settings",
@@ -364,11 +376,6 @@ export const en: SystemLanguage = {
                 AudioPlayButton: {
                   NotActiveYet: "Audio playback is not available yet.",
                 },
-                QuranTranslationChangeButton: {
-                  Title: "Translations",
-                  Description: "Change the translation of the Quran",
-                  Done: "Done",
-                },
                 QuranConfigurationButton: {
                   Title: "Reading Settings",
                   Description:
@@ -402,6 +409,8 @@ export const en: SystemLanguage = {
                 TafsirComingSoon: "Tafsir is coming soon.",
                 Hadith: "Hadith",
                 HadithLoadError: "The hadiths citing this verse could not be loaded.",
+                YourTranslations: "Your translations",
+                NoProvidedTranslation: "This translation has no text for this verse.",
               },
             },
           },

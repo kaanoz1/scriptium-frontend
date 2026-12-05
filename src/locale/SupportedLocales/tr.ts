@@ -237,6 +237,24 @@ export const tr: SystemLanguage = {
           ChapterCard: {
             Verses: "Ayet",
           },
+          TranslationPicker: {
+            Trigger: "Mealleri seç",
+            Title: "Mealler",
+            Description:
+              "Arapça metnin yanında hangi meallerin, hangi sırayla görüneceğini seçin.",
+            Done: "Bitti",
+            Selected: "Seçtiğiniz mealler",
+            OrderHint: "İlk sıradaki en önce gösterilir. Sıralamak için sürükleyin.",
+            DragHandle: "{name} mealini taşı: sürükleyin veya ok tuşlarını kullanın",
+            MoveUp: "{name} mealini yukarı taşı",
+            MoveDown: "{name} mealini aşağı taşı",
+            Remove: "{name} mealini kaldır",
+            KeepOne: "En az bir meal seçili kalmalı.",
+            Moved: "{name} {position}. sıraya taşındı.",
+            All: "Tüm mealler",
+            Search: "Meal veya çevirmen ara…",
+            NoResults: "Aramanızla eşleşen meal yok.",
+          },
         },
         Chapter: {
           Components: {
@@ -289,12 +307,6 @@ export const tr: SystemLanguage = {
                     Close: "Kapat",
                     CopySuccessful: "Metin panoya kopyalandı!",
                     CopyFailed: "Metin kopyalanamadı. Lütfen tekrar deneyin.",
-                  },
-                  QuranTranslationChangeButton: {
-                    Title: "Mealler",
-                    Description:
-                      "Arapça metnin yanında görüntülemek istediğiniz mealleri seçin.",
-                    Done: "Bitti",
                   },
                   QuranConfigurationButton: {
                     Title: "Okuma Ayarları",
@@ -364,11 +376,6 @@ export const tr: SystemLanguage = {
                 AudioPlayButton: {
                   NotActiveYet: "Sesli dinleme henüz aktif değil.",
                 },
-                QuranTranslationChangeButton: {
-                  Title: "Mealler",
-                  Description: "Okumak istediğiniz Kuran mealini seçin.",
-                  Done: "Kapat",
-                },
                 QuranConfigurationButton: {
                   Title: "Okuma Ayarları",
                   Description:
@@ -400,6 +407,8 @@ export const tr: SystemLanguage = {
                 TafsirComingSoon: "Tefsir yakında eklenecek.",
                 Hadith: "Hadis",
                 HadithLoadError: "Bu ayeti alıntılayan hadisler yüklenemedi.",
+                YourTranslations: "Seçtiğiniz çeviriler",
+                NoProvidedTranslation: "Bu çeviride bu ayetin metni yok.",
               },
             },
           },

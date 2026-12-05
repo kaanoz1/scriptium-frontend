@@ -197,6 +197,23 @@ export type SystemLanguage = {
           ChapterCard: {
             Verses: string;
           };
+          TranslationPicker: {
+            Trigger: string;
+            Title: string;
+            Description: string;
+            Done: string;
+            Selected: string;
+            OrderHint: string;
+            DragHandle: string;
+            MoveUp: string;
+            MoveDown: string;
+            Remove: string;
+            KeepOne: string;
+            Moved: string;
+            All: string;
+            Search: string;
+            NoResults: string;
+          };
         };
         Chapter: {
           Components: {
@@ -247,11 +264,6 @@ export type SystemLanguage = {
                     CopySuccessful: string;
                     CopyFailed: string;
                   };
-                  QuranTranslationChangeButton: {
-                    Title: string;
-                    Description: string;
-                    Done: string;
-                  };
                   QuranConfigurationButton: {
                     Title: string;
                     Description: string;
@@ -296,6 +308,8 @@ export type SystemLanguage = {
                 TafsirComingSoon: string;
                 Hadith: string;
                 HadithLoadError: string;
+                YourTranslations: string;
+                NoProvidedTranslation: string;
               };
               VerseTransliterations: {
                 NoTransliterationAvailable: string;
@@ -322,11 +336,6 @@ export type SystemLanguage = {
                 };
                 AudioPlayButton: {
                   NotActiveYet: string;
-                };
-                QuranTranslationChangeButton: {
-                  Title: string;
-                  Description: string;
-                  Done: string;
                 };
                 QuranConfigurationButton: {
                   Title: string;
