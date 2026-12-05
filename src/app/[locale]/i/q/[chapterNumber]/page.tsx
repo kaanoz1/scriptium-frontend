@@ -1,5 +1,6 @@
 import { Metadata, NextPage } from "next";
 import { cache } from "react";
+import { getTranslations } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
@@ -30,24 +31,28 @@ const parseChapter = (raw: string): number | null => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chapterNumber, locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const num = parseChapter(chapterNumber);
-  if (num === null) return errorMetadata("Chapter not found");
+  if (num === null) return errorMetadata(t("Errors.ChapterNotFound"));
 
   const response = await getChapterData(num);
   if (response.status !== ResponseCodes.OK || !response.data)
-    return errorMetadata("Error");
+    return errorMetadata(t("Errors.Error"));
 
   const chapter = response.data;
-  // e.g. "Al-Baqarah (The Cow)"
   const meaning =
     chapter.meanings.find((m) => m.language.code === locale)?.text ??
-    chapter.meanings.find((m) => m.language.code === "en")?.text ??
     chapter.name;
-  const verseCount = chapter.verses.length;
+  const values = {
+    meaning,
+    number: num,
+    name: chapter.name,
+    count: chapter.verses.length,
+  };
 
   return buildMetadata({
-    title: `Surah ${meaning} — Qur'an Chapter ${num}`,
-    description: `Read Surah ${meaning}, chapter ${num} of the Qur'an (${chapter.name}): all ${verseCount} verses in Arabic with English translation, transliteration and word-by-word analysis.`,
+    title: t("Chapter.Title", values),
+    description: t("Chapter.Description", values),
     path: `/${locale}/i/q/${num}`,
     locale,
   });
@@ -66,6 +71,7 @@ const Page: NextPage<Props> = async ({ params }) => {
 
   switch (response.status) {
     case ResponseCodes.OK: {
+      const t = await getTranslations({ locale, namespace: "Metadata" });
       const meaning =
         response.data.meanings.find((m) => m.language.code === locale)?.text ??
         response.data.name;
@@ -76,7 +82,10 @@ const Page: NextPage<Props> = async ({ params }) => {
               crumbs.home(locale),
               crumbs.islam(locale),
               crumbs.quran(locale),
-              { name: `${num}. ${meaning}`, path: `/${locale}/i/q/${num}` },
+              {
+                name: t("Chapter.Crumb", { number: num, meaning }),
+                path: `/${locale}/i/q/${num}`,
+              },
             ])}
           />
           <Client chapter={response.data} />
