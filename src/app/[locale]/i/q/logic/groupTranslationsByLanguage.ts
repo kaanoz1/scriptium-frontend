@@ -6,7 +6,7 @@ export type TranslationLanguageGroup = {
   translations: Array<TranslationComplete>;
 };
 
-const languageLabel = (code: string, fallback: string, locale: string): string => {
+export const languageLabel = (code: string, fallback: string, locale: string): string => {
   try {
     return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? fallback;
   } catch {

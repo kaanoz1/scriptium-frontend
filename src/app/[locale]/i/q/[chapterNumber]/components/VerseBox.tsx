@@ -15,6 +15,7 @@ import { ChapterComplete } from "@/classes/Islam/Quran/Chapter/Complete";
 import { ClientUtils } from "@/util/ClientUtils";
 import LoadingLink from "@/components/LoadingLink";
 import { SITE_URL } from "@/configuration";
+import { languageLabel } from "@/app/[locale]/i/q/logic/groupTranslationsByLanguage";
 
 type Props = {
   chapter: ChapterComplete;
@@ -99,9 +100,22 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
       {preferences.shouldTransliterationShown && (
         <footer className="mt-5 rounded-xl border border-border/40 bg-muted/40 px-4 py-3">
           {transliteration ? (
-            <p className="text-sm italic leading-relaxed text-muted-foreground">
-              {stripHtml(transliteration.text)}
-            </p>
+            <>
+              <p className="text-sm italic leading-relaxed text-muted-foreground">
+                {stripHtml(transliteration.text)}
+              </p>
+              {transliteration.language.code !== locale && (
+                <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/60">
+                  {t("TransliterationLanguage", {
+                    language: languageLabel(
+                      transliteration.language.code,
+                      transliteration.language.nameEnglish,
+                      locale,
+                    ),
+                  })}
+                </p>
+              )}
+            </>
           ) : (
             <p className="text-sm italic text-muted-foreground opacity-50">
               {t("NoTransliterationAvailable")}

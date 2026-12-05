@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { VerseComplete } from "@/classes/Islam/Quran/Verse/Complete";
 import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { languageLabel } from "@/app/[locale]/i/q/logic/groupTranslationsByLanguage";
 
 type Props = {
     verse: VerseComplete;
@@ -33,9 +34,18 @@ const VerseTransliteration: React.FC<Props> = observer(({ verse }) => {
                 >
                     <div className="rounded-xl border border-border/40 bg-muted/40 px-4 py-3 text-center">
                         {transliteration ? (
-                            <p className="text-[13px] leading-relaxed italic text-muted-foreground">
-                                {stripHtml(transliteration.text)}
-                            </p>
+                            <>
+                                <p className="text-[13px] leading-relaxed italic text-muted-foreground">
+                                    {stripHtml(transliteration.text)}
+                                </p>
+                                {transliteration.language.code !== locale && (
+                                    <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/60">
+                                        {t("TransliterationLanguage", {
+                                            language: languageLabel(transliteration.language.code, transliteration.language.nameEnglish, locale),
+                                        })}
+                                    </p>
+                                )}
+                            </>
                         ) : (
                             <p className="text-[13px] italic text-muted-foreground/50">
                                 {t("NoTransliterationAvailable")}
