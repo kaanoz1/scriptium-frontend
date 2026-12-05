@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/topic/client";
 import { statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
@@ -8,9 +9,10 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   return buildMetadata({
-    title: "Hadith by Subject — Topical Index",
-    description: "Browse hadith by subject: faith, knowledge, worship, transactions, ethics, the sira (biography) and more, down to individual reports.",
+    title: t("HadithTopics.Title"),
+    description: t("HadithTopics.Description"),
     path: `/${locale}/i/h/ao/topic`,
     locale,
   });
