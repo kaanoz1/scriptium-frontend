@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/client";
@@ -11,10 +12,10 @@ const getOverview = cache(() => BackendApi.HadithArabicOnlyController.overview()
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   return buildMetadata({
-    title: "Arabic Hadith Corpus — 425 Books, Chains and Narrators",
-    description:
-      "Search and read over 700,000 hadith narrations from 425 classical books in Arabic: Sahih al-Bukhari, Sahih Muslim, the Sunan, Musnad Ahmad and more, with chains of narration and narrator grades.",
+    title: t("HadithCorpus.Title"),
+    description: t("HadithCorpus.Description"),
     path: `/${locale}/i/h/ao`,
     locale,
   });
