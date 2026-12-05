@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import UnknownError from "@/util/components/Error/UnknownError";
@@ -14,11 +15,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return buildMetadata({
-    title: "The Holy Qur'an — All 114 Surahs with Translations",
-    description:
-      "Browse all 114 surahs of the Qur'an. Read each chapter in Arabic with English translations, transliteration and word-by-word analysis.",
+    title: t("Quran.Title"),
+    description: t("Quran.Description"),
     path: `/${locale}/i/q`,
     locale,
   });
