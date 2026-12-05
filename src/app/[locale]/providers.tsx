@@ -1,6 +1,7 @@
 "use client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, ReactNode, useEffect } from "react";
+import { useLocale } from "next-intl";
 import { EnvGuard } from "@/util/EnvGuard";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider } from "@/util/components/ThemeProvider";
@@ -16,6 +17,7 @@ import GlobalLoadingOverlay from "@/components/GlobalLoadingOverlay";
 
 export default function Providers({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
+  const locale = useLocale();
 
   const [queryClient] = useState(
     () =>
@@ -35,7 +37,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     ArabicFontPreferences.getInstance().hydrate();
     HadithViewPreferences.getInstance().hydrate();
     QuranViewPreferences.getInstance().hydrate();
-    QuranTranslationPreferences.getInstance().hydrate();
+    QuranTranslationPreferences.getInstance().hydrate(locale);
     QuranTextVariationPreferences.getInstance().hydrate();
 
     const init = async () => {
@@ -49,7 +51,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     };
 
     init();
-  }, []);
+  }, [locale]);
 
   return (
     <ThemeProvider

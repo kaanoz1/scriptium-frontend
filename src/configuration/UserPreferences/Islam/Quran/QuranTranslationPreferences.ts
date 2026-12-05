@@ -23,6 +23,7 @@ export class QuranTranslationPreferences {
   /** Ids read from storage, applied when the translation list arrives. */
   private _savedIds: number[] | null = null;
   private _hydrated = false;
+  private _locale: string | null = null;
   private _isPersisting = false;
 
   private constructor() {
@@ -43,9 +44,10 @@ export class QuranTranslationPreferences {
     return this._preferredTranslations.length;
   }
 
-  public hydrate() {
+  public hydrate(locale?: string) {
     if (this._hydrated || typeof window === "undefined") return;
     this._hydrated = true;
+    this._locale = locale ?? null;
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
       if (Array.isArray(saved))
@@ -69,10 +71,12 @@ export class QuranTranslationPreferences {
       .map((id) => byId.get(id))
       .filter((t): t is TranslationComplete => t !== undefined);
 
+    const fallback =
+      this._allTranslations.find((t) => t.language.code === this._locale) ??
+      this._allTranslations.find((t) => t.id === this.defaultTranslationId);
+
     this._preferredTranslations =
-      restored.length > 0
-        ? restored
-        : this._allTranslations.filter((t) => t.id === this.defaultTranslationId);
+      restored.length > 0 ? restored : fallback ? [fallback] : [];
 
     this.startPersisting();
   }
