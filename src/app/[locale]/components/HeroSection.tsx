@@ -2,7 +2,7 @@
 
 import { motion, Variants } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { LuArrowUpRight, LuLock, LuSparkles } from "react-icons/lu";
+import { LuArrowUpRight, LuLock } from "react-icons/lu";
 import SearchBar from "@/components/Navbar/SearchBar";
 import LoadingLink from "@/components/LoadingLink";
 import {
@@ -59,13 +59,6 @@ const HeroSection = () => {
 
   return (
     <div className="flex w-full flex-col items-center gap-8 text-center">
-      <motion.div variants={itemVariants}>
-        <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/60 px-3.5 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-          <LuSparkles className="text-amber-500" size={13} />
-          {t("Eyebrow")}
-        </span>
-      </motion.div>
-
       <motion.div variants={itemVariants} className="space-y-5">
         <h1
           className={cn(
@@ -79,7 +72,7 @@ const HeroSection = () => {
           </span>
         </h1>
         <p className="mx-auto max-w-xl text-base text-muted-foreground text-balance sm:text-lg">
-          {t("HeroTagline")}
+          {t("Eyebrow")}
         </p>
       </motion.div>
 
