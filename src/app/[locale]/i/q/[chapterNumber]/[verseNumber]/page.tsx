@@ -1,5 +1,6 @@
 import { Metadata, NextPage } from "next";
 import { cache } from "react";
+import { getTranslations } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
@@ -47,38 +48,38 @@ const parseReference = (
 
 const chapterMeaning = (verse: TVerseBoth, locale: string) =>
   verse.chapter.meanings.find((m) => m.language.code === locale)?.text ??
-  verse.chapter.meanings.find((m) => m.language.code === "en")?.text ??
   verse.chapter.name;
 
-/** Prefer the default translation, then any translation in the page's language. */
 const pickTranslation = (verse: TVerseBoth, locale: string) =>
   verse.translations.find(
-    (t) => t.translation.id === DEFAULT_TRANSLATION_ID && t.text,
+    (t) => t.translation.language?.code === locale && t.text,
   ) ??
   verse.translations.find(
-    (t) => t.translation.language?.code === locale && t.text,
+    (t) => t.translation.id === DEFAULT_TRANSLATION_ID && t.text,
   ) ??
   verse.translations.find((t) => t.text);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chapterNumber, verseNumber, locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const ref = parseReference(chapterNumber, verseNumber);
-  if (!ref) return errorMetadata("Verse not found");
+  if (!ref) return errorMetadata(t("Errors.VerseNotFound"));
 
   const [c, v] = ref;
   const response = await getVerseData(c, v);
   if (response.status !== ResponseCodes.OK || !response.data)
-    return errorMetadata("Error");
+    return errorMetadata(t("Errors.Error"));
 
   const meaning = chapterMeaning(response.data, locale);
   const translation = pickTranslation(response.data, locale);
+  const values = { chapter: c, verse: v, meaning };
 
   const description = translation
     ? truncate(`${c}:${v} — ${translation.text}`)
-    : `Read verse ${v} of Surah ${meaning} (Qur'an ${c}:${v}) in Arabic with translations, transliteration and word-by-word root analysis.`;
+    : t("Verse.Description", values);
 
   return buildMetadata({
-    title: `Qur'an ${c}:${v} — Surah ${meaning}, Verse ${v}`,
+    title: t("Verse.Title", values),
     description,
     path: `/${locale}/i/q/${c}/${v}`,
     locale,
@@ -102,6 +103,7 @@ const Page: NextPage<Props> = async ({ params }) => {
 
   switch (response.status) {
     case ResponseCodes.OK: {
+      const t = await getTranslations({ locale, namespace: "Metadata" });
       const meaning = chapterMeaning(response.data, locale);
       return (
         <>
@@ -110,8 +112,14 @@ const Page: NextPage<Props> = async ({ params }) => {
               crumbs.home(locale),
               crumbs.islam(locale),
               crumbs.quran(locale),
-              { name: `${c}. ${meaning}`, path: `/${locale}/i/q/${c}` },
-              { name: `Verse ${v}`, path: `/${locale}/i/q/${c}/${v}` },
+              {
+                name: t("Chapter.Crumb", { number: c, meaning }),
+                path: `/${locale}/i/q/${c}`,
+              },
+              {
+                name: t("Crumbs.Verse", { number: v }),
+                path: `/${locale}/i/q/${c}/${v}`,
+              },
             ])}
           />
           <Client verse={response.data} />
