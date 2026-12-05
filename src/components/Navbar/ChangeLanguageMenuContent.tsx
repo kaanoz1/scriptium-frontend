@@ -11,6 +11,13 @@ const ChangeLanguageMenuContent = () => {
     const router = useRouter();
     const pathname = usePathname();
     const handleLanguageChange = (newLocale: string) => router.replace(pathname, {locale: newLocale})
+    const languageName = (code: string, fallback: string) => {
+        try {
+            return new Intl.DisplayNames([locale], {type: "language"}).of(code) ?? fallback;
+        } catch {
+            return fallback;
+        }
+    }
 
     return <div className="w-80 max-w-[calc(100vw-1rem)] p-4">
         <div className="mb-4">
@@ -27,25 +34,21 @@ const ChangeLanguageMenuContent = () => {
                 const localeInfo = SUPPORTED_LOCALES[localeKey];
                 const isSelected = locale === localeKey;
 
-
-                // Turkish is not active yet.
-                if(localeKey == "tr")
-                    return null;
-
                 return (
                     <li key={localeKey}>
                         <button
                             onClick={() => handleLanguageChange(localeKey)}
+                            aria-current={isSelected ? "true" : undefined}
                             className={`w-full flex items-center justify-between px-3 py-2 rounded-md transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 ${
                                 isSelected ? "bg-slate-100 dark:bg-slate-800 font-medium" : "text-slate-600 dark:text-slate-300"
                             }`}
                         >
                             <div className="flex flex-col items-start text-left">
-                                <span className="text-xs text-foreground font-semibold">
+                                <span lang={localeKey} className="text-xs text-foreground font-semibold">
                                     {localeInfo.nameOwn}
                                 </span>
                                 <span className="text-[11px] text-muted-foreground">
-                                    {localeInfo.nameEnglish}
+                                    {languageName(localeKey, localeInfo.nameEnglish)}
                                 </span>
                             </div>
                             {isSelected && <FiCheck className="w-4 h-4 text-primary shrink-0"/>}

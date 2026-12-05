@@ -297,8 +297,6 @@ const MobileHamburgerButton = () => {
               <SectionTitle>{t("Language")}</SectionTitle>
               <div className="flex flex-wrap gap-1.5">
                 {SUPPORTED_LOCAL_KEYS.map((key) => {
-                  // Turkish is not active yet.
-                  if (key === "tr") return null;
                   const info = SUPPORTED_LOCALES[key];
                   const selected = key === locale;
                   return (
@@ -319,7 +317,7 @@ const MobileHamburgerButton = () => {
                       <span className="font-mono text-[10px] uppercase opacity-70">
                         {key}
                       </span>
-                      {info.nameOwn}
+                      <span lang={key}>{info.nameOwn}</span>
                     </button>
                   );
                 })}
