@@ -13,13 +13,13 @@ const NotFoundError: React.FC<ErrorComponentProps> = ({
 
                                                       }) => {
     const t = useTranslations("Util.Components.Error.NotFound");
-    title = t("Title");
+
     const description = t("DefaultDescription");
 
     return (
         <ErrorTemplate
             icon={<LuFileQuestion size={48}/>}
-            title={title}
+            title={title ?? t("Title")}
             fullPage={fullPage}
             colors={{
                 text: "text-blue-600 dark:text-blue-400",

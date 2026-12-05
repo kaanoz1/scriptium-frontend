@@ -12,13 +12,13 @@ const ServerError: React.FC<ErrorComponentProps> = ({
                                                         children
                                                     }) => {
     const t = useTranslations("Util.Components.Error.ServerError");
-    title = t("Title");
+
     const description = t("DefaultDescription");
 
     return (
         <ErrorTemplate
             icon={<LuServerCrash size={48}/>}
-            title={title}
+            title={title ?? t("Title")}
             fullPage={fullPage}
             colors={{
                 text: "text-destructive",

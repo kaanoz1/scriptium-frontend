@@ -13,12 +13,12 @@ const UnknownError: React.FC<ErrorComponentProps> = ({
                                                      }) => {
 
     const t = useTranslations("Util.Components.Error.UnknownError");
-    title = t("Title");
+
     const description = t("DefaultDescription");
     return (
         <ErrorTemplate
             icon={<FiAlertOctagon size={48}/>}
-            title={title}
+            title={title ?? t("Title")}
             fullPage={fullPage}
             colors={{
                 text: "text-purple-600 dark:text-purple-400",

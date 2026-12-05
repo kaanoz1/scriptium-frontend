@@ -14,13 +14,13 @@ const RateLimitError: React.FC<ErrorComponentProps> = ({
 
 
     const t = useTranslations("Util.Components.Error.RateLimit");
-    title = t("Title");
+
     const description = t("DefaultDescription");
 
     return (
         <ErrorTemplate
             icon={<LuTimer size={48} />}
-            title={title}
+            title={title ?? t("Title")}
             fullPage={fullPage}
             colors={{
                 text: "text-amber-600 dark:text-amber-500",
