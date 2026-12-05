@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
@@ -14,11 +15,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return buildMetadata({
-    title: "Arabic Roots of the Qur'an — Complete Root Index",
-    description:
-      "Browse every Arabic root in the Qur'an with its number of occurrences. Open a root to see all the words derived from it and the verses where they appear.",
+    title: t("Roots.Title"),
+    description: t("Roots.Description"),
     path: `/${locale}/i/q/root`,
     locale,
   });
