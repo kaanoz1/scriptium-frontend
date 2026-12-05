@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/configuration";
+import { DEFAULT_LOCALE } from "@/locale/config";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 
 /**
@@ -10,7 +11,7 @@ import { BackendApi } from "@/tool/Fetchers/BackendApi";
  */
 export const revalidate = 86400;
 
-const LOCALE = "en"; // only English is live
+const LOCALE = DEFAULT_LOCALE;
 const FALLBACK = { narrators: 49_819, scholars: 1_015, pageSize: 45_000 };
 
 type Entry = MetadataRoute.Sitemap[number];

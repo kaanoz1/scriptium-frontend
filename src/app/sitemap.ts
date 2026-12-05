@@ -3,10 +3,10 @@ import { SITE_URL } from "@/configuration";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { VerseCountIndicator } from "@/util/Islam/Quran/Chapter/VerseCountIndicator";
+import { LOCALES } from "@/locale/config";
 
 export const revalidate = 86400; // regenerate daily (roots come from the API)
 
-const LOCALES = ["en"] as const; // only English is live
 
 type Entry = MetadataRoute.Sitemap[number];
 
