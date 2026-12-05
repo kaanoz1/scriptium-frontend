@@ -1,5 +1,6 @@
 import { Metadata, NextPage } from "next";
 import { cache } from "react";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
@@ -38,18 +39,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, latin: rawLatin } = await params;
   const latin = safeDecode(rawLatin);
 
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const response = await getRootData(latin);
   if (response.status === ResponseCodes.NOT_FOUND)
-    return errorMetadata("Root not found");
+    return errorMetadata(t("Errors.RootNotFound"));
   if (response.status !== ResponseCodes.OK || !response.data)
-    return errorMetadata("Error");
+    return errorMetadata(t("Errors.Error"));
 
   const root = response.data;
-  const occurrences = root.words.length;
+  const values = {
+    text: root.text,
+    latin: root.latin,
+    count: root.words.length,
+  };
 
   return buildMetadata({
-    title: `Root ${root.text} (${root.latin}) — Arabic Root in the Qur'an`,
-    description: `The Arabic root ${root.text} (${root.latin}) occurs ${occurrences} ${occurrences === 1 ? "time" : "times"} in the Qur'an. See every word derived from it and the verses where it appears, with translations.`,
+    title: t("Root.Title", values),
+    description: t("Root.Description", values),
     path: rootPath(locale, root.latin),
     locale,
   });
