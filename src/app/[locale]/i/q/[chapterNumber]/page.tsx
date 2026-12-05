@@ -40,11 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return errorMetadata(t("Errors.Error"));
 
   const chapter = response.data;
-  const meaning =
-    chapter.meanings.find((m) => m.language.code === locale)?.text ??
-    chapter.name;
+  const localMeaning = chapter.meanings.find(
+    (m) => m.language.code === locale,
+  )?.text;
   const values = {
-    meaning,
+    meaning: localMeaning ?? chapter.name,
     number: num,
     name: chapter.name,
     count: chapter.verses.length,
@@ -52,7 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildMetadata({
     title: t("Chapter.Title", values),
-    description: t("Chapter.Description", values),
+    description: t(
+      localMeaning ? "Chapter.Description" : "Chapter.DescriptionWithoutName",
+      values,
+    ),
     path: `/${locale}/i/q/${num}`,
     locale,
   });

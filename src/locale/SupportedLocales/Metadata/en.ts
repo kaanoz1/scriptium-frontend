@@ -80,6 +80,8 @@ export const enMetadata = {
     Title: "Surah {meaning} — Qur'an Chapter {number}",
     Description:
       "Read Surah {meaning}, chapter {number} of the Qur'an ({name}): all {count} verses in Arabic with translations, transliteration and word-by-word analysis.",
+    DescriptionWithoutName:
+      "Read Surah {meaning}, chapter {number} of the Qur'an: all {count} verses in Arabic with translations, transliteration and word-by-word analysis.",
     Crumb: "{number}. {meaning}",
   },
   Verse: {

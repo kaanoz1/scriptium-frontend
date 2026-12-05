@@ -82,6 +82,8 @@ export const deMetadata: MetadataMessages = {
     Title: "Sure {number}: {meaning} – Koran mit Übersetzung",
     Description:
       "Lesen Sie Sure {number} des Korans, {meaning} ({name}): alle {count} Verse auf Arabisch mit Übersetzungen, Transliteration und Wort-für-Wort-Analyse.",
+    DescriptionWithoutName:
+      "Lesen Sie Sure {number} des Korans, {meaning}: alle {count} Verse auf Arabisch mit Übersetzungen, Transliteration und Wort-für-Wort-Analyse.",
     Crumb: "{number}. {meaning}",
   },
   Verse: {

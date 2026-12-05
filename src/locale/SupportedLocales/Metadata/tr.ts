@@ -82,6 +82,8 @@ export const trMetadata: MetadataMessages = {
     Title: "{meaning} Suresi — Kur'an'ın {number}. Suresi",
     Description:
       "Kur'an'ın {number}. suresi olan {meaning} Suresi'ni ({name}) okuyun: {count} ayetin tamamı Arapçası, mealleri, transliterasyonu ve kelime kelime tahliliyle.",
+    DescriptionWithoutName:
+      "Kur'an'ın {number}. suresi olan {meaning} Suresi'ni okuyun: {count} ayetin tamamı Arapçası, mealleri, transliterasyonu ve kelime kelime tahliliyle.",
     Crumb: "{number}. {meaning}",
   },
   Verse: {
