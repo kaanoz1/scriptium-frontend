@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/scholar/[id]/client";
@@ -11,15 +12,19 @@ const getScholar = cache((id: number) => BackendApi.JarhTadilArabicOnlyControlle
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { locale, id } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const sid = positiveInt(id);
-  if (!sid) return errorMetadata("Scholar not found");
+  if (!sid) return errorMetadata(t("Errors.ScholarNotFound"));
   const res = await getScholar(sid);
-  if (!res.ok) return errorMetadata(res.status === 404 ? "Scholar not found" : "Error");
+  if (!res.ok) return errorMetadata(t(res.status === 404 ? "Errors.ScholarNotFound" : "Errors.Error"));
   const s = res.data;
   const sp = await searchParams;
   return buildMetadata({
-    title: `${s.knownAs} — Statements on Hadith Narrators`,
-    description: `${s.name}${s.deathYear ? ` (d. ${s.deathYear} AH)` : ""}: ${s.statementCount.toLocaleString("en")} jarh wa ta'dil statements about hadith narrators.`,
+    title: t("Scholar.Title", { name: s.knownAs }),
+    description: t("Scholar.Description", {
+      subject: s.deathYear ? t("Scholar.WithDeath", { name: s.name, year: s.deathYear }) : s.name,
+      count: s.statementCount,
+    }),
     path: `/${locale}/i/jt/ao/scholar/${s.id}`,
     locale,
     noindex: Boolean(sp.page),
