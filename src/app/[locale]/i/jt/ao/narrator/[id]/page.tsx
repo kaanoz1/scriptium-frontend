@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/narrator/[id]/client";
@@ -11,15 +12,24 @@ const getNarrator = cache((id: number) => BackendApi.JarhTadilArabicOnlyControll
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { locale, id } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const nid = positiveInt(id);
-  if (!nid) return errorMetadata("Narrator not found");
+  if (!nid) return errorMetadata(t("Errors.NarratorNotFound"));
   const res = await getNarrator(nid);
-  if (!res.ok) return errorMetadata(res.status === 404 ? "Narrator not found" : "Error");
+  if (!res.ok) return errorMetadata(t(res.status === 404 ? "Errors.NarratorNotFound" : "Errors.Error"));
   const n = res.data;
+  const named = n.rank ? t("Narrator.WithRank", { name: n.name, rank: n.rank }) : n.name;
+  const subject = n.deathYear ? t("Narrator.WithDeath", { subject: named, year: n.deathYear }) : named;
   const sp = await searchParams;
   return buildMetadata({
-    title: `${n.nickname || n.name} — Hadith Narrator`,
-    description: `${n.name}${n.rank ? ` (${n.rank})` : ""}${n.deathYear ? `, d. ${n.deathYear} AH` : ""}: narrator in ${n.hadithCount.toLocaleString("en")} hadiths, ${n.teacherCount} teachers, ${n.studentCount} students and ${n.statements.length} critics' statements.`,
+    title: t("Narrator.Title", { name: n.nickname || n.name }),
+    description: t("Narrator.Description", {
+      subject,
+      hadiths: n.hadithCount,
+      teachers: n.teacherCount,
+      students: n.studentCount,
+      statements: n.statements.length,
+    }),
     path: `/${locale}/i/jt/ao/narrator/${n.id}`,
     locale,
     noindex: n.isStub || Boolean(sp.page || sp.book || sp.grade),
