@@ -10,8 +10,7 @@ import {QuranTranslationPreferences} from "@/configuration/UserPreferences/Islam
 import AudioPlayButton
     from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/UtilToolButtons/AudioPlayButton";
 import ShareButton from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/UtilToolButtons/ShareButton";
-import QuranTranslationChangeButton
-    from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/UtilToolButtons/QuranTranslationChangeButton";
+import QuranTranslationChangeButton from "@/app/[locale]/i/q/components/QuranTranslationChangeButton";
 import QuranConfigurationButton
     from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/UtilToolButtons/QuranConfigurationButton";
 import PreviousVerseButton

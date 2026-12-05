@@ -7,7 +7,7 @@ import { RootPlain } from "@/classes/Islam/Quran/Root/Plain";
 
 import AudioPlayButton from "@/app/[locale]/i/q/root/[latin]/components/UtilToolButtons/AudioPlayButton";
 import ShareButton from "@/app/[locale]/i/q/root/[latin]/components/UtilToolButtons/ShareButton";
-import QuranTranslationChangeButton from "@/app/[locale]/i/q/root/[latin]/components/UtilToolButtons/QuranTranslationChangeButton";
+import QuranTranslationChangeButton from "@/app/[locale]/i/q/components/QuranTranslationChangeButton";
 import QuranConfigurationButton from "@/app/[locale]/i/q/root/[latin]/components/UtilToolButtons/QuranConfigurationButton";
 
 type Props = {

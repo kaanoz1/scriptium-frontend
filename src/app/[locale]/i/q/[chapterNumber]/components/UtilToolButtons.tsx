@@ -4,8 +4,7 @@ import React from "react";
 import {observer} from "mobx-react-lite";
 import AudioPlayButton from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/AudioPlayButton";
 import ShareButton from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/ShareButton";
-import QuranTranslationChangeButton
-    from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/QuranTranslationChangeButton";
+import QuranTranslationChangeButton from "@/app/[locale]/i/q/components/QuranTranslationChangeButton";
 import QuranConfigurationButton
     from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/QuranConfigurationButton";
 import PreviousChapterButton from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/PreviousChapterButton";
