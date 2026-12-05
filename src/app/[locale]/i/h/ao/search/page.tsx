@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/search/client";
 import { intInRange, positiveInt, SearchParams, statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
@@ -11,9 +12,10 @@ const MODES: THadithSearchMode[] = ["Smart", "Exact", "Phrase"];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   return buildMetadata({
-    title: "Search Hadith in Arabic",
-    description: "Full-text search across 715,000 hadith narrations in Arabic, with grade and book filters.",
+    title: t("HadithSearch.Title"),
+    description: t("HadithSearch.Description"),
     path: `/${locale}/i/h/ao/search`,
     locale,
     noindex: true,
