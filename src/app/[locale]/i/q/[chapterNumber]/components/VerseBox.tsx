@@ -28,9 +28,9 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
 
   const verseNumber = verse.sequence;
   const chapterNumber = chapter.sequence;
-  const transliteration = verse.transliterations.find(
-    (t) => t.language.code === locale,
-  );
+  const transliteration =
+    verse.transliterations.find((t) => t.language.code === locale) ??
+    verse.transliterations[0];
 
   const t = useTranslations(
     "Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseBox",

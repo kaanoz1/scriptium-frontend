@@ -20,7 +20,7 @@ const VerseTransliteration: React.FC<Props> = observer(({ verse }) => {
     const preferences = QuranViewPreferences.getInstance();
     const t = useTranslations("Pages.Islam.Quran.Chapter.Verse.Components.VerseTransliterations");
 
-    const transliteration = verse.transliterations.find(t => t.language.code === locale);
+    const transliteration = verse.transliterations.find(t => t.language.code === locale) ?? verse.transliterations[0];
 
     return (
         <AnimatePresence>
