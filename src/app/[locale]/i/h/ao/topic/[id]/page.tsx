@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import TopicClient from "@/app/[locale]/i/h/ao/topic/client";
@@ -11,14 +12,15 @@ const getTopic = cache((id: number) => BackendApi.HadithArabicOnlyController.top
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const tid = positiveInt(id);
-  if (!tid) return errorMetadata("Subject not found");
+  if (!tid) return errorMetadata(t("Errors.SubjectNotFound"));
   const res = await getTopic(tid);
-  if (!res.ok || !res.data.topic) return errorMetadata(res.status === 404 ? "Subject not found" : "Error");
+  if (!res.ok || !res.data.topic) return errorMetadata(t(res.status === 404 ? "Errors.SubjectNotFound" : "Errors.Error"));
   const path = [...res.data.path.map((p) => p.name), res.data.topic.name].join(" › ");
   return buildMetadata({
-    title: `${res.data.topic.name} — Hadith on this Subject`,
-    description: `Hadith on: ${path}. ${res.data.children.length} sub-entries.`,
+    title: t("HadithTopic.Title", { name: res.data.topic.name }),
+    description: t("HadithTopic.Description", { path, count: res.data.children.length }),
     path: `/${locale}/i/h/ao/topic/${tid}`,
     locale,
   });
