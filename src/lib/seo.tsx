@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/configuration";
+import {
+  DEFAULT_LOCALE,
+  HREFLANGS,
+  isLocale,
+  Locale,
+  LOCALES,
+  OPEN_GRAPH_LOCALES,
+} from "@/locale/config";
+import { MetadataMessages } from "@/locale/SupportedLocales/Metadata/types";
+import { enMetadata } from "@/locale/SupportedLocales/Metadata/en";
+import { trMetadata } from "@/locale/SupportedLocales/Metadata/tr";
+import { deMetadata } from "@/locale/SupportedLocales/Metadata/de";
+import { zhMetadata } from "@/locale/SupportedLocales/Metadata/zh";
 
 /**
  * Central SEO helpers. Every page should build its metadata through
@@ -9,8 +22,6 @@ import { SITE_URL } from "@/configuration";
  */
 
 export const SITE_NAME = "Scriptium";
-export const DEFAULT_DESCRIPTION =
-  "Scriptium is an open library of sacred texts and theological sources.";
 export const DEFAULT_OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
@@ -24,7 +35,27 @@ export const SOCIAL_PROFILES = [
   "https://github.com/scriptium",
 ];
 
-const OG_LOCALES: Record<string, string> = { en: "en_US", tr: "tr_TR" };
+const METADATA_MESSAGES: Record<Locale, MetadataMessages> = {
+  en: enMetadata,
+  tr: trMetadata,
+  de: deMetadata,
+  zh: zhMetadata,
+};
+
+const asLocale = (locale: string): Locale => (isLocale(locale) ? locale : DEFAULT_LOCALE);
+
+export const metadataMessages = (locale: string): MetadataMessages => METADATA_MESSAGES[asLocale(locale)];
+
+const withoutLocale = (path: string, locale: string): string =>
+  path === `/${locale}` ? "" : path.startsWith(`/${locale}/`) ? path.slice(locale.length + 1) : path;
+
+export const localeAlternates = (path: string, locale: string): Record<string, string> => {
+  const rest = withoutLocale(path, locale);
+  return {
+    ...Object.fromEntries(LOCALES.map((l) => [HREFLANGS[l], `/${l}${rest}`])),
+    "x-default": `/${DEFAULT_LOCALE}${rest}`,
+  };
+};
 
 type BuildMetadataOptions = {
   /** Page title without the site name; the layout's template appends " | Scriptium". */
@@ -59,8 +90,7 @@ export const buildMetadata = ({
     description,
     alternates: {
       canonical: path,
-      // Only English is live. Add a key per locale here once more are enabled.
-      languages: { [locale]: path, "x-default": path },
+      languages: localeAlternates(path, locale),
     },
     openGraph: {
       type,
@@ -68,7 +98,8 @@ export const buildMetadata = ({
       title: fullTitle,
       description,
       url: path,
-      locale: OG_LOCALES[locale] ?? OG_LOCALES.en,
+      locale: OPEN_GRAPH_LOCALES[asLocale(locale)],
+      alternateLocale: LOCALES.filter((l) => l !== asLocale(locale)).map((l) => OPEN_GRAPH_LOCALES[l]),
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
@@ -131,8 +162,8 @@ export const websiteJsonLd = (locale: string) => [
     "@type": "WebSite",
     name: SITE_NAME,
     url: absoluteUrl(`/${locale}`),
-    inLanguage: locale,
-    description: DEFAULT_DESCRIPTION,
+    inLanguage: HREFLANGS[asLocale(locale)],
+    description: metadataMessages(locale).Site.ShortDescription,
   },
   {
     "@context": "https://schema.org",
@@ -145,19 +176,46 @@ export const websiteJsonLd = (locale: string) => [
   },
 ];
 
+type CrumbKey = Exclude<keyof MetadataMessages["Crumbs"], "Verse">;
+
+const CRUMB_PATHS: Record<CrumbKey, string> = {
+  Home: "",
+  Islam: "/i",
+  Quran: "/i/q",
+  Roots: "/i/q/root",
+  Hadith: "/i/h",
+  HadithCorpus: "/i/h/ao",
+  HadithTopics: "/i/h/ao/topic",
+  JarhTadil: "/i/jt",
+  JarhTadilCorpus: "/i/jt/ao",
+  Narrators: "/i/jt/ao/narrator",
+  Scholars: "/i/jt/ao/scholar",
+  About: "/about",
+  Christianity: "/c",
+  Judaism: "/j",
+};
+
+const crumb = (key: CrumbKey) => (locale: string) => ({
+  name: metadataMessages(locale).Crumbs[key],
+  path: `/${locale}${CRUMB_PATHS[key]}`,
+});
+
 /** Common breadcrumb prefixes. */
 export const crumbs = {
-  home: (locale: string) => ({ name: "Home", path: `/${locale}` }),
-  islam: (locale: string) => ({ name: "Islam", path: `/${locale}/i` }),
-  quran: (locale: string) => ({ name: "Qur'an", path: `/${locale}/i/q` }),
-  roots: (locale: string) => ({ name: "Roots", path: `/${locale}/i/q/root` }),
-  hadith: (locale: string) => ({ name: "Hadith", path: `/${locale}/i/h` }),
-  hadithAo: (locale: string) => ({ name: "Arabic Hadith Corpus", path: `/${locale}/i/h/ao` }),
-  hadithTopics: (locale: string) => ({ name: "Subjects", path: `/${locale}/i/h/ao/topic` }),
-  jarhTadil: (locale: string) => ({ name: "Jarh wa Ta'dil", path: `/${locale}/i/jt` }),
-  jarhTadilAo: (locale: string) => ({ name: "Arabic Jarh wa Ta'dil Corpus", path: `/${locale}/i/jt/ao` }),
-  narrators: (locale: string) => ({ name: "Narrators", path: `/${locale}/i/jt/ao/narrator` }),
-  scholars: (locale: string) => ({ name: "Critics", path: `/${locale}/i/jt/ao/scholar` }),
+  home: crumb("Home"),
+  islam: crumb("Islam"),
+  quran: crumb("Quran"),
+  roots: crumb("Roots"),
+  hadith: crumb("Hadith"),
+  hadithAo: crumb("HadithCorpus"),
+  hadithTopics: crumb("HadithTopics"),
+  jarhTadil: crumb("JarhTadil"),
+  jarhTadilAo: crumb("JarhTadilCorpus"),
+  narrators: crumb("Narrators"),
+  scholars: crumb("Scholars"),
+  about: crumb("About"),
+  christianity: crumb("Christianity"),
+  judaism: crumb("Judaism"),
 };
 
 /** Breadcrumb prefix Home › Islam › Hadith › Arabic corpus. */
