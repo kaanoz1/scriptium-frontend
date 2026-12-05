@@ -2,11 +2,12 @@
 
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { LuScrollText, LuTriangleAlert } from "react-icons/lu";
+import { LuScrollText } from "react-icons/lu";
 import HadithListRow from "@/app/[locale]/i/h/ao/components/HadithListRow";
 import ArabicOnlyBadge from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/ArabicOnlyBadge";
 import LoadingLink from "@/components/LoadingLink";
 import { Button } from "@/components/ui/button";
+import SectionError from "@/util/components/Error/SectionError";
 import { VerseHadiths } from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/logic/useVerseHadiths";
 
 type Props = {
@@ -33,9 +34,8 @@ const VerseHadithTab: React.FC<Props> = ({ chapter, verse, hadiths }) => {
 
   if (hadiths.status === "error")
     return (
-      <div className="flex flex-col items-center gap-3 p-10 text-center text-sm text-muted-foreground">
-        <LuTriangleAlert size={24} />
-        <p>{t("HadithLoadError")}</p>
+      <div className="p-5">
+        <SectionError description={t("HadithLoadError")} onRetry={hadiths.retry} />
       </div>
     );
 

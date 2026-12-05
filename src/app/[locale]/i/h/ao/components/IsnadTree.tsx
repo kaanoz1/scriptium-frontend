@@ -9,6 +9,7 @@ import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Had
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import IsnadGraph from "@/app/[locale]/i/h/ao/components/IsnadGraph";
+import SectionError from "@/util/components/Error/SectionError";
 
 type Props = {
   title: string;
@@ -28,6 +29,7 @@ const IsnadTree: React.FC<Props> = observer(({ title, description, graph: initia
   const prefs = HadithViewPreferences.getInstance();
   const [graph, setGraph] = useState<TIsnadGraph | null>(initial);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [attempt, setAttempt] = useState(0);
 
   // Children's effects run before the page's: make sure the saved choice is in.
 
@@ -53,7 +55,12 @@ const IsnadTree: React.FC<Props> = observer(({ title, description, graph: initia
         setState("idle");
       } else setState("error");
     });
-  }, [show, graph, load]);
+  }, [show, graph, load, attempt]);
+
+  const retry = () => {
+    requested.current = false;
+    setAttempt((n) => n + 1);
+  };
 
   return (
     <section className="flex flex-col gap-3">
@@ -77,7 +84,7 @@ const IsnadTree: React.FC<Props> = observer(({ title, description, graph: initia
             <p className="text-sm text-muted-foreground">{t("Empty")}</p>
           )
         ) : state === "error" ? (
-          <p className="text-sm text-destructive">{t("Error")}</p>
+          <SectionError description={t("Error")} onRetry={retry} />
         ) : (
           <div className="flex h-40 items-center justify-center rounded-2xl border border-dashed border-border/60 text-sm text-muted-foreground">
             {t("Loading")}

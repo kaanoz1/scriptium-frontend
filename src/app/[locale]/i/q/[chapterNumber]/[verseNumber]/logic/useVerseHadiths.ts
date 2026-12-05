@@ -15,6 +15,7 @@ export type VerseHadiths = {
   hasMore: boolean;
   isLoadingMore: boolean;
   loadMore: () => void;
+  retry: () => void;
 };
 
 type State = {
@@ -79,14 +80,14 @@ export const useVerseHadiths = (chapter: number, verse: number): VerseHadiths =>
   const state = stored.key === key ? stored : emptyState(key);
   // Responses for a verse that is no longer on screen are dropped.
   const activeKey = useRef(key);
-
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     activeKey.current = key;
     requestPage(chapter, verse, 1).then((response) => {
       if (activeKey.current === key) setStored((prev) => applyPage(prev, key, 1, response));
     });
-  }, [chapter, verse, key]);
+  }, [chapter, verse, key, attempt]);
 
   const loadMore = useCallback(() => {
     if (state.status !== "ready" || state.isLoadingMore) return;
@@ -97,6 +98,11 @@ export const useVerseHadiths = (chapter: number, verse: number): VerseHadiths =>
     });
   }, [chapter, verse, key, state]);
 
+  const retry = useCallback(() => {
+    setStored(emptyState(key));
+    setAttempt((n) => n + 1);
+  }, [key]);
+
   return {
     status: state.status,
     items: state.items,
@@ -105,5 +111,6 @@ export const useVerseHadiths = (chapter: number, verse: number): VerseHadiths =>
     hasMore: state.status === "ready" && state.items.length < state.totalCount,
     isLoadingMore: state.isLoadingMore,
     loadMore,
+    retry,
   };
 };
