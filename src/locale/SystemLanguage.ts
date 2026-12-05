@@ -2,6 +2,7 @@ import { HadithMessages } from "@/locale/SupportedLocales/Hadith/types";
 import { JarhTadilMessages } from "@/locale/SupportedLocales/JarhTadil/types";
 import { StatisticsMessages } from "@/locale/SupportedLocales/Statistics/types";
 import { DevelopersMessages } from "@/locale/SupportedLocales/Developers/types";
+import { MetadataMessages } from "@/locale/SupportedLocales/Metadata/types";
 
 // TODO: Will be extended.
 
@@ -529,4 +530,5 @@ export type SystemLanguage = {
       };
     };
   };
+  Metadata: MetadataMessages;
 };

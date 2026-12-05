@@ -1,3 +1,4 @@
+import { zhMetadata } from "@/locale/SupportedLocales/Metadata/zh";
 import { zhHadith } from "@/locale/SupportedLocales/Hadith/zh";
 import { zhJarhTadil } from "@/locale/SupportedLocales/JarhTadil/zh";
 import { zhStatistics } from "@/locale/SupportedLocales/Statistics/zh";
@@ -630,6 +631,7 @@ export const zh: SystemLanguage = {
       },
     },
   },
+  Metadata: zhMetadata,
 } as const;
 
 export default zh;

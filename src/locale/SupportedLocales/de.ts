@@ -1,3 +1,4 @@
+import { deMetadata } from "@/locale/SupportedLocales/Metadata/de";
 import { deHadith } from "@/locale/SupportedLocales/Hadith/de";
 import { deJarhTadil } from "@/locale/SupportedLocales/JarhTadil/de";
 import { deStatistics } from "@/locale/SupportedLocales/Statistics/de";
@@ -663,6 +664,7 @@ export const de: SystemLanguage = {
       },
     },
   },
+  Metadata: deMetadata,
 } as const;
 
 export default de;

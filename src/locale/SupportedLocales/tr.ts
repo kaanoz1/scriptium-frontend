@@ -1,3 +1,4 @@
+import { trMetadata } from "@/locale/SupportedLocales/Metadata/tr";
 import { trHadith } from "@/locale/SupportedLocales/Hadith/tr";
 import { trJarhTadil } from "@/locale/SupportedLocales/JarhTadil/tr";
 import { trStatistics } from "@/locale/SupportedLocales/Statistics/tr";
@@ -686,6 +687,7 @@ export const tr: SystemLanguage = {
       },
     },
   },
+  Metadata: trMetadata,
 } as const;
 
 export default tr;

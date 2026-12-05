@@ -1,3 +1,4 @@
+import { enMetadata } from "@/locale/SupportedLocales/Metadata/en";
 import { enHadith } from "@/locale/SupportedLocales/Hadith/en";
 import { enJarhTadil } from "@/locale/SupportedLocales/JarhTadil/en";
 import { enStatistics } from "@/locale/SupportedLocales/Statistics/en";
@@ -687,6 +688,7 @@ export const en: SystemLanguage = {
       },
     },
   },
+  Metadata: enMetadata,
 } as const;
 
 export default en;
