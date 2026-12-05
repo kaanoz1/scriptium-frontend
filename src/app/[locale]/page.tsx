@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { buildMetadata, JsonLd, websiteJsonLd } from "@/lib/seo";
 import Client from "./client";
 
@@ -8,11 +9,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return buildMetadata({
-    title: "Scriptium — Theology Library of Sacred Texts & Scholarship",
-    description:
-      "An open theology library that collects and presents the world's sacred texts, theological and philosophical sources in a modern, accessible format.",
+    title: t("Home.Title"),
+    description: t("Home.Description"),
     path: `/${locale}`,
     locale,
     absoluteTitle: true,
