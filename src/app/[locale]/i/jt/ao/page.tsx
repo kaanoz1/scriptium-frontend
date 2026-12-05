@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/client";
 import { statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
@@ -8,10 +9,10 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   return buildMetadata({
-    title: "Arabic Jarh wa Ta'dil Corpus — 50,000 Narrators and Their Critics",
-    description:
-      "Browse about 50,000 hadith narrators with their grades, teachers and students, and over 127,000 statements by more than 1,000 critics of jarh wa ta'dil, in Arabic.",
+    title: t("JarhTadilCorpus.Title"),
+    description: t("JarhTadilCorpus.Description"),
     path: `/${locale}/i/jt/ao`,
     locale,
   });
