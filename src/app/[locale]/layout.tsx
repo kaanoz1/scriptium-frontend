@@ -132,7 +132,7 @@ export default async function RootLayout({
 
   if (!isLocale(locale)) notFound();
 
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
 
   return (
     <html
