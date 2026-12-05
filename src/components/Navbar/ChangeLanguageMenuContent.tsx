@@ -1,5 +1,6 @@
 import {SUPPORTED_LOCAL_KEYS, SUPPORTED_LOCALES} from "@/locale/SupportedLocales/_index";
 import {FiCheck} from "react-icons/fi";
+import {Sparkles} from "lucide-react";
 import {useTranslations} from "next-intl";
 import {useLocale} from "use-intl";
 import {usePathname, useRouter} from "@/navigation";
@@ -57,6 +58,11 @@ const ChangeLanguageMenuContent = () => {
                 );
             })}
         </ul>
+
+        <p className="mt-3 flex items-start gap-1.5 border-t pt-3 text-[11px] leading-snug text-muted-foreground">
+            <Sparkles className="mt-px size-3 shrink-0" aria-hidden/>
+            {t("AiNotice")}
+        </p>
     </div>
 }
 

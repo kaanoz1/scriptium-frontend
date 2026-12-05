@@ -15,7 +15,7 @@ import {
 import { FaCross, FaStarAndCrescent, FaStarOfDavid } from "react-icons/fa6";
 import { FaDiscord, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { Info, Moon, Sun, Terminal } from "lucide-react";
+import { Info, Moon, Sparkles, Sun, Terminal } from "lucide-react";
 import {
   Sheet,
   SheetClose,
@@ -322,6 +322,10 @@ const MobileHamburgerButton = () => {
                   );
                 })}
               </div>
+              <p className="mt-2.5 flex items-start gap-1.5 text-xs leading-snug text-muted-foreground">
+                <Sparkles className="mt-0.5 size-3 shrink-0" aria-hidden />
+                {bt("LanguageChange.AiNotice")}
+              </p>
             </section>
           </div>
         </ScrollArea>
