@@ -20,3 +20,8 @@ export const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
   de: "de_DE",
   zh: "zh_CN",
 };
+
+export const localeFromPath = (pathname: string | null): Locale => {
+  const segment = pathname?.split("/")[1];
+  return isLocale(segment) ? segment : DEFAULT_LOCALE;
+};
