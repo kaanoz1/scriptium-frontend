@@ -1,9 +1,8 @@
 import {noCredentialsApiClient} from "@/lib/NoCredentialApiClient";
 import {logger} from "@/lib/Logger";
 import {SerializedResponseConverter} from "@/util/types/SerializedResponse";
+import {failureStatus} from "@/tool/Fetchers/failureStatus";
 import {Response} from "@/util/types/Response";
-import axios from "axios";
-import {ResponseCodes} from "@/util/types/ResponseCodes";
 import {TChapterWithVerseCount} from "@/dto/Islam/Quran/Chapter/WithVerseCount";
 import {TChapterWithVerses} from "@/dto/Islam/Quran/Chapter/WithVerses";
 import {EnvGuard} from "@/util/EnvGuard"
@@ -29,19 +28,8 @@ export class ChapterController {
 
             return SerializedResponseConverter.toSerializedResponse(res);
         } catch (e) {
-            if (axios.isAxiosError(e)) {
-                if (!e.response && e.request)
-                    console.error("Network Error: Internet connection missing or server unreachable.");
-                return SerializedResponseConverter.createErrorResponse<TChapterWithVerseCount[]>(
-                    ResponseCodes.NETWORK_ERROR,
-                    []
-                );
-            }
-
-
-            logger.error("This should never happen. Unexpected error in ChapterController.list(): " + e);
             return SerializedResponseConverter.createErrorResponse<TChapterWithVerseCount[]>(
-                ResponseCodes.UNKNOWN_ERROR,
+                failureStatus(e, "ChapterController.list"),
                 []
             );
         }
@@ -63,19 +51,8 @@ export class ChapterController {
                 name: "Unknown",
             }
 
-            if (axios.isAxiosError(e)) {
-                if (!e.response && e.request)
-                    console.error("Network Error: Internet connection missing or server unreachable.");
-                return SerializedResponseConverter.createErrorResponse<TChapterWithVerses>(
-                    ResponseCodes.NETWORK_ERROR,
-                    fallbackData
-                );
-            }
-
-
-            logger.error("This should never happen. Unexpected error in ChapterController.list(): " + e);
             return SerializedResponseConverter.createErrorResponse<TChapterWithVerses>(
-                ResponseCodes.UNKNOWN_ERROR,
+                failureStatus(e, "ChapterController.get"),
                 fallbackData
             );
         }

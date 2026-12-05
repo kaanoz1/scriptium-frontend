@@ -3,8 +3,7 @@ import {Response} from "@/util/types/Response";
 import {EnvGuard} from "@/util/EnvGuard";
 import {logger} from "@/lib/Logger";
 import {SerializedResponseConverter} from "@/util/types/SerializedResponse";
-import axios from "axios";
-import {ResponseCodes} from "@/util/types/ResponseCodes";
+import {failureStatus} from "@/tool/Fetchers/failureStatus";
 import {TRootUpToQuran} from "@/dto/Islam/Quran/Root/UpToQuran";
 import {TRootPlain} from "@/dto/Islam/Quran/Root/Plain";
 import {TRootWithWordCount} from "@/dto/Islam/Quran/Root/WithWordCount";
@@ -37,18 +36,8 @@ export class RootController {
             const fallbackData = undefined as unknown as object as TRootUpToQuran;
 
 
-            if (axios.isAxiosError(e)) {
-                if (!e.response && e.request)
-                    console.error("Network Error: Internet connection missing or server unreachable.");
-                return SerializedResponseConverter.createErrorResponse<TRootUpToQuran>(
-                    ResponseCodes.NETWORK_ERROR,
-                    fallbackData
-                );
-            }
-
-            logger.error("This should never happen. Unexpected error in VerseController.get(chapterNumber: number, verseNumber: number): " + e);
             return SerializedResponseConverter.createErrorResponse<TRootUpToQuran>(
-                ResponseCodes.UNKNOWN_ERROR,
+                failureStatus(e, "RootController.get"),
                 fallbackData
             );
         }
@@ -71,18 +60,8 @@ export class RootController {
             const fallbackData = undefined as unknown as object as TRootPlain[];
 
 
-            if (axios.isAxiosError(e)) {
-                if (!e.response && e.request)
-                    console.error("Network Error: Internet connection missing or server unreachable.");
-                return SerializedResponseConverter.createErrorResponse<TRootPlain[]>(
-                    ResponseCodes.NETWORK_ERROR,
-                    fallbackData
-                );
-            }
-
-            logger.error("This should never happen. Unexpected error in VerseController.get(chapterNumber: number, verseNumber: number): " + e);
             return SerializedResponseConverter.createErrorResponse<TRootPlain[]>(
-                ResponseCodes.UNKNOWN_ERROR,
+                failureStatus(e, "RootController.list"),
                 fallbackData
             );
         }
@@ -104,18 +83,8 @@ export class RootController {
             const fallbackData = undefined as unknown as object as TRootWithWordCount[];
 
 
-            if (axios.isAxiosError(e)) {
-                if (!e.response && e.request)
-                    console.error("Network Error: Internet connection missing or server unreachable.");
-                return SerializedResponseConverter.createErrorResponse<TRootWithWordCount[]>(
-                    ResponseCodes.NETWORK_ERROR,
-                    fallbackData
-                );
-            }
-
-            logger.error("This should never happen. Unexpected error in VerseController.get(chapterNumber: number, verseNumber: number): " + e);
             return SerializedResponseConverter.createErrorResponse<TRootWithWordCount[]>(
-                ResponseCodes.UNKNOWN_ERROR,
+                failureStatus(e, "RootController.listAdvanced"),
                 fallbackData
             );
         }

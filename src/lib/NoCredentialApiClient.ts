@@ -7,5 +7,6 @@ export const noCredentialsApiClient = axios.create({
     "Content-Type": "application/json",
   },
   withCredentials: false,
+  timeout: 30_000,
   validateStatus: () => true,
 });

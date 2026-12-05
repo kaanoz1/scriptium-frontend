@@ -3,9 +3,8 @@ import {TTranslationComplete} from "@/dto/Islam/Quran/Translation/Complete";
 import {EnvGuard} from "@/util/EnvGuard";
 import {logger} from "@/lib/Logger";
 import {SerializedResponseConverter, TSerializedResponse} from "@/util/types/SerializedResponse";
+import {failureStatus} from "@/tool/Fetchers/failureStatus";
 import {Response} from "@/util/types/Response";
-import axios from "axios";
-import {ResponseCodes} from "@/util/types/ResponseCodes";
 import {TranslationComplete} from "@/classes/Islam/Quran/Translation/Complete";
 
 export class TranslationController {
@@ -35,18 +34,8 @@ export class TranslationController {
             const fallbackData = undefined as unknown as object as TTranslationComplete[];
 
 
-            if (axios.isAxiosError(e)) {
-                if (!e.response && e.request)
-                    console.error("Network Error: Internet connection missing or server unreachable.");
-                return SerializedResponseConverter.createErrorResponse<TTranslationComplete[]>(
-                    ResponseCodes.NETWORK_ERROR,
-                    fallbackData
-                );
-            }
-
-            logger.error("This should never happen. Unexpected error in VerseController.get(chapterNumber: number, verseNumber: number): " + e);
             return SerializedResponseConverter.createErrorResponse<TTranslationComplete[]>(
-                ResponseCodes.UNKNOWN_ERROR,
+                failureStatus(e, "TranslationController.list"),
                 fallbackData
             );
         }

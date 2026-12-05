@@ -1,4 +1,3 @@
-import axios from "axios";
 import { noCredentialsApiClient } from "@/lib/NoCredentialApiClient";
 import { Response } from "@/util/types/Response";
 import { EnvGuard } from "@/util/EnvGuard";
@@ -7,9 +6,12 @@ import {
   SerializedResponseConverter,
   TSerializedResponse,
 } from "@/util/types/SerializedResponse";
-import { ResponseCodes } from "@/util/types/ResponseCodes";
+import { failureStatus } from "@/tool/Fetchers/failureStatus";
 
-export type Query = Record<string, string | number | boolean | null | undefined>;
+export type Query = Record<
+  string,
+  string | number | boolean | null | undefined
+>;
 
 /**
  * GET `${base}${path}` with the same error semantics as the other
@@ -29,23 +31,20 @@ export async function apiGet<T>(
         ([, v]) => v !== undefined && v !== null && v !== "",
       ),
     );
-    const res = await noCredentialsApiClient.get<Response<T>>(`${base}${path}`, { params });
+    const res = await noCredentialsApiClient.get<Response<T>>(
+      `${base}${path}`,
+      { params },
+    );
     if (EnvGuard.isDevelopment) logger.info("Requested to : " + res.config.url);
     if (res.status < 200 || res.status >= 300 || !res.data)
-      return SerializedResponseConverter.createErrorResponse<T>(res.status, fallbackData);
-    return SerializedResponseConverter.toSerializedResponse(res);
-  } catch (e) {
-    if (axios.isAxiosError(e)) {
-      if (!e.response && e.request)
-        console.error("Network Error: Internet connection missing or server unreachable.");
       return SerializedResponseConverter.createErrorResponse<T>(
-        ResponseCodes.NETWORK_ERROR,
+        res.status,
         fallbackData,
       );
-    }
-    logger.error(`Unexpected error in ${caller} (${path}): ${e}`);
+    return SerializedResponseConverter.toSerializedResponse(res);
+  } catch (e) {
     return SerializedResponseConverter.createErrorResponse<T>(
-      ResponseCodes.UNKNOWN_ERROR,
+      failureStatus(e, caller),
       fallbackData,
     );
   }

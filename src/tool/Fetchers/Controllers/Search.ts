@@ -3,8 +3,7 @@ import {Response} from "@/util/types/Response";
 import {EnvGuard} from "@/util/EnvGuard";
 import {logger} from "@/lib/Logger";
 import {SerializedResponseConverter} from "@/util/types/SerializedResponse";
-import axios from "axios";
-import {ResponseCodes} from "@/util/types/ResponseCodes";
+import {failureStatus} from "@/tool/Fetchers/failureStatus";
 import {SearchResultPlain} from "@/classes/Shared/SearchResult/Plain";
 import {TSearchResultPlain} from "@/dto/Shared/SearchResult/Plain";
 
@@ -36,18 +35,8 @@ export class SearchController {
             const fallbackData = undefined as unknown as object as TSearchResultPlain;
 
 
-            if (axios.isAxiosError(e)) {
-                if (!e.response && e.request)
-                    console.error("Network Error: Internet connection missing or server unreachable.");
-                return SerializedResponseConverter.createErrorResponse<TSearchResultPlain>(
-                    ResponseCodes.NETWORK_ERROR,
-                    fallbackData
-                );
-            }
-
-            logger.error("This should never happen. Unexpected error in VerseController.get(chapterNumber: number, verseNumber: number): " + e);
             return SerializedResponseConverter.createErrorResponse<TSearchResultPlain>(
-                ResponseCodes.UNKNOWN_ERROR,
+                failureStatus(e, "SearchController.contextSearch"),
                 fallbackData
             );
         }
@@ -69,18 +58,8 @@ export class SearchController {
             const fallbackData = undefined as unknown as object as TSearchResultPlain;
 
 
-            if (axios.isAxiosError(e)) {
-                if (!e.response && e.request)
-                    console.error("Network Error: Internet connection missing or server unreachable.");
-                return SerializedResponseConverter.createErrorResponse<TSearchResultPlain>(
-                    ResponseCodes.NETWORK_ERROR,
-                    fallbackData
-                );
-            }
-
-            logger.error("This should never happen. Unexpected error in VerseController.get(chapterNumber: number, verseNumber: number): " + e);
             return SerializedResponseConverter.createErrorResponse<TSearchResultPlain>(
-                ResponseCodes.UNKNOWN_ERROR,
+                failureStatus(e, "SearchController.textSearch"),
                 fallbackData
             );
         }
