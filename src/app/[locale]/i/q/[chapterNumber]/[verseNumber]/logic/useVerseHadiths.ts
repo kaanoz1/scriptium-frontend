@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { THadithListItem, TPaged } from "@/dto/Islam/Hadith/ArabicOnly";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { TSerializedResponse } from "@/util/types/SerializedResponse";
+import { useRequestFailureToast } from "@/util/components/Error/useRequestFailureToast";
 
 export const VERSE_HADITH_PAGE_SIZE = 10;
 
@@ -81,6 +82,7 @@ export const useVerseHadiths = (chapter: number, verse: number): VerseHadiths =>
   // Responses for a verse that is no longer on screen are dropped.
   const activeKey = useRef(key);
   const [attempt, setAttempt] = useState(0);
+  const notifyFailure = useRequestFailureToast();
 
   useEffect(() => {
     activeKey.current = key;
@@ -89,14 +91,19 @@ export const useVerseHadiths = (chapter: number, verse: number): VerseHadiths =>
     });
   }, [chapter, verse, key, attempt]);
 
-  const loadMore = useCallback(() => {
-    if (state.status !== "ready" || state.isLoadingMore) return;
-    const next = state.page + 1;
-    setStored({ ...state, isLoadingMore: true });
-    requestPage(chapter, verse, next).then((response) => {
-      if (activeKey.current === key) setStored((prev) => applyPage(prev, key, next, response));
-    });
-  }, [chapter, verse, key, state]);
+  const loadMore = useCallback(
+    function load() {
+      if (state.status !== "ready" || state.isLoadingMore) return;
+      const next = state.page + 1;
+      setStored({ ...state, isLoadingMore: true });
+      requestPage(chapter, verse, next).then((response) => {
+        if (activeKey.current !== key) return;
+        setStored((prev) => applyPage(prev, key, next, response));
+        if (!response.ok) notifyFailure(response.status, load);
+      });
+    },
+    [chapter, verse, key, state, notifyFailure],
+  );
 
   const retry = useCallback(() => {
     setStored(emptyState(key));

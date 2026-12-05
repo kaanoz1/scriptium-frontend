@@ -20,6 +20,7 @@ import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 import { hijri } from "@/util/Islam/Hadith/Codes";
+import { useRequestFailureToast } from "@/util/components/Error/useRequestFailureToast";
 
 type Props = { narrator: TNarratorComplete; hadiths: TPaged<THadithListItem>; activeBook: number | null };
 
@@ -33,6 +34,7 @@ const Links: React.FC<{
   const [items, setItems] = useState(initial);
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
+  const notifyFailure = useRequestFailureToast();
 
   const more = async () => {
     setBusy(true);
@@ -44,7 +46,7 @@ const Links: React.FC<{
         return [...prev, ...res.data.items.filter((i) => !seen.has(i.narrator.id))];
       });
       setPage(next);
-    }
+    } else notifyFailure(res.status, more);
     setBusy(false);
   };
 
