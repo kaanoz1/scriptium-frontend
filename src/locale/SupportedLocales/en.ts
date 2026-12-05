@@ -115,8 +115,6 @@ export const en: SystemLanguage = {
     Home: {
       HeroSubtitle: "Theology library.",
       Eyebrow: "Open theology library",
-      HeroTagline:
-        "Read, search and study the world's sacred texts, word by word, root by root.",
       CollectionTitle: "Traditions",
       CollectionDescription:
         "Choose a tradition to explore its sacred texts and scholarship.",

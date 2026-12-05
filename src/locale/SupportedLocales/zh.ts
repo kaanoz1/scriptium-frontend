@@ -113,7 +113,6 @@ export const zh: SystemLanguage = {
     Home: {
       HeroSubtitle: "神学图书馆。",
       Eyebrow: "开放的神学图书馆",
-      HeroTagline: "逐词、逐个词根地阅读、搜索和研习世界各大宗教的经典。",
       CollectionTitle: "宗教传统",
       CollectionDescription: "选择一个宗教传统，探索它的经典与学术。",
       Explore: "探索",

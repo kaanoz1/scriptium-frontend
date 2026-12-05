@@ -120,7 +120,6 @@ export type SystemLanguage = {
     Home: {
       HeroSubtitle: string;
       Eyebrow: string;
-      HeroTagline: string;
       CollectionTitle: string;
       CollectionDescription: string;
       Explore: string;

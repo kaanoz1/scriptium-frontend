@@ -120,8 +120,6 @@ export const tr: SystemLanguage = {
     Home: {
       HeroSubtitle: "Evrensel teoloji kütüphanesi.",
       Eyebrow: "Açık teoloji kütüphanesi",
-      HeroTagline:
-        "Dünyanın kutsal metinlerini kelime kelime, kök kök okuyun, arayın ve inceleyin.",
       CollectionTitle: "Gelenekler",
       CollectionDescription:
         "Kutsal metinlerini ve ilmi mirasını keşfetmek için bir gelenek seçin.",

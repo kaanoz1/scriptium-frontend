@@ -114,8 +114,6 @@ export const de: SystemLanguage = {
     Home: {
       HeroSubtitle: "Theologische Bibliothek.",
       Eyebrow: "Offene theologische Bibliothek",
-      HeroTagline:
-        "Die heiligen Schriften der Welt lesen, durchsuchen und erforschen – Wort für Wort, Wurzel für Wurzel.",
       CollectionTitle: "Traditionen",
       CollectionDescription:
         "Wählen Sie eine Tradition, um ihre heiligen Schriften und ihre Gelehrsamkeit zu entdecken.",
