@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import Client from "@/app/[locale]/i/client";
 import { breadcrumbJsonLd, buildMetadata, crumbs, JsonLd } from "@/lib/seo";
 
@@ -8,11 +9,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return buildMetadata({
-    title: "Islam — the Qur'an and the Islamic Sciences",
-    description:
-      "Read the Qur'an with translations and word-by-word analysis, and explore the classical Islamic sciences: tafsir, hadith, jarh wa ta'dil, fiqh, kalam and more.",
+    title: t("Islam.Title"),
+    description: t("Islam.Description"),
     path: `/${locale}/i`,
     locale,
   });
