@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/quran/[chapter]/[verse]/client";
 import { positiveInt, SearchParams, statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
@@ -16,12 +17,13 @@ const parse = (c: string, v: string): [number, number] | null => {
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { locale, chapter, verse } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const ref = parse(chapter, verse);
-  if (!ref) return errorMetadata("Verse not found");
+  if (!ref) return errorMetadata(t("Errors.VerseNotFound"));
   const sp = await searchParams;
   return buildMetadata({
-    title: `Hadith Citing Qur'an ${ref[0]}:${ref[1]}`,
-    description: `Hadith narrations that quote verse ${ref[0]}:${ref[1]} of the Qur'an, in Arabic with their grades.`,
+    title: t("HadithQuran.Title", { ref: `${ref[0]}:${ref[1]}` }),
+    description: t("HadithQuran.Description", { ref: `${ref[0]}:${ref[1]}` }),
     path: `/${locale}/i/h/ao/quran/${ref[0]}/${ref[1]}`,
     locale,
     noindex: Boolean(sp.page),
