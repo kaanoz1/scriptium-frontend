@@ -286,6 +286,7 @@ export type SystemLanguage = {
               };
               VerseBox: {
                 NoTransliterationAvailable: string;
+                TransliterationLanguage: string;
                 VerseBoxTranslation: {
                   NoProvidedTranslation: string;
                 };
@@ -313,6 +314,7 @@ export type SystemLanguage = {
               };
               VerseTransliterations: {
                 NoTransliterationAvailable: string;
+                TransliterationLanguage: string;
               };
               VerseWordTable: {
                 Sequence: string;

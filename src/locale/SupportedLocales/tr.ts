@@ -336,6 +336,7 @@ export const tr: SystemLanguage = {
               VerseBox: {
                 NoTransliterationAvailable:
                   "Bu ayet için okunuş bilgisi mevcut değil.",
+                TransliterationLanguage: "{language} transliterasyon",
                 VerseBoxTranslation: {
                   NoProvidedTranslation: "Seçili kaynak için meal bulunamadı.",
                 },
@@ -351,6 +352,7 @@ export const tr: SystemLanguage = {
               VerseTransliterations: {
                 NoTransliterationAvailable:
                   "Bu ayet için okunuş bilgisi mevcut değil.",
+                TransliterationLanguage: "{language} transliterasyon",
               },
               VerseWordTable: {
                 Sequence: "Sıra",

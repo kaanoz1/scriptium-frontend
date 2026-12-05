@@ -310,6 +310,7 @@ export const zh: SystemLanguage = {
               },
               VerseBox: {
                 NoTransliterationAvailable: "这节经文暂无音译。",
+                TransliterationLanguage: "{language}音译",
                 VerseBoxTranslation: {
                   NoProvidedTranslation: "所选来源没有这节经文的译文。",
                 },
@@ -324,6 +325,7 @@ export const zh: SystemLanguage = {
               },
               VerseTransliterations: {
                 NoTransliterationAvailable: "这节经文暂无音译。",
+                TransliterationLanguage: "{language}音译",
               },
               VerseWordTable: {
                 Sequence: "序号",

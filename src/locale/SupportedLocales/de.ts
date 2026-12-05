@@ -324,6 +324,7 @@ export const de: SystemLanguage = {
               },
               VerseBox: {
                 NoTransliterationAvailable: "Für diesen Vers gibt es keine Transliteration.",
+                TransliterationLanguage: "Transliteration ({language})",
                 VerseBoxTranslation: {
                   NoProvidedTranslation: "Für die gewählte Quelle gibt es keine Übersetzung.",
                 },
@@ -338,6 +339,7 @@ export const de: SystemLanguage = {
               },
               VerseTransliterations: {
                 NoTransliterationAvailable: "Für diesen Vers gibt es keine Transliteration.",
+                TransliterationLanguage: "Transliteration ({language})",
               },
               VerseWordTable: {
                 Sequence: "Nr.",

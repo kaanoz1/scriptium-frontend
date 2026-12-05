@@ -335,6 +335,7 @@ export const en: SystemLanguage = {
               VerseBox: {
                 NoTransliterationAvailable:
                   "No transliteration available for this verse.",
+                TransliterationLanguage: "{language} transliteration",
                 VerseBoxTranslation: {
                   NoProvidedTranslation:
                     "No translation available for the selected source.",
@@ -351,6 +352,7 @@ export const en: SystemLanguage = {
               VerseTransliterations: {
                 NoTransliterationAvailable:
                   "No transliteration available for this verse.",
+                TransliterationLanguage: "{language} transliteration",
               },
               VerseWordTable: {
                 Sequence: "Sequence",
