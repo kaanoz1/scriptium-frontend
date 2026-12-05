@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import React from "react";
 import Providers from "./providers";
 import { EnvGuard } from "@/util/EnvGuard";
-import { Geist } from "next/font/google";
+import { geist } from "@/fonts";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar/Navbar";
 import { NextIntlClientProvider } from "next-intl";
@@ -17,8 +17,6 @@ import {
   isLocale,
   OPEN_GRAPH_LOCALES,
 } from "@/locale/config";
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const SITE_URL = "https://scriptium.net";
 const SITE_NAME = "Scriptium";

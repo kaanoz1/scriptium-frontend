@@ -1,6 +1,9 @@
 // noinspection JSUnusedGlobalSymbols
 
-import { Inter, Instrument_Serif, Outfit, Space_Grotesk, Syne } from 'next/font/google';
+import { Geist, Inter, Instrument_Serif, Outfit, Space_Grotesk, Syne } from 'next/font/google';
+
+export const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+
 export const inter = Inter({
     subsets: ['latin'],
     display: 'swap',

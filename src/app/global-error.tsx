@@ -5,6 +5,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import ErrorScreen from "@/util/components/Error/ErrorScreen";
+import { geist } from "@/fonts";
+import { cn } from "@/lib/utils";
 import { HREFLANGS, localeFromPath } from "@/locale/config";
 import { ERROR_MESSAGES } from "@/locale/SupportedLocales/Errors";
 
@@ -21,7 +23,10 @@ export default function GlobalError({ error, unstable_retry }: Props) {
   }, [error]);
 
   return (
-    <html lang={HREFLANGS[locale]} className="h-full antialiased">
+    <html
+      lang={HREFLANGS[locale]}
+      className={cn("h-full antialiased", geist.variable)}
+    >
       <body className="m-0 h-full p-0 font-sans">
         <NextIntlClientProvider
           locale={locale}
