@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import Client from "@/app/[locale]/j/client";
 import { breadcrumbJsonLd, buildMetadata, crumbs, JsonLd } from "@/lib/seo";
 
@@ -8,11 +9,11 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return buildMetadata({
-    title: "Judaism — Tanakh, Talmud & Rabbinic Literature",
-    description:
-      "Jewish scripture and scholarship on Scriptium: the Tanakh, Mishnah, Talmud, Midrash, Targum, Halakha, responsa and Kabbalah. Coming soon.",
+    title: t("Judaism.Title"),
+    description: t("Judaism.Description"),
     path: `/${locale}/j`,
     locale,
     // TODO: Only "coming soon" placeholders so far: keep it out of search results until it has content.
@@ -28,7 +29,7 @@ const Page: NextPage<Props> = async ({ params }) => {
       <JsonLd
         data={breadcrumbJsonLd([
           crumbs.home(locale),
-          { name: "Judaism", path: `/${locale}/j` },
+          crumbs.judaism(locale),
         ])}
       />
       <Client />
