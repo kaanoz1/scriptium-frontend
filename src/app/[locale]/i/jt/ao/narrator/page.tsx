@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/narrator/client";
 import { intInRange, positiveInt, SearchParams, statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
@@ -8,11 +9,11 @@ type Props = { params: Promise<{ locale: string }>; searchParams: SearchParams }
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const sp = await searchParams;
   return buildMetadata({
-    title: "Hadith Narrators (Rijal) — Grades, Teachers and Students",
-    description:
-      "Browse about 50,000 hadith narrators with their reliability grades, dates, teachers, students, jarh wa ta'dil statements and every hadith they transmitted.",
+    title: t("Narrators.Title"),
+    description: t("Narrators.Description"),
     path: `/${locale}/i/jt/ao/narrator`,
     locale,
     noindex: Boolean(sp.q || sp.page || sp.rank),
