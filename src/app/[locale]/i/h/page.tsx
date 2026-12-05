@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import Client from "@/app/[locale]/i/h/client";
 import { breadcrumbJsonLd, buildMetadata, crumbs, JsonLd } from "@/lib/seo";
 
@@ -6,10 +7,10 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   return buildMetadata({
-    title: "Hadith — Reports and Their Chains of Narration",
-    description:
-      "Read hadith collections in the original Arabic with every chain of narration, narrator biographies, jarh wa ta'dil statements and the subject index.",
+    title: t("Hadith.Title"),
+    description: t("Hadith.Description"),
     path: `/${locale}/i/h`,
     locale,
   });
