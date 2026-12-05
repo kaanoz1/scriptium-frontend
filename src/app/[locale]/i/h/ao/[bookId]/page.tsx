@@ -1,4 +1,5 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/[bookId]/client";
@@ -15,16 +16,21 @@ const getBook = cache((id: number) => BackendApi.HadithArabicOnlyController.book
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { locale, bookId } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const id = positiveInt(bookId);
-  if (!id) return errorMetadata("Book not found");
+  if (!id) return errorMetadata(t("Errors.BookNotFound"));
   const res = await getBook(id);
-  if (!res.ok) return errorMetadata(res.status === 404 ? "Book not found" : "Error");
+  if (!res.ok) return errorMetadata(t(res.status === 404 ? "Errors.BookNotFound" : "Errors.Error"));
   const b = res.data;
   const sp = await searchParams;
   const filtered = Boolean(sp.page || sp.grade || sp.type);
   return buildMetadata({
-    title: `${b.name} — ${b.authorName}`,
-    description: `${b.name} by ${b.authorName}${b.authorDeathYear ? ` (d. ${b.authorDeathYear} AH)` : ""}: ${b.hadithCount.toLocaleString("en")} hadiths in Arabic with their chains of narration and grades.`,
+    title: t("HadithBook.Title", { name: b.name, author: b.authorName }),
+    description: t("HadithBook.Description", {
+      name: b.name,
+      author: b.authorDeathYear ? t("HadithBook.AuthorDied", { author: b.authorName, year: b.authorDeathYear }) : b.authorName,
+      count: b.hadithCount,
+    }),
     path: `/${locale}/i/h/ao/${b.id}`,
     locale,
     noindex: filtered,
