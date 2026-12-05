@@ -57,7 +57,7 @@ const ErrorScreen: React.FC<ErrorScreenProps> = ({
       icon={<Icon size={44} />}
       title={title ?? t(`${messages}.Title`)}
       fullPage={fullPage}
-      colors={{ text: tone.text, bg: "", glow: tone.glow }}
+      colors={{ text: tone.text, glow: tone.glow }}
     >
       <p className="max-w-md text-lg text-muted-foreground">
         {description ??

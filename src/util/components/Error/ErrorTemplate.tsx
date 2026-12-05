@@ -12,7 +12,6 @@ export type ErrorTemplateProps = {
   children: React.ReactNode;
   colors: {
     text: string;
-    bg: string;
     glow: string;
   };
   fullPage?: boolean;

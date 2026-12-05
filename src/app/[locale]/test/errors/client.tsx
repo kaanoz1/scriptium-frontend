@@ -14,273 +14,11 @@ import {
   LuChevronUp,
   LuChevronDown,
 } from "react-icons/lu";
-import ErrorScreen from "@/util/components/Error/ErrorScreen";
-import ThisPageIsUnderConstruction from "@/util/components/ThisPageIsUnderConstruction";
-import {
-  BadRequestError,
-  CrashError,
-  ForbiddenError,
-  InlineSectionError,
-  MaintenanceError,
-  OfflineError,
-  TimeoutError,
-} from "./drafts/DraftErrors";
-import {
-  ContentDisabledError,
-  ContentLicensingError,
-  ContentTemporarilyDisabledError,
-  ContentUnderReviewError,
-  InlineNoticesPreview,
-  UnverifiedContentPreview,
-} from "./drafts/ContentStates";
+import { useRequestFailureToast } from "@/util/components/Error/useRequestFailureToast";
+import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { instrumentSerif } from "@/fonts";
 import { cn } from "@/lib/utils";
-
-type Group = "live" | "draft" | "content" | "toast";
-
-type Entry = {
-  id: string;
-  group: Group;
-  label: string;
-  code: string;
-  file: string;
-  usage: string;
-  url: string;
-  embeddable?: boolean;
-  render?: (fullPage: boolean) => React.ReactNode;
-};
-
-const QURAN_ROUTES =
-  "/i/q, /i/q/[chapter], /i/q/[chapter]/[verse], /i/q/root, /i/q/root/[latin]";
-
-const ENTRIES: Entry[] = [
-  {
-    id: "not-found",
-    group: "live",
-    label: "Not found",
-    code: "404",
-    file: "src/util/components/Error/ErrorScreen.tsx",
-    usage: `Backend returns NOT_FOUND on ${QURAN_ROUTES}`,
-    url: "/en/i/q/115",
-    embeddable: true,
-    render: (fp) => <ErrorScreen kind="notFound" fullPage={fp} />,
-  },
-  {
-    id: "rate-limit",
-    group: "live",
-    label: "Rate limited",
-    code: "429",
-    file: "src/util/components/Error/ErrorScreen.tsx",
-    usage: `Backend returns TOO_MANY_REQUESTS on ${QURAN_ROUTES}`,
-    url: "/en/i/q/2",
-    embeddable: true,
-    render: (fp) => <ErrorScreen kind="rateLimit" fullPage={fp} />,
-  },
-  {
-    id: "server-error",
-    group: "live",
-    label: "Server error",
-    code: "500",
-    file: "src/util/components/Error/ErrorScreen.tsx",
-    usage: `Backend returns INTERNAL_SERVER_ERROR on ${QURAN_ROUTES}`,
-    url: "/en/i/q/2/255",
-    embeddable: true,
-    render: (fp) => <ErrorScreen kind="serverError" fullPage={fp} />,
-  },
-  {
-    id: "unknown-error",
-    group: "live",
-    label: "Unknown error",
-    code: "???",
-    file: "src/util/components/Error/ErrorScreen.tsx",
-    usage: `Any other or unreachable response on ${QURAN_ROUTES}`,
-    url: "/en/i/q/root/ktb",
-    embeddable: true,
-    render: (fp) => <ErrorScreen kind="unknown" fullPage={fp} />,
-  },
-  {
-    id: "under-construction",
-    group: "live",
-    label: "Under construction",
-    code: "WIP",
-    file: "src/util/components/ThisPageIsUnderConstruction.tsx",
-    usage: "/statistics, /developers, /discord",
-    url: "/en/statistics",
-    render: () => <ThisPageIsUnderConstruction />,
-  },
-  {
-    id: "bad-request",
-    group: "draft",
-    label: "Invalid request",
-    code: "400",
-    file: "src/app/[locale]/test/errors/drafts/DraftErrors.tsx",
-    usage:
-      "Malformed parameters, such as a non-numeric chapter or verse. These currently fall through to Unknown error.",
-    url: "/en/i/q/abc/12",
-    embeddable: true,
-    render: (fp) => <BadRequestError fullPage={fp} />,
-  },
-  {
-    id: "forbidden",
-    group: "draft",
-    label: "Access restricted",
-    code: "403",
-    file: "src/app/[locale]/test/errors/drafts/DraftErrors.tsx",
-    usage: "Restricted resources that require permission (for future use).",
-    url: "/en/i/q/admin",
-    embeddable: true,
-    render: (fp) => <ForbiddenError fullPage={fp} />,
-  },
-  {
-    id: "maintenance",
-    group: "draft",
-    label: "Maintenance",
-    code: "503",
-    file: "src/app/[locale]/test/errors/drafts/DraftErrors.tsx",
-    usage:
-      "The backend reports SERVICE_UNAVAILABLE during deployments or database migrations.",
-    url: "/en/i/q",
-    embeddable: true,
-    render: (fp) => <MaintenanceError fullPage={fp} />,
-  },
-  {
-    id: "timeout",
-    group: "draft",
-    label: "Timeout",
-    code: "504",
-    file: "src/app/[locale]/test/errors/drafts/DraftErrors.tsx",
-    usage: "A gateway or fetch timeout, for example on very large root pages.",
-    url: "/en/i/q/root/qwl",
-    embeddable: true,
-    render: (fp) => <TimeoutError fullPage={fp} />,
-  },
-  {
-    id: "offline",
-    group: "draft",
-    label: "Offline",
-    code: "NET",
-    file: "src/app/[locale]/test/errors/drafts/DraftErrors.tsx",
-    usage: "A client-side request fails because the device has no connection.",
-    url: "/en/i/q/18",
-    embeddable: true,
-    render: (fp) => <OfflineError fullPage={fp} />,
-  },
-  {
-    id: "crash",
-    group: "draft",
-    label: "Render crash",
-    code: "JS",
-    file: "src/app/[locale]/test/errors/drafts/DraftErrors.tsx",
-    usage:
-      "Would power an `error.tsx` boundary. The app has none yet, so a crash currently shows Next.js's default screen.",
-    url: "/en/i/q/1/1",
-    embeddable: true,
-    render: (fp) => <CrashError fullPage={fp} />,
-  },
-  {
-    id: "inline",
-    group: "draft",
-    label: "Section failed",
-    code: "PART",
-    file: "src/app/[locale]/test/errors/drafts/DraftErrors.tsx",
-    usage:
-      "One part of a page (translations, word table) fails to load while the rest renders.",
-    url: "/en/i/q/2/255",
-    render: () => (
-      <div className="flex flex-col gap-4 p-6 md:p-10">
-        <div className="h-28 rounded-2xl border border-border/60 bg-card/60" />
-        <InlineSectionError />
-        <div className="h-40 rounded-2xl border border-border/60 bg-card/60" />
-      </div>
-    ),
-  },
-  {
-    id: "content-disabled",
-    group: "content",
-    label: "Disabled",
-    code: "410",
-    file: "src/app/[locale]/test/errors/drafts/ContentStates.tsx",
-    usage:
-      "Content that has been permanently withdrawn, such as a retired translation.",
-    url: "/en/i/q/2/255",
-    embeddable: true,
-    render: (fp) => <ContentDisabledError fullPage={fp} />,
-  },
-  {
-    id: "content-temporary",
-    group: "content",
-    label: "Temporarily disabled",
-    code: "PAUSE",
-    file: "src/app/[locale]/test/errors/drafts/ContentStates.tsx",
-    usage:
-      "Content paused while a known problem (bad import, broken encoding) is fixed.",
-    url: "/en/i/q/24",
-    embeddable: true,
-    render: (fp) => <ContentTemporarilyDisabledError fullPage={fp} />,
-  },
-  {
-    id: "content-review",
-    group: "content",
-    label: "Under review",
-    code: "REVIEW",
-    file: "src/app/[locale]/test/errors/drafts/ContentStates.tsx",
-    usage:
-      "Content withheld until its accuracy has been verified, e.g. after a user report.",
-    url: "/en/i/q/4/34",
-    embeddable: true,
-    render: (fp) => <ContentUnderReviewError fullPage={fp} />,
-  },
-  {
-    id: "content-licensing",
-    group: "content",
-    label: "Licensing",
-    code: "451",
-    file: "src/app/[locale]/test/errors/drafts/ContentStates.tsx",
-    usage: "Content we can’t publish because we don’t hold the rights to it.",
-    url: "/en/i/q/1/1",
-    embeddable: true,
-    render: (fp) => <ContentLicensingError fullPage={fp} />,
-  },
-  {
-    id: "content-unverified",
-    group: "content",
-    label: "Unverified (shown)",
-    code: "WARN",
-    file: "src/app/[locale]/test/errors/drafts/ContentStates.tsx",
-    usage:
-      "Content that is shown, but flagged as not yet checked against its source.",
-    url: "/en/i/q/1/2",
-    render: () => <UnverifiedContentPreview />,
-  },
-  {
-    id: "content-inline",
-    group: "content",
-    label: "Inline notices",
-    code: "PART",
-    file: "src/app/[locale]/test/errors/drafts/ContentStates.tsx",
-    usage:
-      "One translation of a verse is unavailable while the others still show.",
-    url: "/en/i/q/1/5",
-    render: () => <InlineNoticesPreview />,
-  },
-  {
-    id: "toasts",
-    group: "toast",
-    label: "Toast messages",
-    code: "UI",
-    file: "sonner — ShareButton.tsx, root/[latin]/main.tsx",
-    usage:
-      "Copy-to-clipboard result and the high-occurrence warning on root pages.",
-    url: "/en/i/q/root/ktb",
-  },
-];
-
-const GROUP_LABELS: Record<Group, string> = {
-  live: "In use",
-  draft: "Draft errors (not used yet)",
-  content: "Content availability (drafts)",
-  toast: "Toasts",
-};
+import { ENTRIES, Group, GROUP_LABELS } from "./entries";
 
 const ToastPanel: React.FC = () => {
   const st = useTranslations(
@@ -288,11 +26,13 @@ const ToastPanel: React.FC = () => {
   );
   const rt = useTranslations("Pages.Islam.Quran.Root.Messages");
 
+  const notifyFailure = useRequestFailureToast();
+  const retry = () => toast.dismiss();
+
   const items: {
     label: string;
     tag: string;
     fire: () => void;
-    draft?: boolean;
   }[] = [
     {
       label: "Copy succeeded",
@@ -315,23 +55,18 @@ const ToastPanel: React.FC = () => {
     },
     {
       label: "Network error",
-      tag: "error · draft",
-      draft: true,
-      fire: () =>
-        toast.error("Couldn’t reach the server", {
-          description: "Check your connection and try again.",
-          action: { label: "Retry", onClick: () => toast.dismiss() },
-        }),
+      tag: "error",
+      fire: () => notifyFailure(ResponseCodes.NETWORK_ERROR, retry),
     },
     {
       label: "Rate limited",
-      tag: "warning · draft",
-      draft: true,
-      fire: () =>
-        toast.warning("Slow down a little", {
-          description:
-            "You’re sending requests too quickly. Please wait a few seconds.",
-        }),
+      tag: "warning",
+      fire: () => notifyFailure(ResponseCodes.TOO_MANY_REQUESTS),
+    },
+    {
+      label: "Request failed",
+      tag: "error",
+      fire: () => notifyFailure(ResponseCodes.INTERNAL_SERVER_ERROR, retry),
     },
   ];
 
@@ -349,14 +84,7 @@ const ToastPanel: React.FC = () => {
             className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/70 px-4 py-3 text-left text-sm transition-colors hover:border-foreground/30"
           >
             <span className="font-medium">{item.label}</span>
-            <span
-              className={cn(
-                "rounded-full px-2 py-0.5 font-mono text-[10px]",
-                item.draft
-                  ? "border border-dashed border-border text-muted-foreground"
-                  : "bg-muted text-muted-foreground",
-              )}
-            >
+            <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
               {item.tag}
             </span>
           </button>
@@ -512,10 +240,6 @@ const Client: React.FC = () => {
                                 active
                                   ? "bg-background/20"
                                   : "bg-muted text-muted-foreground",
-                                (e.group === "draft" ||
-                                  e.group === "content") &&
-                                  !active &&
-                                  "border border-dashed border-border bg-transparent",
                               )}
                             >
                               {e.code}
@@ -538,11 +262,6 @@ const Client: React.FC = () => {
                   <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs">
                     {entry.code}
                   </span>
-                  {(entry.group === "draft" || entry.group === "content") && (
-                    <span className="rounded-full border border-dashed border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Draft
-                    </span>
-                  )}
                 </div>
                 <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
                   <LuFileCode size={13} className="mt-px shrink-0" />
