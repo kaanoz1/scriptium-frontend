@@ -2,7 +2,8 @@ import { Metadata, NextPage } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/search/client";
-import { intInRange, positiveInt, SearchParams, statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
+import { intInRange, positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { statusView } from "@/util/components/Error/statusView";
 import { buildMetadata } from "@/lib/seo";
 import { THadithSearchMode } from "@/dto/Islam/Hadith/ArabicOnly";
 

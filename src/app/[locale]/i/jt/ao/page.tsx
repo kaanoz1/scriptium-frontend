@@ -2,7 +2,7 @@ import { Metadata, NextPage } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/client";
-import { statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
+import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, jarhTadilCrumbs, JsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };

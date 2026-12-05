@@ -2,7 +2,8 @@ import { Metadata, NextPage } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/quran/[chapter]/[verse]/client";
-import { positiveInt, SearchParams, statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
+import { positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { statusView } from "@/util/components/Error/statusView";
 import { buildMetadata, errorMetadata } from "@/lib/seo";
 import { VerseCountIndicator } from "@/util/Islam/Quran/Chapter/VerseCountIndicator";
 

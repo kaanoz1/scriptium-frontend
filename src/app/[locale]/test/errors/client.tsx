@@ -14,10 +14,7 @@ import {
   LuChevronUp,
   LuChevronDown,
 } from "react-icons/lu";
-import NotFoundError from "@/util/components/Error/NotFoundError";
-import RateLimitError from "@/util/components/Error/RateLimitError";
-import ServerError from "@/util/components/Error/ServerError";
-import UnknownError from "@/util/components/Error/UnknownError";
+import ErrorScreen from "@/util/components/Error/ErrorScreen";
 import ThisPageIsUnderConstruction from "@/util/components/ThisPageIsUnderConstruction";
 import {
   BadRequestError,
@@ -62,44 +59,44 @@ const ENTRIES: Entry[] = [
     group: "live",
     label: "Not found",
     code: "404",
-    file: "src/util/components/Error/NotFoundError.tsx",
+    file: "src/util/components/Error/ErrorScreen.tsx",
     usage: `Backend returns NOT_FOUND on ${QURAN_ROUTES}`,
     url: "/en/i/q/115",
     embeddable: true,
-    render: (fp) => <NotFoundError fullPage={fp} />,
+    render: (fp) => <ErrorScreen kind="notFound" fullPage={fp} />,
   },
   {
     id: "rate-limit",
     group: "live",
     label: "Rate limited",
     code: "429",
-    file: "src/util/components/Error/RateLimitError.tsx",
+    file: "src/util/components/Error/ErrorScreen.tsx",
     usage: `Backend returns TOO_MANY_REQUESTS on ${QURAN_ROUTES}`,
     url: "/en/i/q/2",
     embeddable: true,
-    render: (fp) => <RateLimitError fullPage={fp} />,
+    render: (fp) => <ErrorScreen kind="rateLimit" fullPage={fp} />,
   },
   {
     id: "server-error",
     group: "live",
     label: "Server error",
     code: "500",
-    file: "src/util/components/Error/ServerError.tsx",
+    file: "src/util/components/Error/ErrorScreen.tsx",
     usage: `Backend returns INTERNAL_SERVER_ERROR on ${QURAN_ROUTES}`,
     url: "/en/i/q/2/255",
     embeddable: true,
-    render: (fp) => <ServerError fullPage={fp} />,
+    render: (fp) => <ErrorScreen kind="serverError" fullPage={fp} />,
   },
   {
     id: "unknown-error",
     group: "live",
     label: "Unknown error",
     code: "???",
-    file: "src/util/components/Error/UnknownError.tsx",
+    file: "src/util/components/Error/ErrorScreen.tsx",
     usage: `Any other or unreachable response on ${QURAN_ROUTES}`,
     url: "/en/i/q/root/ktb",
     embeddable: true,
-    render: (fp) => <UnknownError fullPage={fp} />,
+    render: (fp) => <ErrorScreen kind="unknown" fullPage={fp} />,
   },
   {
     id: "under-construction",

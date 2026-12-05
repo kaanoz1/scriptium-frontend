@@ -1,5 +1,5 @@
-import NotFoundError from "@/util/components/Error/NotFoundError";
+import ErrorScreen from "@/util/components/Error/ErrorScreen";
 
 export default function NotFound() {
-  return <NotFoundError />;
+  return <ErrorScreen kind="notFound" />;
 }

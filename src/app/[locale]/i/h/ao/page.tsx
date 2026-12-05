@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/client";
-import { statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
+import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, hadithCrumbs, JsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };

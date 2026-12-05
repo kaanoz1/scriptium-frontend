@@ -3,10 +3,8 @@ import { cache } from "react";
 import { getTranslations } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
+import { errorView } from "@/util/components/Error/statusView";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
-import UnknownError from "@/util/components/Error/UnknownError";
-import ServerError from "@/util/components/Error/ServerError";
-import RateLimitError from "@/util/components/Error/RateLimitError";
 import Client from "@/app/[locale]/i/q/[chapterNumber]/client";
 import {
   breadcrumbJsonLd,
@@ -95,15 +93,8 @@ const Page: NextPage<Props> = async ({ params }) => {
         </>
       );
     }
-    case ResponseCodes.NOT_FOUND:
-      notFound();
-    case ResponseCodes.TOO_MANY_REQUESTS:
-      return <RateLimitError />;
-    case ResponseCodes.INTERNAL_SERVER_ERROR:
-      return <ServerError />;
-    case ResponseCodes.UNKNOWN_ERROR:
     default:
-      return <UnknownError />;
+      return errorView(response.status);
   }
 };
 

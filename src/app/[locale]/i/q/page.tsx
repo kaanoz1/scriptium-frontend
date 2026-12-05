@@ -2,12 +2,9 @@ import { Metadata, NextPage } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
-import UnknownError from "@/util/components/Error/UnknownError";
-import ServerError from "@/util/components/Error/ServerError";
-import RateLimitError from "@/util/components/Error/RateLimitError";
+import { errorView } from "@/util/components/Error/statusView";
 import Client from "@/app/[locale]/i/q/client";
 import { breadcrumbJsonLd, buildMetadata, crumbs, JsonLd } from "@/lib/seo";
-import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -44,15 +41,8 @@ const Page: NextPage<Props> = async ({ params }) => {
           <Client chapters={response.data} />
         </>
       );
-    case ResponseCodes.NOT_FOUND:
-      notFound();
-    case ResponseCodes.TOO_MANY_REQUESTS:
-      return <RateLimitError />;
-    case ResponseCodes.INTERNAL_SERVER_ERROR:
-      return <ServerError />;
-    case ResponseCodes.UNKNOWN_ERROR:
     default:
-      return <UnknownError fullPage />;
+      return errorView(response.status);
   }
 };
 

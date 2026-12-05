@@ -2,7 +2,8 @@ import { Metadata, NextPage } from "next";
 import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/narrator/client";
-import { intInRange, positiveInt, SearchParams, statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
+import { intInRange, positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, crumbs, jarhTadilCrumbs, JsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }>; searchParams: SearchParams };

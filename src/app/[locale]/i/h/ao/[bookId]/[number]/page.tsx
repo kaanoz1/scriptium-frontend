@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/[bookId]/[number]/client";
-import { positiveInt, statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
+import { positiveInt } from "@/app/[locale]/i/h/ao/components/params";
+import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, errorMetadata, hadithCrumbs, JsonLd, truncate } from "@/lib/seo";
 import { HADITH_GRADES } from "@/util/Islam/Hadith/Codes";
 
