@@ -1,9 +1,11 @@
 import { Metadata, NextPage } from "next";
+import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/[bookId]/[number]/client";
 import { positiveInt, statusView } from "@/app/[locale]/i/h/ao/components/StatusView";
 import { breadcrumbJsonLd, buildMetadata, errorMetadata, hadithCrumbs, JsonLd, truncate } from "@/lib/seo";
+import { HADITH_GRADES } from "@/util/Islam/Hadith/Codes";
 
 type Props = { params: Promise<{ locale: string; bookId: string; number: string }> };
 
@@ -11,29 +13,22 @@ const getHadith = cache((bookId: number, number: number) =>
   BackendApi.HadithArabicOnlyController.hadith(bookId, number),
 );
 
-const GRADE_EN: Record<number, string> = {
-  0: "Sahih",
-  1: "Hasan",
-  2: "Da'if",
-  3: "Very weak",
-  4: "Accused of forgery",
-  5: "Fabricated",
-  6: "Mawquf",
-  7: "Maqtu'",
-};
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, bookId, number } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   const b = positiveInt(bookId);
   const n = positiveInt(number);
-  if (!b || !n) return errorMetadata("Hadith not found");
+  if (!b || !n) return errorMetadata(t("Errors.HadithNotFound"));
   const res = await getHadith(b, n);
-  if (!res.ok) return errorMetadata(res.status === 404 ? "Hadith not found" : "Error");
+  if (!res.ok) return errorMetadata(t(res.status === 404 ? "Errors.HadithNotFound" : "Errors.Error"));
   const h = res.data;
   const matn = h.matnStart !== null && h.matnEnd !== null ? h.text.slice(h.matnStart, h.matnEnd) : h.text;
-  const grade = GRADE_EN[h.grade];
+  const gradeKey = h.grade >= 0 && h.grade <= 7 ? HADITH_GRADES[h.grade]?.key : undefined;
+  const grade = gradeKey ? (await getTranslations({ locale, namespace: "Pages.Islam.Hadith.Grades" }))(gradeKey) : undefined;
   return buildMetadata({
-    title: `${h.book.name} ${h.number}${grade ? ` (${grade})` : ""}`,
+    title: grade
+      ? t("HadithEntry.TitleWithGrade", { book: h.book.name, number: h.number, grade })
+      : t("HadithEntry.Title", { book: h.book.name, number: h.number }),
     description: truncate(matn),
     path: `/${locale}/i/h/ao/${h.book.id}/${h.number}`,
     locale,
