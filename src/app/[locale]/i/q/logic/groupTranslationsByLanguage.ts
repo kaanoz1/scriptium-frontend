@@ -29,7 +29,13 @@ export const groupTranslationsByLanguage = (
     group.translations.push(translation);
   }
 
+  const readerLanguage = locale.split("-")[0];
+  const isReaderLanguage = (group: TranslationLanguageGroup) => (group.code === readerLanguage ? 1 : 0);
+
   return [...groups.values()].sort(
-    (a, b) => b.translations.length - a.translations.length || a.label.localeCompare(b.label, locale),
+    (a, b) =>
+      isReaderLanguage(b) - isReaderLanguage(a) ||
+      b.translations.length - a.translations.length ||
+      a.label.localeCompare(b.label, locale),
   );
 };
