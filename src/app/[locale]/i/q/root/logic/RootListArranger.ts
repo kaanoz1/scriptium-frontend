@@ -1,4 +1,5 @@
 import { RootWithWordCount } from "@/classes/Islam/Quran/Root/WithWordCount";
+import { normalizeSearch } from "@/util/normalizeSearch";
 import {
   RootSortField,
   RootSortOrder,
@@ -27,14 +28,14 @@ export class RootListArranger {
   }
 
   private filter(query: string): RootWithWordCount[] {
-    const normalizedQuery = query.toLowerCase().trim();
+    const normalizedQuery = normalizeSearch(query);
 
     if (!normalizedQuery) return [...this.roots];
 
     return this.roots.filter(
       (root) =>
-        root.latin.toLowerCase().includes(normalizedQuery) ||
-        root.text.includes(normalizedQuery),
+        root.latin.toLowerCase().includes(query.trim().toLowerCase()) ||
+        normalizeSearch(root.text).includes(normalizedQuery),
     );
   }
 
