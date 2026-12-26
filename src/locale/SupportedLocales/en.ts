@@ -319,10 +319,10 @@ export const en: SystemLanguage = {
                       "Share the text below via social media or copy it to your clipboard.",
                     Copy: "Copy text",
                     Close: "Close",
-                    CopySuccessful: "Text copied to clipboard!",
-                    CopyFailed: "Failed to copy text. Please try again.",
+                    CopySuccessful: "Text copied, ready to paste into a message or post.",
+                    CopyFailed: "Couldn't copy. Please try again.",
                     CopyLink: "Copy link",
-                    LinkCopied: "Link copied to clipboard!",
+                    LinkCopied: "Link copied. Anyone who opens it lands on this page.",
                   },
                   QuranConfigurationButton: {
                     Title: "Reading Settings",

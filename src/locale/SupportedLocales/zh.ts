@@ -301,10 +301,10 @@ export const zh: SystemLanguage = {
                     Description: "通过社交媒体分享下面的文字，或将其复制到剪贴板。",
                     Copy: "复制文本",
                     Close: "关闭",
-                    CopySuccessful: "文字已复制到剪贴板！",
+                    CopySuccessful: "文本已复制，可直接粘贴到消息或帖子中。",
                     CopyFailed: "复制失败，请重试。",
                     CopyLink: "复制链接",
-                    LinkCopied: "链接已复制到剪贴板！",
+                    LinkCopied: "链接已复制，打开即可直达本页。",
                   },
                   QuranConfigurationButton: {
                     Title: "阅读设置",

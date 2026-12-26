@@ -5,7 +5,6 @@ import {useTranslations} from "next-intl";
 import {LuCopy} from "react-icons/lu";
 import {FaLink, FaThreads, FaWhatsapp, FaXTwitter} from "react-icons/fa6";
 import {Button} from "@/components/ui/button";
-import {Textarea} from "@/components/ui/textarea";
 import {
     Dialog, DialogClose, DialogContent, DialogDescription,
     DialogFooter, DialogHeader, DialogTitle
@@ -20,11 +19,14 @@ type ContentProps = { shareText: string; shareUrl: string; }
 const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
     const t = useTranslations("Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.ShareButton");
 
-    const copy = (content: string, successMessage: string) =>
-        navigator.clipboard.writeText(content).then(
-            () => toast.success(successMessage, {position: "bottom-right"}),
-            () => toast.error(t("CopyFailed"), {position: "bottom-right"}),
-        );
+    const copy = async (content: string, successMessage: string) => {
+        try {
+            await navigator.clipboard.writeText(content);
+            toast.success(successMessage, {position: "bottom-right"});
+        } catch {
+            toast.error(t("CopyFailed"), {position: "bottom-right"});
+        }
+    };
 
     return (
         <>
@@ -33,13 +35,10 @@ const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
                     <DialogDescription>{t("Description")}</DialogDescription>
                 </DialogHeader>
 
-                <div className="space-y-4 py-4">
-                    <Textarea
-                        readOnly
-                        value={shareText}
-                        aria-label={t("Title")}
-                        className="resize-none h-24 bg-muted/50 focus-visible:ring-0"
-                    />
+                <div className="min-w-0 space-y-4 py-4">
+                    <p className="whitespace-pre-wrap wrap-anywhere rounded-lg border border-input bg-muted/50 px-3 py-2.5 leading-relaxed [unicode-bidi:plaintext]">
+                        {shareText}
+                    </p>
 
                     <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
                         <Button
@@ -116,7 +115,7 @@ const ShareButton: React.FC<Props> = ({getShareText, shareUrl}) => {
             {shareText !== null && (
                 <Dialog open={isOpen} onOpenChange={setIsOpen}>
                     <DialogContent
-                        className="sm:max-w-md"
+                        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-xl"
                         onCloseAutoFocus={(e) => {
                             e.preventDefault();
                             triggerRef.current?.focus();

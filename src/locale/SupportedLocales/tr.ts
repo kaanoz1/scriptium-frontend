@@ -321,10 +321,10 @@ export const tr: SystemLanguage = {
                       "Aşağıdaki metni sosyal medya aracılığıyla paylaşın veya panoya kopyalayın.",
                     Copy: "Metni kopyala",
                     Close: "Kapat",
-                    CopySuccessful: "Metin panoya kopyalandı!",
-                    CopyFailed: "Metin kopyalanamadı. Lütfen tekrar deneyin.",
+                    CopySuccessful: "Metin kopyalandı. Mesajınıza veya gönderinize yapıştırabilirsiniz.",
+                    CopyFailed: "Kopyalanamadı. Lütfen tekrar deneyin.",
                     CopyLink: "Bağlantıyı kopyala",
-                    LinkCopied: "Bağlantı panoya kopyalandı!",
+                    LinkCopied: "Bağlantı kopyalandı. Açan herkes doğrudan bu sayfaya gelir.",
                   },
                   QuranConfigurationButton: {
                     Title: "Okuma Ayarları",

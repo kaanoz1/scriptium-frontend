@@ -312,10 +312,10 @@ export const de: SystemLanguage = {
                       "Teilen Sie den folgenden Text in sozialen Netzwerken oder kopieren Sie ihn in die Zwischenablage.",
                     Copy: "Text kopieren",
                     Close: "Schließen",
-                    CopySuccessful: "Text in die Zwischenablage kopiert!",
-                    CopyFailed: "Der Text konnte nicht kopiert werden. Bitte versuchen Sie es erneut.",
+                    CopySuccessful: "Text kopiert. Sie können ihn in eine Nachricht oder einen Beitrag einfügen.",
+                    CopyFailed: "Kopieren fehlgeschlagen. Bitte versuchen Sie es erneut.",
                     CopyLink: "Link kopieren",
-                    LinkCopied: "Link in die Zwischenablage kopiert!",
+                    LinkCopied: "Link kopiert. Er führt direkt zu dieser Seite.",
                   },
                   QuranConfigurationButton: {
                     Title: "Leseeinstellungen",
