@@ -1,6 +1,6 @@
 "use client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState, ReactNode, useEffect } from "react";
+import { useState, ReactNode } from "react";
 import { EnvGuard } from "@/util/EnvGuard";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider } from "@/util/components/ThemeProvider";
@@ -19,7 +19,6 @@ type Props = {
 };
 
 export default function Providers({ preferences, translations, children }: Props) {
-  const [mounted, setMounted] = useState(false);
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -31,8 +30,6 @@ export default function Providers({ preferences, translations, children }: Props
         },
       }),
   );
-
-  useEffect(() => setMounted(true), []);
 
   return (
     <ThemeProvider
@@ -48,25 +45,8 @@ export default function Providers({ preferences, translations, children }: Props
             <PreferencesProvider snapshot={preferences} translations={translations}>
               {children}
             </PreferencesProvider>
-            {mounted ? (
-              <>
-                {EnvGuard.isDevelopment && (
-                  <ReactQueryDevtools initialIsOpen={false} />
-                )}
-                <Toaster style={{ fontFamily: "var(--font-sans)" }} />
-              </>
-            ) : (
-              <>
-                <div
-                  id="boot-cover"
-                  className="fixed inset-0 z-100 bg-background"
-                  aria-hidden="true"
-                />
-                <noscript>
-                  <style>{"#boot-cover{display:none}"}</style>
-                </noscript>
-              </>
-            )}
+            {EnvGuard.isDevelopment && <ReactQueryDevtools initialIsOpen={false} />}
+            <Toaster style={{ fontFamily: "var(--font-sans)" }} />
             <GlobalLoadingOverlay />
           </LoadingProvider>
         </QueryClientProvider>
