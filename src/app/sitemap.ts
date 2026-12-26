@@ -1,12 +1,10 @@
 import { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { SITE_URL } from "@/configuration";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { VerseCountIndicator } from "@/util/Islam/Quran/Chapter/VerseCountIndicator";
 import { LOCALES } from "@/locale/config";
-
-export const revalidate = 86400;
-
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -21,20 +19,15 @@ const entry = (
 });
 
 const fetchRootLatins = async (): Promise<string[]> => {
-  try {
-    const response = await BackendApi.RootController.list();
-    if (response.status !== ResponseCodes.OK || !response.data) return [];
-    return response.data.map((r) => r.latin);
-  } catch (error) {
-    console.warn(
-      "[sitemap] Could not load roots; they will be added on the next revalidation.",
-      error,
-    );
-    return [];
-  }
+  const response = await BackendApi.RootController.list();
+  if (response.status !== ResponseCodes.OK || !response.data)
+    throw new Error("[sitemap] Could not load roots.");
+  return response.data.map((r) => r.latin);
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
+
   const roots = await fetchRootLatins();
   const entries: MetadataRoute.Sitemap = [];
 
