@@ -664,6 +664,8 @@ export const tr: SystemLanguage = {
           FluentValidation: ".NET için doğrulama kütüphanesi.",
           LuceneNet: "Arama motoru kütüphanesi.",
           Scalar: "Kolay API dokümantasyonu.",
+          Rust: "Hızlı ve bellek güvenli dil.",
+          Poise: "Rust için Discord bot çatısı.",
         },
       },
     },

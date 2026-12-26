@@ -616,6 +616,8 @@ export const zh: SystemLanguage = {
           FluentValidation: ".NET 验证库。",
           LuceneNet: "搜索引擎库。",
           Scalar: "轻松生成 API 参考文档。",
+          Rust: "快速且内存安全的语言。",
+          Poise: "Rust 的 Discord 机器人框架。",
         },
       },
     },

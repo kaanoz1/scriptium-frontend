@@ -20,7 +20,9 @@ import {
     SiOllama,
     SiScalar,
     SiApachelucene,
+    SiRust,
 } from "react-icons/si";
+import {FaDiscord} from "react-icons/fa";
 import React from "react";
 import {LuBadgeCheck} from "react-icons/lu";
 import {TbWorld} from "react-icons/tb";
@@ -181,5 +183,19 @@ export const TechnologiesUsed: Technology[] = [
         icon: SiScalar,
         url: "https://scalar.com",
         color: "var(--foreground)",
+    },
+    {
+        id: "Rust",
+        name: "Rust",
+        icon: SiRust,
+        url: "https://www.rust-lang.org",
+        color: "#CE422B",
+    },
+    {
+        id: "Poise",
+        name: "Poise",
+        icon: FaDiscord,
+        url: "https://github.com/serenity-rs/poise",
+        color: "#5865F2",
     },
 ];

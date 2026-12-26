@@ -665,6 +665,8 @@ export const en: SystemLanguage = {
           FluentValidation: "Validation Library for .NET.",
           LuceneNet: "Search Engine Library.",
           Scalar: "API Reference with Ease.",
+          Rust: "Fast and Memory-safe Language.",
+          Poise: "Discord Bot Framework for Rust.",
         },
       },
     },

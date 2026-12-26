@@ -641,6 +641,8 @@ export const de: SystemLanguage = {
           FluentValidation: "Validierungsbibliothek für .NET.",
           LuceneNet: "Bibliothek für Suchmaschinen.",
           Scalar: "API-Referenz leicht gemacht.",
+          Rust: "Schnelle, speichersichere Sprache.",
+          Poise: "Discord-Bot-Framework für Rust.",
         },
       },
     },

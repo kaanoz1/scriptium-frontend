@@ -515,6 +515,8 @@ export type SystemLanguage = {
           FluentValidation: string;
           LuceneNet: string;
           Scalar: string;
+          Rust: string;
+          Poise: string;
         };
       };
     };
