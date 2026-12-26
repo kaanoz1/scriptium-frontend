@@ -1,51 +1,99 @@
 import { DEFAULT_LOCALE, isLocale } from "@/locale/config";
-import { CHAPTER_NAMES } from "@/util/Islam/Quran/Chapter/chapterNames";
+import {
+  CHAPTER_MEANINGS,
+  CHAPTER_READINGS,
+} from "@/util/Islam/Quran/Chapter/chapterNames";
 import { normalizeSearch } from "@/util/normalizeSearch";
 
-type Meaning = { text: string; language: { code: string } };
+type LocalizedText = { text: string; language: { code: string } };
 
 type NamedChapter = {
   sequence: number;
   name: string;
-  meanings: ReadonlyArray<Meaning>;
+  meanings: ReadonlyArray<LocalizedText>;
+  transliterations?: ReadonlyArray<LocalizedText>;
 };
+
+type ChapterTitle = { name: string; detail: string | null };
 
 const MIN_PARTIAL_LENGTH = 3;
-const ARTICLE = /^(al|an|ar|as|ash|asch|at|ath|az|ad|adh)-/i;
+const ARABIC_ARTICLE = /^(al|an|ar|as|ash|asch|at|ath|az|ad|adh)-/i;
+const ARTICLE = /^(the|der|die|das)\s+/i;
+const READING_WITH_MEANING = /^.+ \((.+)\)$/;
+const NAMED_BY_MEANING: readonly string[] = ["zh"];
+const LABELLED_WITH_MEANING: readonly string[] = ["en", "de"];
 
-export const knownChapterName = (sequence: number, locale: string): string =>
-  CHAPTER_NAMES[isLocale(locale) ? locale : DEFAULT_LOCALE][sequence - 1];
+const localized = (
+  texts: ReadonlyArray<LocalizedText>,
+  locale: string,
+): string | undefined => texts.find((t) => t.language.code === locale)?.text;
 
-export const chapterName = (chapter: NamedChapter, locale: string): string => {
-  const known = knownChapterName(chapter.sequence, locale);
-  const meaning = chapter.meanings.find((m) => m.language.code === locale)?.text;
+const known = (
+  names: typeof CHAPTER_READINGS,
+  sequence: number,
+  locale: string,
+): string | undefined =>
+  names[isLocale(locale) ? locale : DEFAULT_LOCALE][sequence - 1];
 
-  if (!meaning) return known ?? chapter.name;
-  if (locale !== DEFAULT_LOCALE || !known || meaning.includes("(")) return meaning;
-  return normalizeSearch(meaning) === normalizeSearch(known)
-    ? meaning
-    : `${known} (${meaning})`;
+const titleOf = (
+  reading: string | undefined,
+  meaning: string | undefined,
+  locale: string,
+  fallback: string,
+): ChapterTitle => {
+  const [name, detail] = NAMED_BY_MEANING.includes(locale)
+    ? [meaning ?? reading, reading]
+    : [reading ?? meaning, meaning];
+
+  if (!name) return { name: fallback, detail: null };
+  return {
+    name,
+    detail:
+      detail && normalizeSearch(detail) !== normalizeSearch(name) ? detail : null,
+  };
 };
 
-const spellings = (name: string): string[] =>
-  name
-    .split(/[()]/)
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .flatMap((part) => [part, part.replace(ARTICLE, "")])
-    .map(normalizeSearch);
+export const chapterTitle = (chapter: NamedChapter, locale: string): ChapterTitle =>
+  titleOf(
+    localized(chapter.transliterations ?? [], locale) ??
+      known(CHAPTER_READINGS, chapter.sequence, locale),
+    localized(chapter.meanings, locale)?.replace(READING_WITH_MEANING, "$1") ??
+      known(CHAPTER_MEANINGS, chapter.sequence, locale),
+    locale,
+    chapter.name,
+  );
+
+const labelOf = ({ name, detail }: ChapterTitle, locale: string): string =>
+  detail && LABELLED_WITH_MEANING.includes(locale) ? `${name} (${detail})` : name;
+
+export const chapterName = (chapter: NamedChapter, locale: string): string =>
+  labelOf(chapterTitle(chapter, locale), locale);
+
+export const knownChapterTitle = (sequence: number, locale: string): ChapterTitle =>
+  titleOf(
+    known(CHAPTER_READINGS, sequence, locale),
+    known(CHAPTER_MEANINGS, sequence, locale),
+    locale,
+    "",
+  );
+
+const spellings = (index: number): string[] => [
+  ...Object.values(CHAPTER_READINGS).flatMap((names) => [
+    names[index],
+    names[index].replace(ARABIC_ARTICLE, ""),
+  ]),
+  ...Object.values(CHAPTER_MEANINGS).map((names) =>
+    names[index].replace(ARTICLE, ""),
+  ),
+];
 
 const SEARCHABLE = Array.from({ length: 114 }, (_, index) => ({
   sequence: index + 1,
-  spellings: [
-    ...new Set(
-      Object.values(CHAPTER_NAMES).flatMap((names) => spellings(names[index])),
-    ),
-  ],
+  spellings: [...new Set(spellings(index).map(normalizeSearch))],
 }));
 
 export const findChaptersByName = (query: string): number[] => {
-  const q = normalizeSearch(query);
+  const q = normalizeSearch(query.trim().replace(ARTICLE, ""));
   if (!q) return [];
 
   const exact = SEARCHABLE.filter((c) => c.spellings.includes(q));
@@ -62,7 +110,9 @@ export const matchesChapter = (chapter: NamedChapter, query: string): boolean =>
   if (!q || String(chapter.sequence) === q) return true;
   return (
     normalizeSearch(chapter.name).includes(q) ||
-    chapter.meanings.some((m) => normalizeSearch(m.text).includes(q)) ||
+    [...chapter.meanings, ...(chapter.transliterations ?? [])].some((t) =>
+      normalizeSearch(t.text).includes(q),
+    ) ||
     SEARCHABLE[chapter.sequence - 1].spellings.some((s) => s.includes(q))
   );
 };

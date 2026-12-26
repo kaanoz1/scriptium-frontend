@@ -20,7 +20,7 @@ import { VerseTranslationWithVerse } from "@/classes/Islam/Quran/VerseTranslatio
 import { RootPlain } from "@/classes/Islam/Quran/Root/Plain";
 import {
   chapterName as localChapterName,
-  knownChapterName,
+  knownChapterTitle,
 } from "@/util/Islam/Quran/Chapter/chapterName";
 import { TranslationSearchAlgorithm } from "@/components/Navbar/classes/TranslationSearchAlgorithm";
 import { useLoadingRouter } from "@/context/LoadingContext";
@@ -51,28 +51,32 @@ const SearchResultsList: React.FC<Props> = observer(({ state, onNavigate }) => {
 
   const chapterResults = (targets: QuickNavigationResult[]) => (
     <CommandGroup heading={nt("Header")}>
-      {targets.map((target) => (
-        <CommandItem
-          key={target.path}
-          value={`quick-nav-${target.path}`}
-          className="flex items-center gap-3 p-3 cursor-pointer rounded-lg bg-primary/5 border border-primary/20 data-[selected=true]:bg-primary/10"
-          onSelect={() => goTo(target.path)}
-        >
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-sm shrink-0">
-            <LuArrowRight size={18} />
-          </div>
-          <div className="flex flex-col flex-1 min-w-0">
-            <span className="font-bold text-sm text-foreground truncate">
-              {target.chapter}
-              {target.verse !== null && `:${target.verse}`}{" "}
-              {knownChapterName(target.chapter, locale)}
-            </span>
-            <span className="text-xs text-muted-foreground">
-              {t("PressEnterToNavigateDirectly")}
-            </span>
-          </div>
-        </CommandItem>
-      ))}
+      {targets.map((target) => {
+        const { name, detail } = knownChapterTitle(target.chapter, locale);
+        return (
+          <CommandItem
+            key={target.path}
+            value={`quick-nav-${target.path}`}
+            className="flex items-center gap-3 p-3 cursor-pointer rounded-lg bg-primary/5 border border-primary/20 data-[selected=true]:bg-primary/10"
+            onSelect={() => goTo(target.path)}
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-sm shrink-0">
+              <LuArrowRight size={18} />
+            </div>
+            <div className="flex flex-col flex-1 min-w-0">
+              <span className="font-bold text-sm text-foreground truncate">
+                {target.chapter}
+                {target.verse !== null && `:${target.verse}`}{" "}
+                {name}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {detail && `${detail} · `}
+                {t("PressEnterToNavigateDirectly")}
+              </span>
+            </div>
+          </CommandItem>
+        );
+      })}
     </CommandGroup>
   );
 
