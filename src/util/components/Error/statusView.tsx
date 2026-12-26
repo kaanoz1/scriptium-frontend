@@ -1,15 +1,14 @@
-import React from "react";
 import { notFound } from "next/navigation";
-import ErrorScreen from "@/util/components/Error/ErrorScreen";
 import { errorKindForStatus } from "@/util/components/Error/errorKindForStatus";
+import { ResponseError } from "@/util/components/Error/ResponseError";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 
-export function errorView(status: number): React.ReactElement {
+export function errorView(status: number): never {
   const kind = errorKindForStatus(status);
   if (kind === "notFound") notFound();
-  return <ErrorScreen kind={kind} />;
+  throw new ResponseError(status, kind);
 }
 
-export function statusView(status: number): React.ReactElement | null {
+export function statusView(status: number): null {
   return status === ResponseCodes.OK ? null : errorView(status);
 }

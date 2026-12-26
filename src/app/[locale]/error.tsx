@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import ErrorScreen from "@/util/components/Error/ErrorScreen";
+import { errorKindFromDigest } from "@/util/components/Error/ResponseError";
 import { useOnline } from "@/util/components/Error/useOnline";
 
 type Props = {
@@ -17,6 +18,9 @@ export default function Error({ error, unstable_retry }: Props) {
   }, [error]);
 
   if (!online) return <ErrorScreen kind="offline" onRetry={unstable_retry} />;
+
+  const kind = errorKindFromDigest(error.digest);
+  if (kind) return <ErrorScreen kind={kind} onRetry={unstable_retry} />;
 
   return (
     <ErrorScreen
