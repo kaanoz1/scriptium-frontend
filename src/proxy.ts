@@ -14,7 +14,6 @@ const isTestRoute = (pathname: string) =>
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // In production, /test and everything under it redirects to "/".
   // TODO: Fix. This routes should return notfound().
   if (isTestRoute(pathname)) {
     if (process.env.NODE_ENV === "production")
@@ -28,7 +27,5 @@ export function proxy(request: NextRequest) {
 
 // noinspection JSUnusedGlobalSymbols
 export const config = {
-  // Everything except API routes, Next internals and files with an extension
-  // (robots.txt, sitemap.xml, manifest.webmanifest, images...).
   matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 };

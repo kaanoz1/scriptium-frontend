@@ -1,8 +1,3 @@
-/**
- * Client-side copy of the backend's ArabicNormalizer, for local filtering:
- * strips diacritics/tatweel, folds alef/ya/ta-marbuta variants and collapses
- * everything else to single spaces.
- */
 export const normalizeArabic = (input: string): string =>
   input
     .replace(/[ً-ٰٟۖ-ۭـ]/g, "")

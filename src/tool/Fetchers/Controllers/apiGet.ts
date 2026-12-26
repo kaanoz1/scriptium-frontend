@@ -13,17 +13,12 @@ export type Query = Record<
   string | number | boolean | null | undefined
 >;
 
-/**
- * GET `${base}${path}` with the same error semantics as the other
- * controllers. Empty / null query values are dropped.
- */
 export async function apiGet<T>(
   base: string,
   path: string,
   query: Query | undefined,
   caller: string,
 ): Promise<TSerializedResponse<T>> {
-  // So that if we use the data even though the status is not OK, it fails loudly.
   const fallbackData = undefined as unknown as T;
   try {
     const params = Object.fromEntries(

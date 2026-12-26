@@ -32,7 +32,6 @@ export class RootController {
             return SerializedResponseConverter.toSerializedResponse(res);
         } catch (e) {
 
-            // So that if we use that variable even though ResponseCode is not OK, it should fail.
             const fallbackData = undefined as unknown as object as TRootUpToQuran;
 
 
@@ -56,7 +55,6 @@ export class RootController {
             return SerializedResponseConverter.toSerializedResponse(res);
         } catch (e) {
 
-            // So that if we use that variable even though ResponseCode is not OK, it should fail.
             const fallbackData = undefined as unknown as object as TRootPlain[];
 
 
@@ -79,7 +77,6 @@ export class RootController {
             return SerializedResponseConverter.toSerializedResponse(res);
         } catch (e) {
 
-            // So that if we use that variable even though ResponseCode is not OK, it should fail.
             const fallbackData = undefined as unknown as object as TRootWithWordCount[];
 
 

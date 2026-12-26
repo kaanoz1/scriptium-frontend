@@ -31,7 +31,6 @@ export class SearchController {
             return SerializedResponseConverter.toSerializedResponse(res);
         } catch (e) {
 
-            // So that if we use that variable even though ResponseCode is not OK, it should fail.
             const fallbackData = undefined as unknown as object as TSearchResultPlain;
 
 
@@ -54,7 +53,6 @@ export class SearchController {
             return SerializedResponseConverter.toSerializedResponse(res);
         } catch (e) {
 
-            // So that if we use that variable even though ResponseCode is not OK, it should fail.
             const fallbackData = undefined as unknown as object as TSearchResultPlain;
 
 

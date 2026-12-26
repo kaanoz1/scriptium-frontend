@@ -12,7 +12,6 @@ import { GradeBadge } from "@/app/[locale]/i/h/ao/components/Badges";
 import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 
-/** Renders the root subject list as well as any inner node of the tree. */
 const TopicView: React.FC<{ topic: TTopicComplete }> = ({ topic }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");

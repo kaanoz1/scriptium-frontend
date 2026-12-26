@@ -20,7 +20,6 @@ export type VerseHadiths = {
 };
 
 type State = {
-  /** The verse ("chapter:verse") this state belongs to. */
   key: string;
   status: VerseHadiths["status"];
   items: THadithListItem[];
@@ -48,7 +47,6 @@ const requestPage = (chapter: number, verse: number, page: number) =>
     VERSE_HADITH_PAGE_SIZE,
   );
 
-/** Merges one page of results into the state of the verse it was requested for. */
 const applyPage = (prev: State, key: string, page: number, response: TSerializedResponse<TPaged<THadithListItem>>): State => {
   const base = prev.key === key ? prev : emptyState(key);
 
@@ -59,7 +57,6 @@ const applyPage = (prev: State, key: string, page: number, response: TSerialized
 
   const seen = new Set(base.items.map((i) => i.id));
   const items = [...base.items, ...response.data.items.filter((i) => !seen.has(i.id))];
-  // A short page is the last one, even when the total was only a lower bound.
   const isLastPage = response.data.items.length < VERSE_HADITH_PAGE_SIZE;
 
   return {
@@ -73,13 +70,10 @@ const applyPage = (prev: State, key: string, page: number, response: TSerialized
   };
 };
 
-/** Hadiths that cite a verse, fetched a page at a time. */
 export const useVerseHadiths = (chapter: number, verse: number): VerseHadiths => {
   const key = `${chapter}:${verse}`;
   const [stored, setStored] = useState<State>(() => emptyState(key));
-  // State left over from the previous verse is never shown.
   const state = stored.key === key ? stored : emptyState(key);
-  // Responses for a verse that is no longer on screen are dropped.
   const activeKey = useRef(key);
   const [attempt, setAttempt] = useState(0);
   const notifyFailure = useRequestFailureToast();

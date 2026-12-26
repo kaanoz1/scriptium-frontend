@@ -3,14 +3,6 @@ import { SITE_URL } from "@/configuration";
 import { DEFAULT_LOCALE } from "@/locale/config";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 
-/**
- * Sitemaps of the Arabic hadith corpus (narrators and critics are in
- * /sitemaps/jarh-tadil), split to stay under the 50,000-URL
- * limit: /sitemaps/hadith/sitemap/<id>.xml, listed in robots.txt.
- *   index    corpus pages, books, subjects
- *   h-<n>    hadith pages
- *   g-<n>    meaning-group pages
- */
 export const revalidate = 86400;
 
 const LOCALE = DEFAULT_LOCALE;
@@ -29,7 +21,6 @@ export async function hadithSitemapIds(): Promise<{ id: string }[]> {
     const res = await BackendApi.HadithArabicOnlyController.sitemapSummary();
     if (res.ok) counts = res.data;
   } catch {
-    // Backend unreachable (e.g. at build time): use the known corpus size.
   }
   const pages = (n: number) => Math.max(1, Math.ceil(n / counts.pageSize));
   return [

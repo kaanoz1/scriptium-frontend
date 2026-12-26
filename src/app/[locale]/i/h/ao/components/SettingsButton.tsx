@@ -14,11 +14,8 @@ import { ARABIC_FONT_INSTANCES } from "@/fonts/Arabic/_index";
 import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
 import { cn } from "@/lib/utils";
 
-/** Reading settings: Arabic font, size and annotation toggles. */
 type Props = {
-  /** Isnad / highlighting toggles (pages that show a full hadith text). */
   showToggles?: boolean;
-  /** Isnad tree toggle (pages that draw one). */
   showTreeToggle?: boolean;
 };
 
@@ -33,7 +30,6 @@ const SettingsButton: React.FC<Props> = observer(({ showToggles = true, showTree
     value: boolean;
     set: (v: boolean) => void;
   };
-  // Text toggles only matter where a full hadith text is shown.
   const textToggles: Toggle[] = [
     { key: "ShowIsnad", value: prefs.showIsnad, set: (v) => (prefs.showIsnad = v) },
     { key: "HighlightNarrators", value: prefs.highlightNarrators, set: (v) => (prefs.highlightNarrators = v) },

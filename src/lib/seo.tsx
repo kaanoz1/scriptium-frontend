@@ -14,13 +14,6 @@ import { trMetadata } from "@/locale/SupportedLocales/Metadata/tr";
 import { deMetadata } from "@/locale/SupportedLocales/Metadata/de";
 import { zhMetadata } from "@/locale/SupportedLocales/Metadata/zh";
 
-/**
- * Central SEO helpers. Every page should build its metadata through
- * `buildMetadata` so canonical URLs, Open Graph and Twitter cards stay
- * consistent (Next.js replaces `openGraph` wholesale when a page sets it, so
- * without this the default image, site name and locale were being dropped).
- */
-
 export const SITE_NAME = "Scriptium";
 export const DEFAULT_OG_IMAGE = {
   url: "/og-image.png",
@@ -58,15 +51,11 @@ export const localeAlternates = (path: string, locale: string): Record<string, s
 };
 
 type BuildMetadataOptions = {
-  /** Page title without the site name; the layout's template appends " | Scriptium". */
   title: string;
   description: string;
-  /** Path including the locale, e.g. "/en/i/q/2". */
   path: string;
   locale: string;
-  /** Use the title as-is (no " | Scriptium" suffix), e.g. for the home page. */
   absoluteTitle?: boolean;
-  /** Keep the page out of search results but let crawlers follow its links. */
   noindex?: boolean;
   type?: "website" | "article";
 };
@@ -113,13 +102,11 @@ export const buildMetadata = ({
   };
 };
 
-/** Metadata for error/empty states: never index them. */
 export const errorMetadata = (title: string): Metadata => ({
   title,
   robots: { index: false, follow: false },
 });
 
-/** Shorten text for meta descriptions (~155 chars), cutting at a word boundary. */
 export const truncate = (text: string, max = 155): string => {
   const clean = text
     .replace(/<[^>]*>/g, "")
@@ -131,14 +118,11 @@ export const truncate = (text: string, max = 155): string => {
   return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,.;:\s]+$/, "")}…`;
 };
 
-/* ---------- JSON-LD structured data ---------- */
-
 export const JsonLd: React.FC<{
   data: Record<string, unknown> | Record<string, unknown>[];
 }> = ({ data }) => (
   <script
     type="application/ld+json"
-    // Escape "<" so content can never close the script tag.
     dangerouslySetInnerHTML={{
       __html: JSON.stringify(data).replace(/</g, "\\u003c"),
     }}
@@ -200,7 +184,6 @@ const crumb = (key: CrumbKey) => (locale: string) => ({
   path: `/${locale}${CRUMB_PATHS[key]}`,
 });
 
-/** Common breadcrumb prefixes. */
 export const crumbs = {
   home: crumb("Home"),
   islam: crumb("Islam"),
@@ -218,7 +201,6 @@ export const crumbs = {
   judaism: crumb("Judaism"),
 };
 
-/** Breadcrumb prefix Home › Islam › Hadith › Arabic corpus. */
 export const hadithCrumbs = (locale: string) => [
   crumbs.home(locale),
   crumbs.islam(locale),
@@ -226,7 +208,6 @@ export const hadithCrumbs = (locale: string) => [
   crumbs.hadithAo(locale),
 ];
 
-/** Breadcrumb prefix Home › Islam › Jarh wa Ta'dil › Arabic corpus. */
 export const jarhTadilCrumbs = (locale: string) => [
   crumbs.home(locale),
   crumbs.islam(locale),

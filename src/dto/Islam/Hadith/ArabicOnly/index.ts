@@ -1,12 +1,3 @@
-/**
- * Wire types of the Arabic-only hadith corpus API (`/api/islam/hadith/ao`).
- * Mirrors `ScriptiumBackend.Dto.Derived.Islam.Hadith.ArabicOnly`.
- *
- * All text offsets (`start`/`end`, `matnStart`/`matnEnd`) are `[start, end)`
- * indices into the corresponding string. The source text contains no
- * characters outside the BMP, so they can be used with `String.slice` as-is.
- */
-
 export type TPaged<T> = {
   items: T[];
   page: number;

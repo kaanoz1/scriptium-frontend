@@ -63,7 +63,6 @@ const Page: NextPage<Props> = async ({ params }) => {
 
   if (num === null) notFound();
 
-  // "/i/q/02" or "/i/q/2abc" would otherwise be duplicates of "/i/q/2".
   if (chapterNumber !== String(num)) permanentRedirect(`/${locale}/i/q/${num}`);
 
   const response = await getChapterData(num);

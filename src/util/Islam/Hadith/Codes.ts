@@ -1,9 +1,3 @@
-/**
- * Labels and colours of the hadith corpus' numeric codes. Keys refer to
- * `Pages.Islam.Hadith.Grades|Types|Ranks.<key>` translations; the Arabic
- * label is the source's own term and is always shown alongside.
- */
-
 export type Tone =
   | "emerald"
   | "green"
@@ -63,7 +57,6 @@ export const HADITH_GRADES: Record<number, CodeInfo<GradeKey>> = {
   8: { key: "NoSupport", arabic: "بدون شواهد أو سند", tone: "slate" },
 };
 
-/** Grade codes in display order. */
 export const GRADE_ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 8, -1];
 
 export const HADITH_TYPES: Record<number, CodeInfo<TypeKey>> = {
@@ -93,7 +86,6 @@ export const gradeInfo = (code: number) => HADITH_GRADES[code] ?? HADITH_GRADES[
 export const typeInfo = (code: number) => HADITH_TYPES[code] ?? HADITH_TYPES[1];
 export const rankInfo = (code: number) => NARRATOR_RANKS[code] ?? NARRATOR_RANKS[0];
 
-/** Badge classes per tone (literal strings so Tailwind keeps them). */
 export const TONE_BADGE: Record<Tone, string> = {
   emerald: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
   green: "border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-300",
@@ -110,7 +102,6 @@ export const TONE_BADGE: Record<Tone, string> = {
   gold: "border-yellow-500/40 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300",
 };
 
-/** Solid fill per tone, for bars and graph nodes. */
 export const TONE_FILL: Record<Tone, string> = {
   emerald: "bg-emerald-500",
   green: "bg-green-500",
@@ -127,7 +118,6 @@ export const TONE_FILL: Record<Tone, string> = {
   gold: "bg-yellow-500",
 };
 
-/** Stroke colour per tone for SVG (CSS colour values). */
 export const TONE_STROKE: Record<Tone, string> = {
   emerald: "#10b981",
   green: "#22c55e",
@@ -144,9 +134,7 @@ export const TONE_STROKE: Record<Tone, string> = {
   gold: "#eab308",
 };
 
-/** "256 AH" style Hijri year, or null. */
 export const hijri = (year: number | null | undefined, suffix: string) =>
   year && year > 0 ? `${year} ${suffix}` : null;
 
-/** Locale-formatted integer. */
 export const fmt = (n: number, locale: string) => n.toLocaleString(locale);

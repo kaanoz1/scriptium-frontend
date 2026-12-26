@@ -16,10 +16,6 @@ type Props = {
   narrator: (id: number) => TNarratorPlain | undefined;
 };
 
-/**
- * One chain, drawn top-down from the companion to the book's author, the
- * order in which the report travelled.
- */
 const SanadChain: React.FC<Props> = ({ sanad, index, narrator }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");
@@ -65,7 +61,6 @@ const SanadChain: React.FC<Props> = ({ sanad, index, narrator }) => {
                     )}
                   </span>
                   <span className="flex items-center gap-2">
-                    {/* Short label only: the full verbal grade can be very long; it is in the link title. */}
                     <RankBadge rankNo={n.rankNo} />
                     <span dir="rtl" className={cn(Amiri.className, "text-lg")}>
                       {n.nickname || n.name}

@@ -86,7 +86,6 @@ const ToggleRow: React.FC<ToggleRowProps> = ({
   );
 };
 
-/** Reading settings dialog, shared by the chapter, verse and root pages. */
 const QuranConfigurationButton: React.FC = observer(() => {
   const viewSettings = usePreferences().quranView;
   const fontSettings = usePreferences().arabicFont;
@@ -128,7 +127,6 @@ const QuranConfigurationButton: React.FC = observer(() => {
         </DialogHeader>
 
         <div className="space-y-7 px-5 py-5 sm:px-6">
-          {/* Live preview */}
           <section className="overflow-hidden rounded-xl border border-border/60 bg-muted/30">
             <div className="flex items-center justify-between gap-3 border-b border-border/60 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               <span>{t("Preview")}</span>
@@ -151,7 +149,6 @@ const QuranConfigurationButton: React.FC = observer(() => {
           </section>
 
           <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-            {/* Typography */}
             <div className="space-y-7">
               <section>
                 <SectionTitle
@@ -248,7 +245,6 @@ const QuranConfigurationButton: React.FC = observer(() => {
               </section>
             </div>
 
-            {/* Content */}
             <div className="space-y-7">
               <section>
                 <SectionTitle>{t("TextVariations")}</SectionTitle>

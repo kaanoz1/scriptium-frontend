@@ -1,7 +1,6 @@
 import React from "react";
 import { TTextRange } from "@/dto/Islam/Hadith/ArabicOnly";
 
-/** Renders `text` with the given ranges wrapped in <mark>. */
 const HighlightedText: React.FC<{ text: string; ranges?: TTextRange[] | null }> = ({ text, ranges }) => {
   if (!ranges || ranges.length === 0) return <>{text}</>;
   const sorted = [...ranges].sort((a, b) => a.start - b.start);

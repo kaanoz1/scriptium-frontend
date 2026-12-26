@@ -57,7 +57,6 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
   const hasQuery = !!state.query.trim();
 
   const modalContent = (
-    // Portaled to <body>; `font-sans` pins the site font (Geist) explicitly.
     <main className="fixed inset-0 z-9999 flex flex-col bg-background font-sans text-foreground animate-in fade-in duration-200">
       <Command
         shouldFilter={false}

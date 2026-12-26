@@ -11,14 +11,11 @@ type Props = {
   page: number;
   pageSize: number;
   totalCount: number;
-  /** Query parameter that holds the page number. */
   param?: string;
-  /** Element id to scroll to after navigation. */
   anchor?: string;
   className?: string;
 };
 
-/** Link-based pagination that keeps every other query parameter. */
 const Pagination: React.FC<Props> = ({ page, pageSize, totalCount, param = "page", anchor, className }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -36,7 +33,6 @@ const Pagination: React.FC<Props> = ({ page, pageSize, totalCount, param = "page
     return `${pathname}${qs ? `?${qs}` : ""}${anchor ? `#${anchor}` : ""}`;
   };
 
-  // 1 … p-1 p p+1 … last
   const around = new Set<number>([1, pages, page - 1, page, page + 1]);
   const shown = [...around].filter((p) => p >= 1 && p <= pages).sort((a, b) => a - b);
 

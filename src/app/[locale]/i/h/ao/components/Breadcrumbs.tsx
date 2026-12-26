@@ -5,9 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import PageBreadcrumbs, { Crumb } from "@/components/Page/PageBreadcrumbs";
 
 type Props = {
-  /** Crumbs after "Islam › Hadith › Arabic corpus". */
   items?: Crumb[];
-  /** Stop at "Islam › Hadith" (the collections index). */
   collectionsOnly?: boolean;
 };
 

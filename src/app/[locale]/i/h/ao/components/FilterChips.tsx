@@ -8,14 +8,12 @@ import { cn } from "@/lib/utils";
 import { gradeInfo, GRADE_ORDER, HADITH_TYPES, TONE_BADGE, typeInfo } from "@/util/Islam/Hadith/Codes";
 
 type Props = {
-  /** Which codes to offer (defaults to every code). */
   gradeCodes?: number[];
   typeCodes?: number[];
   showTypes?: boolean;
   anchor?: string;
 };
 
-/** Grade / type filter chips that edit the URL (and reset paging). */
 const FilterChips: React.FC<Props> = ({ gradeCodes, typeCodes, showTypes = true, anchor }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();

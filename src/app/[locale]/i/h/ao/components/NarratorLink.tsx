@@ -10,12 +10,10 @@ import { hijri, rankInfo, TONE_BADGE } from "@/util/Islam/Hadith/Codes";
 
 type Props = {
   narrator: TNarratorPlain;
-  /** Extra number shown at the end (e.g. shared chains). */
   count?: number;
   className?: string;
 };
 
-/** Compact narrator chip: rank colour, kunya, death year. */
 const NarratorLink: React.FC<Props> = ({ narrator, count, className }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");

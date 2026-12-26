@@ -25,10 +25,6 @@ interface NavigationShortcut {
     verse?: string;
 }
 
-// CAUTION!!
-// Due to time constraints, this component was written by AI.
-// CAUTION!!
-
 const SearchBarResults: React.FC<Props> = ({searchAlgorithm, query, onClose}) => {
     const router = useRouter();
     const locale = useLocale();
@@ -67,8 +63,6 @@ const SearchBarResults: React.FC<Props> = ({searchAlgorithm, query, onClose}) =>
         setIsLoading(true);
         try {
 
-            // const data = await searchAlgorithm.search();
-            // setResults(data);
         } catch (error) {
             console.error("Scriptium Search Error:", error);
 

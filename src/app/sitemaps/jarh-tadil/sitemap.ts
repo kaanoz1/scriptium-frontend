@@ -3,12 +3,6 @@ import { SITE_URL } from "@/configuration";
 import { DEFAULT_LOCALE } from "@/locale/config";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 
-/**
- * Sitemaps of the Arabic jarh wa ta'dil corpus, split to stay under the
- * 50,000-URL limit: /sitemaps/jarh-tadil/sitemap/<id>.xml, listed in robots.txt.
- *   index    corpus pages and critics
- *   n-<n>    narrator pages
- */
 export const revalidate = 86400;
 
 const LOCALE = DEFAULT_LOCALE;
@@ -27,7 +21,6 @@ export async function jarhTadilSitemapIds(): Promise<{ id: string }[]> {
     const res = await BackendApi.JarhTadilArabicOnlyController.sitemapSummary();
     if (res.ok) counts = res.data;
   } catch {
-    // Backend unreachable (e.g. at build time): use the known corpus size.
   }
   const pages = Math.max(1, Math.ceil(counts.narrators / counts.pageSize));
   return [{ id: "index" }, ...Array.from({ length: pages }, (_, i) => ({ id: `n-${i}` }))];

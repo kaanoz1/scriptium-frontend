@@ -37,8 +37,6 @@ const Footer = () => {
 
   const locale = useLocale();
 
-  // Touch devices have no hover tooltip, so explain on tap. A fixed id
-  // prevents toasts stacking on repeated taps.
   const showNotActiveToast = () =>
     toast.info(tt("NotActive"), {
       id: "platform-not-active",

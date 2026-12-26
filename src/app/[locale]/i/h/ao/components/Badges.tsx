@@ -105,7 +105,6 @@ export const RankBadge: React.FC<{
   );
 };
 
-/** A small coloured dot for a narrator's rank. */
 export const RankDot: React.FC<{ rankNo: number; className?: string }> = ({ rankNo, className }) => {
   const info = rankInfo(rankNo);
   return (

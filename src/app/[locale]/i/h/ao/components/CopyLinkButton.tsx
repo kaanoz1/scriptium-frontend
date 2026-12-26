@@ -6,7 +6,6 @@ import { LuCheck, LuShare2 } from "react-icons/lu";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
-/** Shares the current page (native share sheet, clipboard as fallback). */
 const CopyLinkButton: React.FC<{ title: string; text?: string }> = ({ title, text }) => {
   const t = useTranslations("Pages.Islam.Hadith.Common");
   const [copied, setCopied] = useState(false);
@@ -23,7 +22,6 @@ const CopyLinkButton: React.FC<{ title: string; text?: string }> = ({ title, tex
       toast.success(t("Copied"));
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Share sheet dismissed or clipboard blocked: nothing to do.
     }
   };
 

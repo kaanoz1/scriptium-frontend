@@ -24,7 +24,6 @@ export type NarratorListParams = {
 
 const BASE = "/api/islam/jarh-tadil/ao";
 
-/** Client of the Arabic-only jarh wa ta'dil (narrator criticism) endpoints. */
 export class JarhTadilArabicOnlyController {
   private static _instance: JarhTadilArabicOnlyController | null = null;
 

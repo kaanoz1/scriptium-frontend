@@ -24,7 +24,6 @@ import { useRequestFailureToast } from "@/util/components/Error/useRequestFailur
 
 type Props = { narrator: TNarratorComplete; hadiths: TPaged<THadithListItem>; activeBook: number | null };
 
-/** Teachers or students, with "load all" paging through the API. */
 const Links: React.FC<{
   initial: TNarratorLinkItem[];
   total: number;

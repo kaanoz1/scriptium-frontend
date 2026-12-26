@@ -13,12 +13,10 @@ type Kind = "grade" | "type" | "rank";
 type Props = {
   items: TCodeCount[];
   kind: Kind;
-  /** When set, legend entries link to `hrefFor(code)` (e.g. a filtered list). */
   hrefFor?: (code: number) => string;
   className?: string;
 };
 
-/** Stacked percentage bar with a legend. */
 const Distribution: React.FC<Props> = ({ items, kind, hrefFor, className }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");

@@ -31,7 +31,6 @@ export type HadithSearchParams = HadithListFilters & {
 
 const BASE = "/api/islam/hadith/ao";
 
-/** Client of the Arabic-only hadith corpus endpoints. */
 export class HadithArabicOnlyController {
   private static _instance: HadithArabicOnlyController | null = null;
 

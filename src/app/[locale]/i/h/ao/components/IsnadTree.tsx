@@ -14,16 +14,10 @@ import SectionError from "@/util/components/Error/SectionError";
 type Props = {
   title: string;
   description: string;
-  /** Graph rendered on the server, if any. */
   graph?: TIsnadGraph | null;
-  /** Fetches the graph when it was not rendered on the server. */
   load?: () => Promise<TSerializedResponse<TIsnadGraph>>;
 };
 
-/**
- * The merged isnad tree, drawn by default. The switch (also in the reading
- * settings) hides it; the choice is remembered.
- */
 const IsnadTree: React.FC<Props> = observer(({ title, description, graph: initial = null, load }) => {
   const t = useTranslations("Pages.Islam.Hadith.Isnad");
   const prefs = usePreferences().hadithView;
@@ -31,11 +25,7 @@ const IsnadTree: React.FC<Props> = observer(({ title, description, graph: initia
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   const [attempt, setAttempt] = useState(0);
 
-  // Children's effects run before the page's: make sure the saved choice is in.
-
   const show = prefs.showIsnadTree;
-  // Fetch at most once; the request outlives re-renders (its own state
-  // changes must not cancel it), only unmounting discards the result.
   const requested = useRef(false);
   const mounted = useRef(true);
   useEffect(() => {

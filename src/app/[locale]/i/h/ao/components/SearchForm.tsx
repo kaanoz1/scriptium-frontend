@@ -14,13 +14,11 @@ const MODES: THadithSearchMode[] = ["Smart", "Exact", "Phrase"];
 type Props = {
   initialQuery?: string;
   initialMode?: THadithSearchMode;
-  /** Extra query parameters to keep (filters). */
   keep?: Record<string, string>;
   compact?: boolean;
   className?: string;
 };
 
-/** Arabic search box; submits to /i/h/ao/search. */
 const SearchForm: React.FC<Props> = ({ initialQuery = "", initialMode = "Smart", keep, compact, className }) => {
   const router = useRouter();
   const locale = useLocale();

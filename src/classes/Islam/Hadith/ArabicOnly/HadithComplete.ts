@@ -8,15 +8,11 @@ export type HadithSegment = {
   text: string;
   start: number;
   end: number;
-  /** Part of the matn (the report itself) rather than the isnad. */
   inMatn: boolean;
-  /** Set when the segment is a narrator name (null = unlinked mention). */
   narrator?: TNarratorPlain | null;
-  /** Set when the segment is part of a Qur'an quotation. */
   quote?: TQuranQuote;
 };
 
-/** A hadith page's data, with helpers to render its annotated text. */
 export class HadithComplete {
   private readonly _narrators: Map<number, TNarratorPlain>;
 
@@ -45,10 +41,6 @@ export class HadithComplete {
     return this.hasMatnSpan ? this.data.text.slice(0, this.data.matnStart!) : "";
   }
 
-  /**
-   * Splits the text at every annotation boundary (matn span, narrator
-   * mentions, Qur'an quotes) so each piece can be styled independently.
-   */
   public segments(): HadithSegment[] {
     const { text, matnStart, matnEnd, mentions, quotes } = this.data;
     const len = text.length;

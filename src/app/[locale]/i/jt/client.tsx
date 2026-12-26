@@ -6,10 +6,6 @@ import { Languages, UserCheck } from "lucide-react";
 import TraditionIndex, { TraditionSection } from "@/app/[locale]/components/TraditionIndex";
 import { Amiri } from "@/fonts/Arabic/Amiri";
 
-/**
- * Jarh wa ta'dil works. Each corpus lives under its own segment so that
- * translated works can be added next to the Arabic-only one later.
- */
 const SECTIONS: TraditionSection[] = [
   {
     key: "ArabicOnly",

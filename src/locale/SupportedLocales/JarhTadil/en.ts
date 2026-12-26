@@ -1,9 +1,3 @@
-/**
- * UI strings of the jarh wa ta'dil section (Pages.Islam.JarhTadil). The shape
- * of this object is the type every other locale must match (see ./types.ts).
- * Narrator and critic pages also use the shared strings of
- * Pages.Islam.Hadith (Common, Ranks, Narrators, Narrator, Scholars, Scholar).
- */
 export const enJarhTadil = {
   Index: {
     Eyebrow: "Narrator criticism",

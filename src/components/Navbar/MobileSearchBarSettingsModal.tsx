@@ -28,7 +28,6 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({
   </h4>
 );
 
-/** Bordered list whose rows are separated by dividers. */
 const Group: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 bg-card/40">
     {children}

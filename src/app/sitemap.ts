@@ -5,7 +5,7 @@ import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { VerseCountIndicator } from "@/util/Islam/Quran/Chapter/VerseCountIndicator";
 import { LOCALES } from "@/locale/config";
 
-export const revalidate = 86400; // regenerate daily (roots come from the API)
+export const revalidate = 86400;
 
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -41,18 +41,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const locale of LOCALES) {
     const base = `/${locale}`;
 
-    // Static pages. Under-construction and "coming soon" pages (/c, /j, /statistics, /developers, /discord) are noindex and left out on purpose.
     entries.push(
       entry(base, 1.0, "weekly"),
       entry(`${base}/i`, 0.9, "monthly"),
       entry(`${base}/i/q`, 0.9, "monthly"),
       entry(`${base}/i/q/root`, 0.7, "monthly"),
       entry(`${base}/about`, 0.4, "yearly"),
-      // Hadith pages are listed in their own sitemaps (/sitemaps/hadith/...).
       entry(`${base}/i/h`, 0.8, "monthly"),
     );
 
-    // Chapters and verses. For Islam, Quran.
     VerseCountIndicator.forEach((verseCount, i) => {
       const chapter = i + 1;
       entries.push(entry(`${base}/i/q/${chapter}`, 0.8, "monthly"));

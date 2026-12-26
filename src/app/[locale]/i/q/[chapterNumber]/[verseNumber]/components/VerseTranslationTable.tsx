@@ -106,7 +106,6 @@ const VerseTranslationTable: React.FC<Props> = observer(
 
             <Tooltip>
               <TooltipTrigger asChild>
-                {/* A disabled button gets no pointer events, so the tooltip hangs on this wrapper. */}
                 <span tabIndex={0} className="inline-flex shrink-0 cursor-not-allowed rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
                   <TabsPrimitive.Trigger
                     value="tafsir"

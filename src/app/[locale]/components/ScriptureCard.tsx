@@ -23,7 +23,6 @@ type Props = {
   ctaLabel?: string;
   disabledLabel?: string;
   disabledTooltip?: string;
-  /** Shows a "coming soon" badge while keeping the card clickable. */
   comingSoon?: boolean;
   comingSoonLabel?: string;
   featured?: boolean;

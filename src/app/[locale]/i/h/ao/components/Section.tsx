@@ -10,7 +10,6 @@ type Props = {
   className?: string;
 };
 
-/** Titled content block used across the hadith pages. */
 const Section: React.FC<Props> = ({ id, title, description, actions, children, className }) => (
   <section id={id} className={cn("flex scroll-mt-28 flex-col gap-4", className)}>
     <div className="flex flex-wrap items-end justify-between gap-3">
@@ -26,7 +25,6 @@ const Section: React.FC<Props> = ({ id, title, description, actions, children, c
 
 export default Section;
 
-/** Small "label / big number" tile. */
 export const Stat: React.FC<{ label: React.ReactNode; value: React.ReactNode; className?: string }> = ({
   label,
   value,

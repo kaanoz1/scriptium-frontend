@@ -37,7 +37,6 @@ const parseReference = (
 ): [number, number] | null => {
   const c = Number.parseInt(rawChapter, 10);
   const v = Number.parseInt(rawVerse, 10);
-  // Note: the old check used `c < 114`, so every verse of surah 114 was reported as "not found".
   if (!Number.isInteger(c) || c < 1 || c > 114) return null;
   if (!Number.isInteger(v) || v < 1 || v > VerseCountIndicator[c - 1])
     return null;
@@ -93,7 +92,6 @@ const Page: NextPage<Props> = async ({ params }) => {
 
   const [c, v] = ref;
 
-  // "/i/q/02/255" would otherwise be a duplicate of "/i/q/2/255".
   if (chapterNumber !== String(c) || verseNumber !== String(v))
     permanentRedirect(`/${locale}/i/q/${c}/${v}`);
 

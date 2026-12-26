@@ -13,11 +13,9 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   item: THadithListItem;
-  /** Hide the book name (e.g. on the book's own page). */
   hideBook?: boolean;
 };
 
-/** One hadith in a list: book & number, grade, and the matn. */
 const HadithListRow: React.FC<Props> = ({ item, hideBook }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith.Common");

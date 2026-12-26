@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import PageBreadcrumbs from "@/components/Page/PageBreadcrumbs";
 
 type Props = {
-  /** When given, the root list becomes a link and this root is the current page. */
   current?: React.ReactNode;
 };
 

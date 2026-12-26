@@ -16,7 +16,6 @@ type Props = {
   hadiths: VerseHadiths;
 };
 
-/** The hadiths that cite this verse, shown in the verse page's Hadith tab. */
 const VerseHadithTab: React.FC<Props> = ({ chapter, verse, hadiths }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Quran.Chapter.Verse.Components.VerseTranslationTable");

@@ -4,7 +4,6 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import { LuInfo } from "react-icons/lu";
 
-/** Provenance and grading disclaimer shown on the corpus pages. */
 const SourceNote: React.FC = () => {
   const t = useTranslations("Pages.Islam.Hadith.Common");
   return (

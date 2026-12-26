@@ -8,28 +8,20 @@ import PageBreadcrumbs, { Crumb } from "@/components/Page/PageBreadcrumbs";
 import ScriptureCard from "@/app/[locale]/components/ScriptureCard";
 
 export type TraditionSection = {
-  /** Key under `Pages.<Tradition>.Index.Sciences`. */
   key: string;
   icon: React.ReactNode;
-  /** RGB triplet, e.g. "16 185 129". */
   accent: string;
-  /** Path relative to the tradition's base path. Undefined = not available yet. */
   path?: string;
-  /** Large decorative text; defaults to the native title. */
   watermark?: string;
 };
 
 type Props = {
-  /** Translation namespace, e.g. "Pages.Islam.Index". */
   namespace: string;
-  /** Base route segment of the tradition, e.g. "i". */
   basePath: string;
   native: string;
   nativeClassName?: string;
-  /** Font class for card watermarks. */
   watermarkClassName?: string;
   sections: TraditionSection[];
-  /** Crumbs between "Home" and this page, e.g. "Islam" for a discipline index. */
   parentCrumbs?: Crumb[];
 };
 

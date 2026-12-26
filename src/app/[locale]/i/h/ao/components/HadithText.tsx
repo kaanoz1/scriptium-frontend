@@ -12,11 +12,6 @@ import { cn } from "@/lib/utils";
 
 type Props = { hadith: HadithComplete };
 
-/**
- * The full narration with annotations: the isnad is dimmed (or hidden), the
- * matn emphasised, narrator names link to their pages and Qur'an quotations
- * link to the verse.
- */
 const HadithText: React.FC<Props> = observer(({ hadith }) => {
   const prefs = usePreferences().hadithView;
   const segments = hadith.segments();

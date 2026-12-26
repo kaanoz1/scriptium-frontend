@@ -1,7 +1,3 @@
-/**
- * UI strings of the hadith section (Pages.Islam.Hadith). The shape of this
- * object is the type every other locale must match (see ./types.ts).
- */
 export const enHadith = {
   Index: {
     Eyebrow: "Hadith literature",

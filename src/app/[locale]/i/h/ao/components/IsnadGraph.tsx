@@ -15,11 +15,6 @@ const PAD = 24;
 
 type Placed = TIsnadNode & { x: number; y: number };
 
-/**
- * Layered drawing of a merged isnad: companions on top, book authors at the
- * bottom. Within a layer nodes are ordered by the mean position of their
- * teachers (one barycentre sweep), which removes most edge crossings.
- */
 function layout(graph: TIsnadGraph): { nodes: Placed[]; width: number; height: number } {
   const layers = new Map<number, TIsnadNode[]>();
   for (const n of graph.nodes) {
@@ -74,8 +69,6 @@ const IsnadGraph: React.FC<{ graph: TIsnadGraph }> = ({ graph }) => {
   const byId = useMemo(() => new Map(nodes.map((n) => [n.narrator.id, n])), [nodes]);
   const maxEdge = Math.max(1, ...graph.edges.map((e) => e.count));
 
-  // Layers are centred, so start scrolled to the middle: the companions on
-  // top would otherwise be off-screen when the tree is wider than the page.
   useEffect(() => {
     const el = scroller.current;
     if (el) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;

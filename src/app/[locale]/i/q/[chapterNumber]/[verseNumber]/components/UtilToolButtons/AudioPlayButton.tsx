@@ -10,8 +10,6 @@ import {toast} from "sonner";
 const AudioPlayButton: React.FC = () => {
     const t = useTranslations("Pages.Islam.Quran.Chapter.Verse.Components.UtilToolButtons.AudioPlayButton");
 
-    // The button is disabled, so taps land on the wrapper. Touch devices have no
-    // hover tooltip, so explain on tap instead. A fixed id prevents stacking.
     const showNotActiveToast = () =>
         toast.info(t("NotActiveYet"), {id: "audio-not-active", position: "bottom-right"});
 
