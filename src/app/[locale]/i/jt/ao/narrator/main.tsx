@@ -9,7 +9,7 @@ import PageShell from "@/components/Page/PageShell";
 import PageHeader from "@/components/Page/PageHeader";
 import LoadingLink from "@/components/LoadingLink";
 import { Button } from "@/components/ui/button";
-import { useLoading } from "@/context/LoadingContext";
+import { useStartLoading } from "@/context/LoadingContext";
 import JarhTadilBreadcrumbs from "@/app/[locale]/i/jt/ao/components/Breadcrumbs";
 import Pagination from "@/app/[locale]/i/h/ao/components/Pagination";
 import { RankBadge } from "@/app/[locale]/i/h/ao/components/Badges";
@@ -24,7 +24,7 @@ const Main: React.FC<Props> = ({ page, query, rank }) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { startLoading } = useLoading();
+  const startLoading = useStartLoading();
   const t = useTranslations("Pages.Islam.Hadith");
   const [q, setQ] = useState(query);
 

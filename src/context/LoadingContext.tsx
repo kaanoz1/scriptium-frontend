@@ -1,34 +1,35 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+
+import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-type LoadingContextType = {
-  isLoading: boolean;
-  startLoading: () => void;
-};
+const IsLoadingContext = createContext(false);
+const StartLoadingContext = createContext<(() => void) | null>(null);
 
-const LoadingContext = createContext<LoadingContextType | null>(null);
-
-export function LoadingProvider({ children }: { children: React.ReactNode }) {
+export function LoadingProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
+  const startLoading = useCallback(() => setIsLoading(true), []);
 
   useEffect(() => {
     setIsLoading(false);
   }, [pathname, searchParams]);
 
   return (
-    <LoadingContext.Provider
-      value={{ isLoading, startLoading: () => setIsLoading(true) }}
-    >
-      {children}
-    </LoadingContext.Provider>
+    <StartLoadingContext.Provider value={startLoading}>
+      <IsLoadingContext.Provider value={isLoading}>
+        {children}
+      </IsLoadingContext.Provider>
+    </StartLoadingContext.Provider>
   );
 }
 
-export function useLoading() {
-  const ctx = useContext(LoadingContext);
-  if (!ctx) throw new Error("useLoading, LoadingProvider içinde kullanılmalı");
-  return ctx;
+export const useIsLoading = () => useContext(IsLoadingContext);
+
+export function useStartLoading() {
+  const startLoading = useContext(StartLoadingContext);
+  if (!startLoading)
+    throw new Error("useStartLoading must be used within LoadingProvider");
+  return startLoading;
 }

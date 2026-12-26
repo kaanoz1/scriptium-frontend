@@ -7,7 +7,7 @@ import { LuCornerDownLeft } from "react-icons/lu";
 import { TBookComplete, THadithListItem, TPaged } from "@/dto/Islam/Hadith/ArabicOnly";
 import PageShell from "@/components/Page/PageShell";
 import { Button } from "@/components/ui/button";
-import { useLoading } from "@/context/LoadingContext";
+import { useStartLoading } from "@/context/LoadingContext";
 import HadithBreadcrumbs from "@/app/[locale]/i/h/ao/components/Breadcrumbs";
 import Section, { Stat } from "@/app/[locale]/i/h/ao/components/Section";
 import Distribution from "@/app/[locale]/i/h/ao/components/Distribution";
@@ -24,7 +24,7 @@ type Props = { book: TBookComplete; hadiths: TPaged<THadithListItem> };
 const Main: React.FC<Props> = ({ book, hadiths }) => {
   const locale = useLocale();
   const router = useRouter();
-  const { startLoading } = useLoading();
+  const startLoading = useStartLoading();
   const t = useTranslations("Pages.Islam.Hadith");
   const [jump, setJump] = useState("");
   const [jumpError, setJumpError] = useState(false);

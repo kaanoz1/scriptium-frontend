@@ -1,9 +1,9 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { useLoading } from "@/context/LoadingContext";
+import { useIsLoading } from "@/context/LoadingContext";
 
 export default function GlobalLoadingOverlay() {
-  const { isLoading } = useLoading();
+  const isLoading = useIsLoading();
 
   return (
     <AnimatePresence>

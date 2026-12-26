@@ -1,5 +1,5 @@
 "use client";
-import { useLoading } from "@/context/LoadingContext";
+import { useStartLoading } from "@/context/LoadingContext";
 import Link, { LinkProps } from "next/link";
 import { usePathname } from "next/navigation";
 import { AnchorHTMLAttributes, MouseEvent } from "react";
@@ -15,7 +15,7 @@ export default function LoadingLink({
   href,
   ...props
 }: LoadingLinkProps) {
-  const { startLoading } = useLoading();
+  const startLoading = useStartLoading();
   const pathname = usePathname();
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {

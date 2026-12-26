@@ -20,7 +20,7 @@ import { RootPlain } from "@/classes/Islam/Quran/Root/Plain";
 import { ChapterComplete } from "@/classes/Islam/Quran/Chapter/Complete";
 import { TranslationSearchAlgorithm } from "@/components/Navbar/classes/TranslationSearchAlgorithm";
 import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
-import { useLoading } from "@/context/LoadingContext";
+import { useStartLoading } from "@/context/LoadingContext";
 
 type Props = {
   state: SearchBarState;
@@ -51,7 +51,7 @@ const SearchResultsList: React.FC<Props> = observer(({ state, onNavigate }) => {
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("Navbar.QuickNavigation.MobileSearchModal");
-  const { startLoading } = useLoading();
+  const startLoading = useStartLoading();
   const result = state.result;
 
   const arabicFontClassName =
