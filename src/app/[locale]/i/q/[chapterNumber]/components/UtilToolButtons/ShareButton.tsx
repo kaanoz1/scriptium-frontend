@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, {useRef, useState} from "react";
 import {useTranslations} from "next-intl";
 import {LuCopy} from "react-icons/lu";
 import {FaLink, FaThreads, FaWhatsapp, FaXTwitter} from "react-icons/fa6";
@@ -8,14 +8,16 @@ import {Button} from "@/components/ui/button";
 import {Textarea} from "@/components/ui/textarea";
 import {
     Dialog, DialogClose, DialogContent, DialogDescription,
-    DialogFooter, DialogHeader, DialogTitle, DialogTrigger
+    DialogFooter, DialogHeader, DialogTitle
 } from "@/components/ui/dialog";
 import {GoShareAndroid} from "react-icons/go";
 import {toast} from "sonner";
 
-type Props = { shareText: string; shareUrl: string; }
+type Props = { getShareText: () => string; shareUrl: string; }
 
-const ShareButton: React.FC<Props> = ({shareText, shareUrl}) => {
+type ContentProps = { shareText: string; shareUrl: string; }
+
+const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
     const t = useTranslations("Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.ShareButton");
 
     const copyToClipboard = () => {
@@ -41,11 +43,7 @@ const ShareButton: React.FC<Props> = ({shareText, shareUrl}) => {
     };
 
     return (
-        <Dialog>
-            <DialogTrigger asChild>
-                <Button variant="ghost" size="icon"><GoShareAndroid size={18}/></Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
+        <>
                 <DialogHeader>
                     <DialogTitle>{t("Title")}</DialogTitle>
                     <DialogDescription>{t("Description")}</DialogDescription>
@@ -102,8 +100,46 @@ const ShareButton: React.FC<Props> = ({shareText, shareUrl}) => {
                         <Button variant="ghost">{t("Close")}</Button>
                     </DialogClose>
                 </DialogFooter>
-            </DialogContent>
-        </Dialog>
+        </>
+    );
+}
+
+const ShareButton: React.FC<Props> = ({getShareText, shareUrl}) => {
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const [shareText, setShareText] = useState<string | null>(null);
+    const [isOpen, setIsOpen] = useState(false);
+
+    const open = () => {
+        setShareText(getShareText());
+        setIsOpen(true);
+    };
+
+    return (
+        <>
+            <Button
+                ref={triggerRef}
+                variant="ghost"
+                size="icon"
+                aria-haspopup="dialog"
+                aria-expanded={isOpen}
+                onClick={open}
+            >
+                <GoShareAndroid size={18}/>
+            </Button>
+            {shareText !== null && (
+                <Dialog open={isOpen} onOpenChange={setIsOpen}>
+                    <DialogContent
+                        className="sm:max-w-md"
+                        onCloseAutoFocus={(e) => {
+                            e.preventDefault();
+                            triggerRef.current?.focus();
+                        }}
+                    >
+                        <ShareDialogBody shareText={shareText} shareUrl={shareUrl}/>
+                    </DialogContent>
+                </Dialog>
+            )}
+        </>
     );
 }
 
