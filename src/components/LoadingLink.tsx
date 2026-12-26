@@ -9,11 +9,6 @@ type LoadingLinkProps = LinkProps &
     children: React.ReactNode;
   };
 
-const leavesPage = (anchor: HTMLAnchorElement) =>
-  anchor.origin === window.location.origin &&
-  anchor.pathname + anchor.search !==
-    window.location.pathname + window.location.search;
-
 export default function LoadingLink({
   children,
   onClick,
@@ -27,7 +22,8 @@ export default function LoadingLink({
     const isModified = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
     const isNewTab = props.target === "_blank";
 
-    if (!isModified && !isNewTab && leavesPage(e.currentTarget)) startLoading();
+    if (!isModified && !isNewTab && e.button === 0)
+      startLoading(e.currentTarget.href);
 
     onClick?.(e);
   };

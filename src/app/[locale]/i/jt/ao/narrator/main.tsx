@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { LuSearch } from "react-icons/lu";
 import { TNarratorPlain, TPaged } from "@/dto/Islam/Hadith/ArabicOnly";
@@ -9,7 +9,7 @@ import PageShell from "@/components/Page/PageShell";
 import PageHeader from "@/components/Page/PageHeader";
 import LoadingLink from "@/components/LoadingLink";
 import { Button } from "@/components/ui/button";
-import { useStartLoading } from "@/context/LoadingContext";
+import { useLoadingRouter } from "@/context/LoadingContext";
 import JarhTadilBreadcrumbs from "@/app/[locale]/i/jt/ao/components/Breadcrumbs";
 import Pagination from "@/app/[locale]/i/h/ao/components/Pagination";
 import { RankBadge } from "@/app/[locale]/i/h/ao/components/Badges";
@@ -21,10 +21,9 @@ type Props = { page: TPaged<TNarratorPlain>; query: string; rank: number | null 
 
 const Main: React.FC<Props> = ({ page, query, rank }) => {
   const locale = useLocale();
-  const router = useRouter();
+  const router = useLoadingRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const startLoading = useStartLoading();
   const t = useTranslations("Pages.Islam.Hadith");
   const [q, setQ] = useState(query);
 
@@ -38,7 +37,6 @@ const Main: React.FC<Props> = ({ page, query, rank }) => {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    startLoading();
     router.push(withParams((p) => (q.trim() ? p.set("q", q.trim()) : p.delete("q"))));
   };
 

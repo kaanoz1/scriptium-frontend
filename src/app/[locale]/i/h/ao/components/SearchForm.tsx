@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { LuSearch } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
 import { THadithSearchMode } from "@/dto/Islam/Hadith/ArabicOnly";
-import { useStartLoading } from "@/context/LoadingContext";
+import { useLoadingRouter } from "@/context/LoadingContext";
 import { cn } from "@/lib/utils";
 
 const MODES: THadithSearchMode[] = ["Smart", "Exact", "Phrase"];
@@ -20,9 +19,8 @@ type Props = {
 };
 
 const SearchForm: React.FC<Props> = ({ initialQuery = "", initialMode = "Smart", keep, compact, className }) => {
-  const router = useRouter();
+  const router = useLoadingRouter();
   const locale = useLocale();
-  const startLoading = useStartLoading();
   const t = useTranslations("Pages.Islam.Hadith.Search");
   const [query, setQuery] = useState(initialQuery);
   const [mode, setMode] = useState<THadithSearchMode>(initialMode);
@@ -33,7 +31,6 @@ const SearchForm: React.FC<Props> = ({ initialQuery = "", initialMode = "Smart",
     if (q.length < 2) return;
     const params = new URLSearchParams({ ...(keep ?? {}), q });
     if (mode !== "Smart") params.set("mode", mode);
-    startLoading();
     router.push(`/${locale}/i/h/ao/search?${params.toString()}`);
   };
 
