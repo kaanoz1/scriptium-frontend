@@ -6,7 +6,7 @@ import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import { ChapterWithVerses } from "@/classes/Islam/Quran/Chapter/WithVerses";
 import { instrumentSerif } from "@/fonts";
-import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
+import { chapterTitle } from "@/util/Islam/Quran/Chapter/chapterName";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -20,7 +20,7 @@ const Header: React.FC<Props> = observer(({ chapter }) => {
   const vt = useTranslations("Pages.Islam.Quran.Components.ChapterCard");
   const locale = useLocale();
 
-  const name = chapterName(chapter, locale);
+  const { name, detail } = chapterTitle(chapter, locale);
   const selectedFont = usePreferences().arabicFont.font;
 
   const showBismillah = chapter.sequence !== 1 && chapter.sequence !== 9;
@@ -62,6 +62,10 @@ const Header: React.FC<Props> = observer(({ chapter }) => {
           {name}
         </span>
       </h1>
+
+      {detail && (
+        <p className="-mt-3 text-sm text-muted-foreground md:text-base">{detail}</p>
+      )}
 
       <span className="rounded-full border border-border/60 bg-background/60 px-2.5 py-0.5 text-xs tabular-nums text-muted-foreground">
         {chapter.verses.length} {vt("Verses")}

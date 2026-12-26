@@ -9,7 +9,7 @@ import VerseTransliteration from "@/app/[locale]/i/q/[chapterNumber]/[verseNumbe
 import VerseTable from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseTable";
 import UtilToolButtons from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/UtilToolButtons";
 import VerseReadingGrid from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseReadingGrid";
-import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
+import { chapterTitle } from "@/util/Islam/Quran/Chapter/chapterName";
 import PageShell from "@/components/Page/PageShell";
 import LoadingLink from "@/components/LoadingLink";
 import { instrumentSerif } from "@/fonts";
@@ -22,6 +22,7 @@ type Props = {
 const Main: React.FC<Props> = observer(({ verse }) => {
   const locale = useLocale();
   const chapter = verse.chapter;
+  const title = chapterTitle(chapter, locale);
 
   return (
     <PageShell size="xl" className="gap-8">
@@ -43,12 +44,15 @@ const Main: React.FC<Props> = observer(({ verse }) => {
             <h1
               className={cn(instrumentSerif.className, "text-3xl md:text-4xl")}
             >
-              {chapterName(chapter, locale)}
+              {title.name}
               <span className="sr-only">
                 {" "}
                 {chapter.sequence}:{verse.sequence}
               </span>
             </h1>
+            {title.detail && (
+              <span className="text-sm text-muted-foreground">{title.detail}</span>
+            )}
           </LoadingLink>
           <span className="rounded-full border border-border/60 bg-background/60 px-3 py-1 font-mono text-xs tabular-nums text-muted-foreground">
             {chapter.sequence}:{verse.sequence}
