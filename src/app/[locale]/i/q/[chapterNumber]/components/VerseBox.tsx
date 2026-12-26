@@ -59,14 +59,10 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
       <header className="mb-5 flex w-full items-center justify-between">
         <LoadingLink
           href={`/${locale}/i/q/${chapterNumber}/${verseNumber}`}
-          className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/70 py-1 pl-1 pr-3 text-xs text-muted-foreground transition-colors hover:border-emerald-500/40 hover:text-foreground"
+          aria-label={qt("Verse.Numbered", { number: verseNumber })}
+          className="flex h-8 min-w-8 items-center justify-center rounded-full bg-foreground px-2 text-xs font-semibold tabular-nums text-background transition-colors hover:bg-emerald-600 hover:text-white"
         >
-          <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-foreground px-1.5 text-[11px] font-semibold tabular-nums text-background">
-            {verseNumber}
-          </span>
-          <span className="font-mono tabular-nums">
-            {chapterNumber}:{verseNumber}
-          </span>
+          {verseNumber}
         </LoadingLink>
 
         <div className="flex gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
