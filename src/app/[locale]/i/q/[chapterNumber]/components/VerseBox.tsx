@@ -26,6 +26,9 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
 
   const locale = useLocale();
 
+  const qt = useTranslations("Terms.Islam.Quran");
+  const lt = useTranslations("Terms.Labels");
+
   const verseNumber = verse.sequence;
   const chapterNumber = chapter.sequence;
   const transliteration =
@@ -41,11 +44,12 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
 
   const getShareText = () =>
     ClientUtils.Islam.Quran.Verse.createVerseShareText(
-    chapter,
-    verse,
-    preferredTranslations,
-    locale,
-  );
+      chapter,
+      verse,
+      preferredTranslations,
+      locale,
+      qt("this"),
+    );
 
   return (
     <article
@@ -74,6 +78,7 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
           <Button variant="ghost" size="icon" asChild>
             <LoadingLink
               href={`/${locale}/i/q/${chapterNumber}/${verseNumber}`}
+              aria-label={lt("OpenVerse")}
             >
               <LuExternalLink size={16} />
             </LoadingLink>

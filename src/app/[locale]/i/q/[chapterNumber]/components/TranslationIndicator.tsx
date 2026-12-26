@@ -33,7 +33,7 @@ const TranslationIndicator: React.FC = observer(() => {
   return (
     <div className="flex w-full items-center justify-center gap-2 rounded-xl bg-muted/60 px-3 py-1.5 text-sm font-medium sm:inline-flex sm:w-auto sm:justify-start">
       <IoBookOutline size={16} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
-      <span className="truncate max-w-none sm:max-w-75 text-center sm:text-left">
+      <span lang={length === 1 ? preferences[0].language.code : undefined} className="truncate max-w-none sm:max-w-75 text-center sm:text-left">
         {text}
       </span>
     </div>

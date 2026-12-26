@@ -37,6 +37,11 @@ const PreferredRow: React.FC<PreferredRowProps> = observer(
     const name = translation.name;
     const translators = translatorNames(translation);
 
+    const moveAndKeepFocus = (button: HTMLElement, offset: number) => {
+      onMove(translation, offset);
+      requestAnimationFrame(() => button.focus());
+    };
+
     return (
       <Reorder.Item
         value={translation.id}
@@ -56,7 +61,7 @@ const PreferredRow: React.FC<PreferredRowProps> = observer(
             const offset = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
             if (offset === 0) return;
             e.preventDefault();
-            onMove(translation, offset);
+            moveAndKeepFocus(e.currentTarget, offset);
           }}
           className="flex h-8 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:cursor-grabbing"
         >
@@ -68,7 +73,7 @@ const PreferredRow: React.FC<PreferredRowProps> = observer(
         </span>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-sm font-semibold">{name}</span>
+          <span lang={translation.language.code} className="truncate text-sm font-semibold">{name}</span>
           <span className="truncate text-xs text-muted-foreground">
             {translators ? `${translators} · ${languageLabel}` : languageLabel}
           </span>
@@ -79,8 +84,12 @@ const PreferredRow: React.FC<PreferredRowProps> = observer(
             variant="ghost"
             size="icon-xs"
             aria-label={t("MoveUp", { name })}
-            disabled={position === 1}
-            onClick={() => onMove(translation, -1)}
+            aria-disabled={position === 1}
+            className="aria-disabled:opacity-50"
+            onClick={(e) => {
+              if (position === 1) return;
+              moveAndKeepFocus(e.currentTarget, -1);
+            }}
           >
             <ChevronUp aria-hidden />
           </Button>
@@ -88,8 +97,12 @@ const PreferredRow: React.FC<PreferredRowProps> = observer(
             variant="ghost"
             size="icon-xs"
             aria-label={t("MoveDown", { name })}
-            disabled={position === count}
-            onClick={() => onMove(translation, 1)}
+            aria-disabled={position === count}
+            className="aria-disabled:opacity-50"
+            onClick={(e) => {
+              if (position === count) return;
+              moveAndKeepFocus(e.currentTarget, 1);
+            }}
           >
             <ChevronDown aria-hidden />
           </Button>
@@ -230,7 +243,7 @@ const QuranTranslationPicker: React.FC<Props> = observer(({ query, onQueryChange
                             className="mt-0.5"
                           />
                           <span className="flex min-w-0 flex-col">
-                            <span className="text-sm font-medium">{translation.name}</span>
+                            <span lang={translation.language.code} className="text-sm font-medium">{translation.name}</span>
                             {translators && <span className="text-xs text-muted-foreground">{translators}</span>}
                           </span>
                         </label>

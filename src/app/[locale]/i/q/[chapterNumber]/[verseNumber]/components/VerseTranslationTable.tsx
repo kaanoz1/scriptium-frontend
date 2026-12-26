@@ -42,6 +42,7 @@ const VerseTranslationTable: React.FC<Props> = observer(
     const t = useTranslations(
       "Pages.Islam.Quran.Chapter.Verse.Components.VerseTranslationTable",
     );
+    const lt = useTranslations("Terms.Labels");
     const locale = useLocale();
     const preferences = usePreferences().quranTranslations;
     const hadiths = useVerseHadiths(chapter, verse);
@@ -137,14 +138,13 @@ const VerseTranslationTable: React.FC<Props> = observer(
                   <Switch
                     checked={isSticky}
                     onCheckedChange={setIsSticky}
-                    aria-label="Toggle sticky mode"
+                    aria-label={lt("StickyMode")}
                   />
                 </div>
               </TooltipTrigger>
               <TooltipContent side="top" className="max-w-[200px] text-center">
                 <p>
-                  {t("StickyToggleInfo") ||
-                    "Toggle to pin this table to the screen and scroll its contents independently."}
+                  {t("StickyToggleInfo")}
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -157,7 +157,7 @@ const VerseTranslationTable: React.FC<Props> = observer(
         >
           {translationCount === 0 ? (
             <div className="m-5 flex h-32 items-center justify-center rounded-xl border border-dashed bg-muted/30 text-sm text-muted-foreground">
-              {t("NoActiveTranslationsSelected") || "No translations available."}
+              {t("NoActiveTranslationsSelected")}
             </div>
           ) : (
             <div className="flex flex-col">
@@ -187,6 +187,7 @@ const VerseTranslationTable: React.FC<Props> = observer(
                       return (
                         <div
                           key={meta.id}
+                          lang={meta.language.code}
                           className={`p-5 transition-colors hover:bg-muted/50 ${isPreferred ? "" : "opacity-80 bg-muted/10"}`}
                         >
                           <header className="mb-3 flex flex-wrap items-center gap-2">
@@ -204,15 +205,15 @@ const VerseTranslationTable: React.FC<Props> = observer(
                             </span>
                           </header>
 
-                          <main className="text-base leading-relaxed text-foreground/90">
+                          <div dir="auto" className="text-base leading-relaxed text-foreground/90">
                             {content?.text ? (
                               <p>{content.text}</p>
                             ) : (
-                              <span className="italic text-muted-foreground/60">
+                              <span lang={locale} className="italic text-muted-foreground/60">
                                 {t("NoProvidedTranslation")}
                               </span>
                             )}
-                          </main>
+                          </div>
                         </div>
                       );
                     })}

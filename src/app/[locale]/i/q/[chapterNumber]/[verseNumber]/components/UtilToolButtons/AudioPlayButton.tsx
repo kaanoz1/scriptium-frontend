@@ -8,6 +8,7 @@ import {useTranslations} from "next-intl";
 import {toast} from "sonner";
 
 const AudioPlayButton: React.FC = () => {
+    const lt = useTranslations("Terms.Labels");
     const t = useTranslations("Pages.Islam.Quran.Chapter.Verse.Components.UtilToolButtons.AudioPlayButton");
 
     const showNotActiveToast = () =>
@@ -18,7 +19,7 @@ const AudioPlayButton: React.FC = () => {
             <Tooltip delayDuration={200}>
                 <TooltipTrigger asChild>
                     <span onClick={showNotActiveToast} className="cursor-not-allowed">
-                        <Button disabled variant="ghost" size="icon">
+                        <Button disabled variant="ghost" size="icon" aria-label={lt("PlayAudio")}>
                             <IoPlayOutline size={18}/>
                         </Button>
                     </span>

@@ -310,10 +310,12 @@ export const de: SystemLanguage = {
                     Title: "Teilen",
                     Description:
                       "Teilen Sie den folgenden Text in sozialen Netzwerken oder kopieren Sie ihn in die Zwischenablage.",
-                    Copy: "Kopieren",
+                    Copy: "Text kopieren",
                     Close: "Schließen",
                     CopySuccessful: "Text in die Zwischenablage kopiert!",
                     CopyFailed: "Der Text konnte nicht kopiert werden. Bitte versuchen Sie es erneut.",
+                    CopyLink: "Link kopieren",
+                    LinkCopied: "Link in die Zwischenablage kopiert!",
                   },
                   QuranConfigurationButton: {
                     Title: "Leseeinstellungen",
@@ -370,13 +372,6 @@ export const de: SystemLanguage = {
                 },
                 PreviousVerseButton: {
                   NoPreviousVerse: "Sie sind beim ersten Vers.",
-                },
-                ShareButton: {
-                  Title: "Vers teilen",
-                  Description:
-                    "Teilen Sie den folgenden Text in sozialen Netzwerken oder kopieren Sie ihn in die Zwischenablage.",
-                  Copy: "Kopieren",
-                  Close: "Fertig",
                 },
                 AudioPlayButton: {
                   NotActiveYet: "Die Audiowiedergabe ist noch nicht verfügbar.",
@@ -675,7 +670,29 @@ export const de: SystemLanguage = {
         Root: {
           this: "Wurzel",
         },
+        TextVariations: {
+          simple: "Einfach",
+          simpleMinimal: "Einfach, minimal",
+          simplePlain: "Einfach, schlicht",
+          simpleClean: "Einfach, ohne Vokalzeichen",
+          uthmani: "Uthmani",
+          uthmaniMinimal: "Uthmani, minimal",
+        },
       },
+    },
+    Labels: {
+      Close: "Schließen",
+      Loading: "Wird geladen",
+      Breadcrumb: "Navigationspfad",
+      ToggleTheme: "Farbschema wechseln",
+      StickyMode: "Tabelle sichtbar halten",
+      PlayAudio: "Audio abspielen",
+      Share: "Teilen",
+      OpenVerse: "Vers öffnen",
+      PreviousChapter: "Vorherige Sure",
+      NextChapter: "Nächste Sure",
+      PreviousVerse: "Vorheriger Vers",
+      NextVerse: "Nächster Vers",
     },
   },
   Util: {

@@ -279,6 +279,8 @@ export type SystemLanguage = {
                     Close: string;
                     CopySuccessful: string;
                     CopyFailed: string;
+                    CopyLink: string;
+                    LinkCopied: string;
                   };
                   QuranConfigurationButton: {
                     Title: string;
@@ -345,12 +347,6 @@ export type SystemLanguage = {
                 };
                 PreviousVerseButton: {
                   NoPreviousVerse: string;
-                };
-                ShareButton: {
-                  Title: string;
-                  Description: string;
-                  Copy: string;
-                  Close: string;
                 };
                 AudioPlayButton: {
                   NotActiveYet: string;
@@ -547,7 +543,29 @@ export type SystemLanguage = {
         Root: {
           this: string;
         };
+        TextVariations: {
+          simple: string;
+          simpleMinimal: string;
+          simplePlain: string;
+          simpleClean: string;
+          uthmani: string;
+          uthmaniMinimal: string;
+        };
       };
+    };
+    Labels: {
+      Close: string;
+      Loading: string;
+      Breadcrumb: string;
+      ToggleTheme: string;
+      StickyMode: string;
+      PlayAudio: string;
+      Share: string;
+      OpenVerse: string;
+      PreviousChapter: string;
+      NextChapter: string;
+      PreviousVerse: string;
+      NextVerse: string;
     };
   };
   Util: {

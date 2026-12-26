@@ -319,10 +319,12 @@ export const tr: SystemLanguage = {
                     Title: "Paylaş",
                     Description:
                       "Aşağıdaki metni sosyal medya aracılığıyla paylaşın veya panoya kopyalayın.",
-                    Copy: "Kopyala",
+                    Copy: "Metni kopyala",
                     Close: "Kapat",
                     CopySuccessful: "Metin panoya kopyalandı!",
                     CopyFailed: "Metin kopyalanamadı. Lütfen tekrar deneyin.",
+                    CopyLink: "Bağlantıyı kopyala",
+                    LinkCopied: "Bağlantı panoya kopyalandı!",
                   },
                   QuranConfigurationButton: {
                     Title: "Okuma Ayarları",
@@ -383,13 +385,6 @@ export const tr: SystemLanguage = {
                 },
                 PreviousVerseButton: {
                   NoPreviousVerse: "İlk ayettesiniz.",
-                },
-                ShareButton: {
-                  Title: "Ayeti Paylaş",
-                  Description:
-                    "Aşağıdaki metni sosyal medya aracılığıyla paylaşın veya panoya kopyalayın.",
-                  Copy: "Kopyala",
-                  Close: "Kapat",
                 },
                 AudioPlayButton: {
                   NotActiveYet: "Sesli dinleme henüz aktif değil.",
@@ -698,7 +693,29 @@ export const tr: SystemLanguage = {
         Root: {
           this: "Kök",
         },
+        TextVariations: {
+          simple: "İmlaî",
+          simpleMinimal: "İmlaî, az harekeli",
+          simplePlain: "İmlaî, yalın",
+          simpleClean: "İmlaî, harekesiz",
+          uthmani: "Osmanî",
+          uthmaniMinimal: "Osmanî, az harekeli",
+        },
       },
+    },
+    Labels: {
+      Close: "Kapat",
+      Loading: "Yükleniyor",
+      Breadcrumb: "Sayfa yolu",
+      ToggleTheme: "Temayı değiştir",
+      StickyMode: "Tabloyu ekranda sabit tut",
+      PlayAudio: "Sesi çal",
+      Share: "Paylaş",
+      OpenVerse: "Ayeti aç",
+      PreviousChapter: "Önceki sure",
+      NextChapter: "Sonraki sure",
+      PreviousVerse: "Önceki ayet",
+      NextVerse: "Sonraki ayet",
     },
   },
   Util: {

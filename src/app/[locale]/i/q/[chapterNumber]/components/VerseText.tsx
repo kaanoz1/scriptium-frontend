@@ -33,6 +33,7 @@ const VerseText: React.FC<Props> = observer(({ verse }) => {
           <div key={pref} className="flex w-full flex-col items-end gap-3">
             <p
               dir="rtl"
+              lang="ar"
               className={`w-full text-right leading-[2.1] text-foreground ${selectedFont.className}`}
               style={{ fontSize: `${fontSize}px` }}
             >

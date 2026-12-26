@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
@@ -31,6 +30,7 @@ const VerseWordTable: React.FC<Props> = observer(({ words }) => {
   const t = useTranslations(
     "Pages.Islam.Quran.Chapter.Verse.Components.VerseWordTable",
   );
+  const lt = useTranslations("Terms.Labels");
   const locale = useLocale();
   const count = words.length;
 
@@ -50,7 +50,7 @@ const VerseWordTable: React.FC<Props> = observer(({ words }) => {
         <div className="flex items-center gap-2">
           <BookOpen size={16} className="text-emerald-600 dark:text-emerald-400" />
           <span>
-            {count} {t("Words") || "Words"}
+            {count} {t("Words")}
           </span>
         </div>
 
@@ -61,14 +61,13 @@ const VerseWordTable: React.FC<Props> = observer(({ words }) => {
                 <Switch
                   checked={isSticky}
                   onCheckedChange={setIsSticky}
-                  aria-label="Toggle sticky mode"
+                  aria-label={lt("StickyMode")}
                 />
               </div>
             </TooltipTrigger>
             <TooltipContent side="top" className="max-w-[200px] text-center">
               <p>
-                {t("StickyToggleInfo") ||
-                  "Toggle to pin this table to the screen and scroll its contents independently."}
+                {t("StickyToggleInfo")}
               </p>
             </TooltipContent>
           </Tooltip>
@@ -81,11 +80,11 @@ const VerseWordTable: React.FC<Props> = observer(({ words }) => {
         <Table className="table-fixed w-full relative">
           <TableHeader className="sticky top-0 z-10 bg-card shadow-[0_1px_0_0_hsl(var(--border))]">
             <TableRow className="hover:bg-transparent">
-              <TableHead className="w-15 sm:w-20 text-center">Seq</TableHead>
+              <TableHead className="w-15 sm:w-20 text-center">{t("Sequence")}</TableHead>
               <TableHead className="w-[45%] text-right text-base">
-                Text
+                {t("Word")}
               </TableHead>
-              <TableHead className="text-right text-base">Root(s)</TableHead>
+              <TableHead className="text-right text-base">{t("Root")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -108,7 +107,7 @@ const VerseWordTable: React.FC<Props> = observer(({ words }) => {
                     {word.roots.map((r) => (
                       <LoadingLink
                         key={r.latin}
-                        href={`/${locale}/i/q/root/${r.latin}`}
+                        href={`/${locale}/i/q/root/${encodeURIComponent(r.latin)}`}
                         className={`cursor-pointer text-xl transition-colors hover:text-emerald-600 dark:hover:text-emerald-400 ${arabicFont.className}`}
                         dir="rtl"
                       >

@@ -9,7 +9,7 @@ import QuranConfigurationButton
     from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/QuranConfigurationButton";
 import PreviousChapterButton from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/PreviousChapterButton";
 import NextChapterButton from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/NextChapterButton";
-import {useLocale} from "use-intl";
+import {useLocale, useTranslations} from "next-intl";
 import {ChapterComplete} from "@/classes/Islam/Quran/Chapter/Complete";
 import {ClientUtils} from "@/util/ClientUtils";
 import {SITE_URL} from "@/configuration";
@@ -21,9 +21,10 @@ type Props = {
 
 const UtilToolButtons: React.FC<Props> = observer(({chapter}) => {
 
-    const locale = useLocale()
+    const locale = useLocale();
+    const t = useTranslations("Terms.Islam.Quran");
 
-    const getShareText = () => ClientUtils.Islam.Quran.Chapter.createChapterShareText(chapter, locale);
+    const getShareText = () => ClientUtils.Islam.Quran.Chapter.createChapterShareText(chapter, locale, t("this"));
 
     return (
         <aside className="w-full flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 gap-y-2 ">

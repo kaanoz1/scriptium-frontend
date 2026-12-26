@@ -29,20 +29,21 @@ import LoadingLink from "@/components/LoadingLink";
 import { cn } from "@/lib/utils";
 
 const VARIATION_SAMPLES: Record<QuranTextVariations, string> = {
-  [QuranTextVariations.uthmani]: "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِيمِ",
+  [QuranTextVariations.uthmani]:
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
   [QuranTextVariations.uthmaniMinimal]:
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
-  [QuranTextVariations.Simple]: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+    "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ",
+  [QuranTextVariations.Simple]:
+    "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
   [QuranTextVariations.SimpleMinimal]:
-    "بِسْمِ اللَّهِ الرَّرَّحْمَنِ الرَّحِيمِ",
-  [QuranTextVariations.simpleClean]: "بسم الله الرحمن الرحيم",
-  [QuranTextVariations.simplePlain]: "بسم الله الرحمن الرحيم",
+    "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ",
+  [QuranTextVariations.simpleClean]:
+    "بسم الله الرحمن الرحيم",
+  [QuranTextVariations.simplePlain]:
+    "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
 };
 
 const PREVIEW_TEXT = VARIATION_SAMPLES[QuranTextVariations.uthmani];
-
-const formatVariationName = (variation: string) =>
-  variation.replace(/([A-Z])/g, " $1").trim();
 
 const SectionTitle: React.FC<{
   children: React.ReactNode;
@@ -93,6 +94,7 @@ const QuranConfigurationButton: React.FC = observer(() => {
   const t = useTranslations(
     "Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.QuranConfigurationButton",
   );
+  const qt = useTranslations("Terms.Islam.Quran");
   const locale = useLocale();
 
   const selectedFont = fontSettings.font;
@@ -267,8 +269,8 @@ const QuranConfigurationButton: React.FC = observer(() => {
                           checked={isSelected}
                           onCheckedChange={toggle}
                         />
-                        <span className="shrink-0 text-sm font-medium capitalize">
-                          {formatVariationName(variation)}
+                        <span className="shrink-0 text-sm font-medium">
+                          {qt(`TextVariations.${variation}`)}
                         </span>
                         <span
                           dir="rtl"

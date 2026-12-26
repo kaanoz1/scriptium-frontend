@@ -1,9 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useIsLoading } from "@/context/LoadingContext";
 
 export default function GlobalLoadingOverlay() {
-  if (!useIsLoading()) return null;
+  const t = useTranslations("Terms.Labels");
+  const isLoading = useIsLoading();
+  if (!isLoading) return null;
 
   return (
     <div
@@ -11,7 +14,7 @@ export default function GlobalLoadingOverlay() {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      aria-label="Loading"
+      aria-label={t("Loading")}
     >
       <div className="h-full w-full origin-left animate-loading-bar bg-emerald-500" />
     </div>

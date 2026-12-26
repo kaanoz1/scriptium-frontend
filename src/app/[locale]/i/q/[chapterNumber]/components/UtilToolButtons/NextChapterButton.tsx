@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { ChapterPlain } from "@/classes/Islam/Quran/Chapter/Plain";
 import {
@@ -19,6 +18,7 @@ type Props = { chapter: ChapterPlain };
 const NextChapterButton: React.FC<Props> = ({ chapter }) => {
   const chapterNumber = chapter.sequence;
   const locale = useLocale();
+  const lt = useTranslations("Terms.Labels");
   const t = useTranslations(
     "Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.NextChapterButton",
   );
@@ -29,7 +29,7 @@ const NextChapterButton: React.FC<Props> = ({ chapter }) => {
         <Tooltip>
           <TooltipTrigger asChild>
             <span>
-              <Button variant="ghost" size="icon" disabled>
+              <Button variant="ghost" size="icon" disabled aria-label={lt("NextChapter")}>
                 <GrNext size={16} />
               </Button>
             </span>
@@ -44,7 +44,7 @@ const NextChapterButton: React.FC<Props> = ({ chapter }) => {
 
   return (
     <Button variant="ghost" size="icon" asChild>
-      <LoadingLink href={`/${locale}/i/q/${chapterNumber + 1}`}>
+      <LoadingLink href={`/${locale}/i/q/${chapterNumber + 1}`} aria-label={lt("NextChapter")}>
         <GrNext size={16} />
       </LoadingLink>
     </Button>

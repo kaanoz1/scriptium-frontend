@@ -44,6 +44,7 @@ const VerseTranslation: React.FC<Props> = observer(({ verse }) => {
         return (
           <div
             key={transl.id}
+            lang={transl.language.code}
             className={`flex flex-col gap-2 ${!isSingleTranslation && index !== 0 ? "pt-4 border-t border-border/30" : ""}`}
           >
             <header className="flex items-center gap-2 mb-1">
@@ -56,6 +57,7 @@ const VerseTranslation: React.FC<Props> = observer(({ verse }) => {
             </header>
 
             <p
+              dir="auto"
               className={`text-lg leading-8 text-foreground/90 ${!isSingleTranslation ? "border-l-2 border-emerald-500/25 pl-3" : ""}`}
             >
               {translationText}

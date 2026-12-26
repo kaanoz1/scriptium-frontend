@@ -11,6 +11,7 @@ export const createVerseShareText = (
   verse: VerseComplete,
   translations: Array<TranslationPlain>,
   locale: string,
+  quranLabel: string,
 ) => {
   const chapterNumber = chapter.sequence;
   const verseNumber = verse.sequence;
@@ -30,7 +31,7 @@ export const createVerseShareText = (
 
   let result = "";
 
-  result += `Qur'an, ${chapterNumber}:${verseNumber} (${chapterName(chapter, locale)})\n`;
+  result += `${quranLabel}, ${chapterNumber}:${verseNumber} (${chapterName(chapter, locale)})\n`;
   result += verseText + "\n\n";
 
   for (const t of translationShown) {
@@ -41,8 +42,7 @@ export const createVerseShareText = (
     result += translationText + "\n\n";
   }
 
-  if (typeof window !== "undefined")
-    result += `scriptium.net/${locale}/i/q/${chapterNumber}/${verseNumber}`;
+  result += `scriptium.net/${locale}/i/q/${chapterNumber}/${verseNumber}`;
 
   return result.trim();
 };

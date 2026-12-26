@@ -20,27 +20,11 @@ type ContentProps = { shareText: string; shareUrl: string; }
 const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
     const t = useTranslations("Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.ShareButton");
 
-    const copyToClipboard = () => {
-        const successfulMessage = t("CopySuccessful");
-        const failMessage = t("CopyFailed");
-
-        navigator.clipboard.writeText(shareText).then(() => toast.success(successfulMessage, {
-            position: "bottom-right",
-        }), () => toast.error(failMessage, {
-            position: "bottom-right",
-        }));
-    };
-
-    const copyUrlToClipboard = () => {
-        const successfulMessage = t("CopySuccessful");
-        const failMessage = t("CopyFailed");
-
-        navigator.clipboard.writeText(shareUrl).then(() => toast.success(successfulMessage, {
-            position: "bottom-right",
-        }), () => toast.error(failMessage, {
-            position: "bottom-right",
-        }));
-    };
+    const copy = (content: string, successMessage: string) =>
+        navigator.clipboard.writeText(content).then(
+            () => toast.success(successMessage, {position: "bottom-right"}),
+            () => toast.error(t("CopyFailed"), {position: "bottom-right"}),
+        );
 
     return (
         <>
@@ -53,6 +37,7 @@ const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
                     <Textarea
                         readOnly
                         value={shareText}
+                        aria-label={t("Title")}
                         className="resize-none h-24 bg-muted/50 focus-visible:ring-0"
                     />
 
@@ -81,14 +66,14 @@ const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
                         <Button
                           variant="default"
                           className="col-span-1 md:col-span-3 gap-2 w-full"
-                          onClick={copyUrlToClipboard}
+                          onClick={() => copy(shareUrl, t("LinkCopied"))}
                         >
-                          <FaLink size={16} /> {t("Copy")}
+                          <FaLink size={16} /> {t("CopyLink")}
                         </Button>
                         <Button
                           variant="default"
                           className="col-span-1 md:col-span-3 gap-2 w-full"
-                          onClick={copyToClipboard}
+                          onClick={() => copy(shareText, t("CopySuccessful"))}
                         >
                           <LuCopy size={16} /> {t("Copy")}
                         </Button>
@@ -105,6 +90,7 @@ const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
 }
 
 const ShareButton: React.FC<Props> = ({getShareText, shareUrl}) => {
+    const lt = useTranslations("Terms.Labels");
     const triggerRef = useRef<HTMLButtonElement>(null);
     const [shareText, setShareText] = useState<string | null>(null);
     const [isOpen, setIsOpen] = useState(false);
@@ -120,6 +106,7 @@ const ShareButton: React.FC<Props> = ({getShareText, shareUrl}) => {
                 ref={triggerRef}
                 variant="ghost"
                 size="icon"
+                aria-label={lt("Share")}
                 aria-haspopup="dialog"
                 aria-expanded={isOpen}
                 onClick={open}

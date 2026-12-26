@@ -317,10 +317,12 @@ export const en: SystemLanguage = {
                     Title: "Share",
                     Description:
                       "Share the text below via social media or copy it to your clipboard.",
-                    Copy: "Copy",
+                    Copy: "Copy text",
                     Close: "Close",
                     CopySuccessful: "Text copied to clipboard!",
                     CopyFailed: "Failed to copy text. Please try again.",
+                    CopyLink: "Copy link",
+                    LinkCopied: "Link copied to clipboard!",
                   },
                   QuranConfigurationButton: {
                     Title: "Reading Settings",
@@ -383,13 +385,6 @@ export const en: SystemLanguage = {
                 },
                 PreviousVerseButton: {
                   NoPreviousVerse: "You are at the first verse.",
-                },
-                ShareButton: {
-                  Title: "Share Verse",
-                  Description:
-                    "Share the text below via social media or copy it to your clipboard.",
-                  Copy: "Copy",
-                  Close: "Done",
                 },
                 AudioPlayButton: {
                   NotActiveYet: "Audio playback is not available yet.",
@@ -699,7 +694,29 @@ export const en: SystemLanguage = {
         Root: {
           this: "Root",
         },
+        TextVariations: {
+          simple: "Simple",
+          simpleMinimal: "Simple, minimal",
+          simplePlain: "Simple, plain",
+          simpleClean: "Simple, no diacritics",
+          uthmani: "Uthmani",
+          uthmaniMinimal: "Uthmani, minimal",
+        },
       },
+    },
+    Labels: {
+      Close: "Close",
+      Loading: "Loading",
+      Breadcrumb: "Breadcrumb",
+      ToggleTheme: "Toggle theme",
+      StickyMode: "Keep the table in view",
+      PlayAudio: "Play audio",
+      Share: "Share",
+      OpenVerse: "Open verse",
+      PreviousChapter: "Previous surah",
+      NextChapter: "Next surah",
+      PreviousVerse: "Previous verse",
+      NextVerse: "Next verse",
     },
   },
   Util: {

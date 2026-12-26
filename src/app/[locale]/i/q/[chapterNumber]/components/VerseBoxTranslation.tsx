@@ -29,7 +29,7 @@ const VerseBoxTranslation: React.FC<Props> = observer(({ verse }) => {
           authors
             .map((a) => a.name)
             .filter((name) => name != translationName)
-            .join(", ") ?? "Unkown Author.";
+            .join(", ");
 
         const translationText =
           verse.translations.find(
@@ -39,6 +39,7 @@ const VerseBoxTranslation: React.FC<Props> = observer(({ verse }) => {
         return (
           <div
             key={transl.id}
+            lang={transl.language.code}
             className={`flex flex-col gap-2 ${!isSingleTranslation && index !== 0 ? "pt-4 border-t border-border/30" : ""}`}
           >
             {!isSingleTranslation && (
@@ -53,6 +54,7 @@ const VerseBoxTranslation: React.FC<Props> = observer(({ verse }) => {
             )}
 
             <p
+              dir="auto"
               className={`text-[15px] leading-7 text-foreground/90 md:text-base md:leading-8 ${!isSingleTranslation ? "border-l-2 border-emerald-500/25 pl-3" : ""}`}
             >
               {translationText}

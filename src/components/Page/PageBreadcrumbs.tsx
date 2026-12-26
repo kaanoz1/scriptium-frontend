@@ -19,6 +19,7 @@ type Props = {
 
 const PageBreadcrumbs: React.FC<Props> = ({ items, className }) => {
   const locale = useLocale();
+  const lt = useTranslations("Terms.Labels");
   const gt = useTranslations("Terms.General");
 
   const all: Crumb[] = [
@@ -36,7 +37,7 @@ const PageBreadcrumbs: React.FC<Props> = ({ items, className }) => {
 
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={lt("Breadcrumb")}
       className={cn("animate-in fade-in duration-300 w-full overflow-x-auto scrollbar-hide", className)}
     >
       <ol className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-border/60 bg-background/70 p-1 text-[13px] shadow-xs backdrop-blur">

@@ -299,10 +299,12 @@ export const zh: SystemLanguage = {
                   ShareButton: {
                     Title: "分享",
                     Description: "通过社交媒体分享下面的文字，或将其复制到剪贴板。",
-                    Copy: "复制",
+                    Copy: "复制文本",
                     Close: "关闭",
                     CopySuccessful: "文字已复制到剪贴板！",
                     CopyFailed: "复制失败，请重试。",
+                    CopyLink: "复制链接",
+                    LinkCopied: "链接已复制到剪贴板！",
                   },
                   QuranConfigurationButton: {
                     Title: "阅读设置",
@@ -356,12 +358,6 @@ export const zh: SystemLanguage = {
                 },
                 PreviousVerseButton: {
                   NoPreviousVerse: "这已是第一节。",
-                },
-                ShareButton: {
-                  Title: "分享经文",
-                  Description: "通过社交媒体分享下面的文字，或将其复制到剪贴板。",
-                  Copy: "复制",
-                  Close: "完成",
                 },
                 AudioPlayButton: {
                   NotActiveYet: "音频播放暂未开放。",
@@ -648,7 +644,29 @@ export const zh: SystemLanguage = {
         Root: {
           this: "词根",
         },
+        TextVariations: {
+          simple: "标准拼写",
+          simpleMinimal: "标准拼写，少量符号",
+          simplePlain: "标准拼写，朴素",
+          simpleClean: "标准拼写，无符号",
+          uthmani: "奥斯曼体",
+          uthmaniMinimal: "奥斯曼体，少量符号",
+        },
       },
+    },
+    Labels: {
+      Close: "关闭",
+      Loading: "加载中",
+      Breadcrumb: "页面路径",
+      ToggleTheme: "切换主题",
+      StickyMode: "固定表格",
+      PlayAudio: "播放音频",
+      Share: "分享",
+      OpenVerse: "打开经文",
+      PreviousChapter: "上一章",
+      NextChapter: "下一章",
+      PreviousVerse: "上一节",
+      NextVerse: "下一节",
     },
   },
   Util: {
