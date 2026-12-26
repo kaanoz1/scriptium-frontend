@@ -1,15 +1,22 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { LuSearch } from "react-icons/lu";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { SearchBarState } from "@/components/Navbar/classes/SearchBarState";
-import MobileSearchModal from "@/components/Navbar/MobileSearchModal";
-import SearchCommandDialog from "@/components/Navbar/SearchCommandDialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Kbd from "@/components/Navbar/Kbd";
+
+const loadDialog = () => import("@/components/Navbar/SearchCommandDialog");
+const loadMobileModal = () => import("@/components/Navbar/MobileSearchModal");
+
+const SearchCommandDialog = dynamic(loadDialog, { ssr: false });
+const MobileSearchModal = dynamic(loadMobileModal, { ssr: false });
+
+const PRELOAD_DELAY_MS = 2000;
 
 type Props = {
   isCentered?: boolean;
@@ -17,7 +24,10 @@ type Props = {
 
 const SearchBar: React.FC<Props> = observer(({ isCentered = true }) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isDialogMounted, setIsDialogMounted] = useState(false);
   const [isMobileModalOpen, setIsMobileModalOpen] = useState(false);
+
+  if (isDialogOpen && !isDialogMounted) setIsDialogMounted(true);
 
   const searchBarState = useMemo(() => SearchBarState.getInstance(), []);
   const t = useTranslations("Navbar");
@@ -32,6 +42,14 @@ const SearchBar: React.FC<Props> = observer(({ isCentered = true }) => {
     }
     setIsMobileModalOpen(true);
   };
+
+  useEffect(() => {
+    const timeoutId = setTimeout(
+      () => void (isComputer() ? loadDialog() : loadMobileModal()),
+      PRELOAD_DELAY_MS,
+    );
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -80,7 +98,12 @@ const SearchBar: React.FC<Props> = observer(({ isCentered = true }) => {
         </Kbd>
       </button>
 
-      <SearchCommandDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
+      {isDialogMounted && (
+        <SearchCommandDialog
+          open={isDialogOpen}
+          onOpenChange={setIsDialogOpen}
+        />
+      )}
 
       {isMobileModalOpen && (
         <MobileSearchModal onClose={() => setIsMobileModalOpen(false)} />
