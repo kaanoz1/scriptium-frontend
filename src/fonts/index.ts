@@ -6,12 +6,14 @@ export const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 export const inter = Inter({
     subsets: ['latin'],
+    preload: false,
     display: 'swap',
     variable: '--font-inter',
 });
 
 export const spaceGrotesk = Space_Grotesk({
     subsets: ['latin'],
+    preload: false,
     weight: ['700'],
     display: 'swap',
     variable: '--font-space',
@@ -27,6 +29,7 @@ export const instrumentSerif = Instrument_Serif({
 
 export const outfit = Outfit({
     subsets: ['latin'],
+    preload: false,
     weight: ['600', '700'],
     display: 'swap',
     variable: '--font-outfit',
@@ -34,6 +37,7 @@ export const outfit = Outfit({
 
 export const syne = Syne({
     subsets: ['latin'],
+    preload: false,
     weight: ['500'],
     display: 'swap',
     variable: '--font-syne',
