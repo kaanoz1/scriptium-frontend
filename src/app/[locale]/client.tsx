@@ -12,7 +12,7 @@ import {
 import HeroSection, { itemVariants } from "./components/HeroSection";
 import HeroBackground from "./components/HeroBackground";
 import ScriptureCard from "./components/ScriptureCard";
-import { BuddhismIcon } from "./components/DisabledBuddhismCard";
+import { BuddhismIcon } from "./components/BuddhismIcon";
 import { Amiri } from "@/fonts/Arabic/Amiri";
 import { instrumentSerif } from "@/fonts";
 import { devanagariSerif, greekSerif, hebrewSerif } from "@/fonts/Watermark";
