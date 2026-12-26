@@ -12,7 +12,7 @@ type Props = {
 const RootCard: React.FC<Props> = ({ root, href, arabicFontClassName }) => (
   <LoadingLink
     href={href}
-    className="group relative flex h-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-border/60 bg-card/70 px-4 pb-5 pt-8 backdrop-blur-sm transition-all duration-300 [contain-intrinsic-size:auto_8.5rem] [content-visibility:auto] hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/5"
+    className="group relative flex h-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-border/60 bg-card/90 px-4 pb-5 pt-8 transition-all duration-300 [contain-intrinsic-size:auto_8.5rem] [content-visibility:auto] hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/5"
   >
     <span className="absolute right-3 top-3 inline-flex items-center gap-1 text-[10px] font-medium tabular-nums text-muted-foreground">
       <BarChart2 size={11} />

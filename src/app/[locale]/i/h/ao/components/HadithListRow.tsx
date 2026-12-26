@@ -26,7 +26,7 @@ const HadithListRow: React.FC<Props> = ({ item, hideBook }) => {
   return (
     <LoadingLink
       href={href}
-      className="group flex flex-col gap-3 rounded-2xl border border-border/60 bg-card/60 p-4 backdrop-blur-sm transition-colors hover:border-border hover:bg-card md:p-5"
+      className="group flex flex-col gap-3 rounded-2xl border border-border/60 bg-card/90 p-4 transition-colors hover:border-border hover:bg-card md:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">

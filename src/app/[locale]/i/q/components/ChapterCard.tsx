@@ -24,7 +24,7 @@ const ChapterCard: React.FC<Props> = observer(({ chapter }) => {
     <div className="h-full">
       <LoadingLink
         href={`/${locale}/i/q/${chapter.sequence}`}
-        className="group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-border/60 bg-card/70 p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-border/60 bg-card/90 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div className="relative flex h-12 w-12 shrink-0 items-center justify-center">
           <span className="absolute inset-1.5 rounded-md border border-border transition-colors group-hover:border-emerald-500/50" />

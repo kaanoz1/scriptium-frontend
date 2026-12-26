@@ -32,7 +32,7 @@ export const Stat: React.FC<{ label: React.ReactNode; value: React.ReactNode; cl
   value,
   className,
 }) => (
-  <div className={cn("flex flex-col gap-1 rounded-2xl border border-border/60 bg-card/60 p-4 backdrop-blur-sm", className)}>
+  <div className={cn("flex flex-col gap-1 rounded-2xl border border-border/60 bg-card/90 p-4", className)}>
     <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{label}</span>
     <span className="text-2xl font-semibold tabular-nums md:text-3xl">{value}</span>
   </div>

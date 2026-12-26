@@ -34,7 +34,7 @@ const RootRow: React.FC<Props> = observer(({ word, accordionValue: value }) => {
     return (
         <AccordionItem
             value={value}
-            className="mb-2 rounded-2xl border border-border/60 bg-card/60 px-3 backdrop-blur-sm transition-colors last:border-b data-[state=open]:border-emerald-500/40 data-[state=open]:bg-card sm:px-5"
+            className="mb-2 rounded-2xl border border-border/60 bg-card/90 px-3 transition-colors last:border-b data-[state=open]:border-emerald-500/40 data-[state=open]:bg-card sm:px-5"
         >
             <AccordionTrigger className="hover:no-underline py-4">
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-left w-full pr-4">

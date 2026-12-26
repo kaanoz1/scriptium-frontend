@@ -68,7 +68,7 @@ const ScriptureCard: React.FC<Props> = ({
       className={cn(
         "group/card relative isolate flex h-full flex-col overflow-hidden rounded-2xl border p-6 text-left transition-all duration-300 md:p-8",
         enabled
-          ? "border-border/60 bg-card/70 backdrop-blur-sm hover:-translate-y-1 hover:border-[rgb(var(--accent)/0.45)] hover:shadow-xl hover:shadow-[rgb(var(--accent)/0.08)]"
+          ? "border-border/60 bg-card/90 hover:-translate-y-1 hover:border-[rgb(var(--accent)/0.45)] hover:shadow-xl hover:shadow-[rgb(var(--accent)/0.08)]"
           : "border-dashed border-border/70 bg-muted/20 cursor-help",
         featured ? "min-h-80 md:min-h-104" : "min-h-56",
       )}
@@ -114,7 +114,7 @@ const ScriptureCard: React.FC<Props> = ({
         )}
 
         {enabled && comingSoon && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgb(var(--accent)/0.35)] bg-[rgb(var(--accent)/0.08)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[rgb(var(--accent))] backdrop-blur">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgb(var(--accent)/0.35)] bg-[rgb(var(--accent)/0.08)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[rgb(var(--accent))]">
             <LuClock size={11} />
             {comingSoonLabel}
           </span>
@@ -147,7 +147,7 @@ const ScriptureCard: React.FC<Props> = ({
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-border/70 bg-background/60 px-2.5 py-0.5 text-xs text-muted-foreground backdrop-blur"
+                className="rounded-full border border-border/70 bg-background/60 px-2.5 py-0.5 text-xs text-muted-foreground"
               >
                 {tag}
               </li>
