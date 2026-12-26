@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { instrumentSerif } from "@/fonts";
 import { cn } from "@/lib/utils";
 
@@ -33,11 +32,9 @@ const PageHeader: React.FC<Props> = ({
   const centered = align === "center";
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={cn(
+        "animate-in fade-in slide-in-from-bottom-4 duration-500",
         "flex w-full flex-col gap-6",
         centered
           ? "items-center text-center"
@@ -95,7 +92,7 @@ const PageHeader: React.FC<Props> = ({
       </div>
 
       {actions && <div className="flex shrink-0 items-center">{actions}</div>}
-    </motion.header>
+    </header>
   );
 };
 

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { LuChevronRight, LuHouse } from "react-icons/lu";
 import LoadingLink from "@/components/LoadingLink";
@@ -36,12 +35,9 @@ const PageBreadcrumbs: React.FC<Props> = ({ items, className }) => {
   ];
 
   return (
-    <motion.nav
+    <nav
       aria-label="Breadcrumb"
-      initial={{ opacity: 0, y: -6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className={cn("w-full overflow-x-auto scrollbar-hide", className)}
+      className={cn("animate-in fade-in duration-300 w-full overflow-x-auto scrollbar-hide", className)}
     >
       <ol className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-border/60 bg-background/70 p-1 text-[13px] shadow-xs backdrop-blur">
         {all.map((item, i) => {
@@ -79,7 +75,7 @@ const PageBreadcrumbs: React.FC<Props> = ({ items, className }) => {
           );
         })}
       </ol>
-    </motion.nav>
+    </nav>
   );
 };
 
