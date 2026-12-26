@@ -498,6 +498,33 @@ export type SystemLanguage = {
         Title: string;
         Description: string;
       };
+      Technologies: {
+        Title: string;
+        Description: string;
+        Items: {
+          NextJs: string;
+          React: string;
+          TypeScript: string;
+          TailwindCss: string;
+          ShadcnUi: string;
+          FramerMotion: string;
+          MobX: string;
+          NextIntl: string;
+          DotNet: string;
+          CSharp: string;
+          PostgreSql: string;
+          Sqlite: string;
+          Prisma: string;
+          Docker: string;
+          Ollama: string;
+          EsLint: string;
+          Redis: string;
+          Axios: string;
+          FluentValidation: string;
+          LuceneNet: string;
+          Scalar: string;
+        };
+      };
     };
     Developers: DevelopersMessages;
   };

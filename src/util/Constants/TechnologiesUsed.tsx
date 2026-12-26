@@ -17,164 +17,169 @@ import {
     SiMobx,
     SiPrisma,
     SiRedis,
+    SiOllama,
+    SiScalar,
+    SiApachelucene,
 } from "react-icons/si";
 import React from "react";
+import {LuBadgeCheck} from "react-icons/lu";
 import {TbWorld} from "react-icons/tb";
+import {SystemLanguage} from "@/locale/SystemLanguage";
 
 export type Technology = {
+    id: keyof SystemLanguage["Pages"]["About"]["Technologies"]["Items"];
     name: string;
-    icon: React.ElementType | string;
+    icon: React.ElementType;
     url: string;
-    description: string;
     color: string;
 };
 
 export const TechnologiesUsed: Technology[] = [
     {
+        id: "NextJs",
         name: "Next.js",
         icon: RiNextjsFill,
         url: "https://nextjs.org",
-        description: "React Framework for Web.",
-        color: "#000000 dark:invert",
+        color: "var(--foreground)",
     },
     {
+        id: "React",
         name: "React",
         icon: RiReactjsFill,
         url: "https://react.dev",
-        description: "Library for User Interfaces.",
         color: "#61DAFB",
     },
     {
+        id: "TypeScript",
         name: "TypeScript",
         icon: SiTypescript,
         url: "https://www.typescriptlang.org",
-        description: "Typed JavaScript Superset.",
         color: "#3178C6",
     },
     {
+        id: "TailwindCss",
         name: "Tailwind CSS",
         icon: RiTailwindCssFill,
         url: "https://tailwindcss.com",
-        description: "Utility-first CSS Framework.",
         color: "#06B6D4",
     },
     {
+        id: "ShadcnUi",
         name: "Shadcn UI",
         icon: SiShadcnui,
         url: "https://ui.shadcn.com",
-        description: "Copy-paste UI Components.",
-        color: "#000000 dark:invert",
+        color: "var(--foreground)",
     },
     {
+        id: "FramerMotion",
         name: "Framer Motion",
         icon: SiFramer,
         url: "https://www.framer.com/motion",
-        description: "Animation Library for React.",
         color: "#0055FF",
     },
     {
+        id: "MobX",
         name: "MobX",
         icon: SiMobx,
         url: "https://mobx.js.org",
-        description: "Simple, Scalable State Management.",
         color: "#FF9933",
     },
     {
+        id: "NextIntl",
         name: "next-intl",
         icon: TbWorld,
         url: "https://next-intl-docs.vercel.app",
-        description: "Internationalization for Next.js.",
-        color: "#000000 dark:invert",
+        color: "var(--foreground)",
     },
     {
+        id: "DotNet",
         name: ".NET 10",
         icon: SiDotnet,
         url: "https://dotnet.microsoft.com",
-        description: "Free, Cross-platform, Open.",
         color: "#512BD4",
     },
     {
+        id: "CSharp",
         name: "C#",
         icon: SiSharp,
         url: "https://learn.microsoft.com/en-us/dotnet/csharp/",
-        description: "Modern & Type-safe Language.",
         color: "#239120",
     },
     {
+        id: "PostgreSql",
         name: "PostgreSQL",
         icon: SiPostgresql,
         url: "https://www.postgresql.org",
-        description: "Advanced Relational Database.",
         color: "#4169E1",
     },
     {
+        id: "Sqlite",
         name: "SQLite",
         icon: SiSqlite,
         url: "https://www.sqlite.org",
-        description: "Small, Fast, Self-contained.",
         color: "#003B57",
     },
     {
+        id: "Prisma",
         name: "Prisma",
         icon: SiPrisma,
         url: "https://www.prisma.io",
-        description: "Next-generation Node.js and TypeScript ORM.",
         color: "#2D3748",
     },
     {
+        id: "Docker",
         name: "Docker",
         icon: SiDocker,
         url: "https://www.docker.com",
-        description: "OS-level Virtualization.",
         color: "#2496ED",
     },
     {
+        id: "Ollama",
         name: "Ollama",
-        icon: "https://ollama.com/public/ollama.png",
+        icon: SiOllama,
         url: "https://ollama.com",
-        description: "Local LLM Runner.",
-        color: "#000000 dark:invert",
+        color: "var(--foreground)",
     },
     {
+        id: "EsLint",
         name: "ESLint",
         icon: SiEslint,
         url: "https://eslint.org",
-        description: "Pluggable Linting Utility.",
         color: "#4B32C3",
     },
     {
+        id: "Redis",
         name: "Redis",
         icon: SiRedis,
         url: "https://redis.io",
-        description: "In-memory Data Structure Store.",
         color: "#DC382D",
     },
     {
+        id: "Axios",
         name: "Axios",
         icon: SiAxios,
         url: "https://axios-http.com",
-        description: "Promise based HTTP Client.",
         color: "#5A29E4",
     },
     {
+        id: "FluentValidation",
         name: "FluentValidation",
-        icon: "https://api.nuget.org/v3-flatcontainer/fluentvalidation/12.0.0/icon",
+        icon: LuBadgeCheck,
         url: "https://fluentvalidation.net",
-        description: "Validation Library for .NET.",
         color: "#239120",
     },
     {
+        id: "LuceneNet",
         name: "Lucene.NET",
-        icon: "https://e7.pngegg.com/pngimages/284/944/png-clipart-apache-lucene-net-net-framework-umbraco-open-source-model-branding-miscellaneous-text.png",
+        icon: SiApachelucene,
         url: "https://lucenenet.apache.org",
-        description: "Search Engine Library.",
         color: "#D22128",
     },
     {
+        id: "Scalar",
         name: "Scalar",
-        icon: "https://avatars.githubusercontent.com/u/301879?s=280&v=4",
+        icon: SiScalar,
         url: "https://scalar.com",
-        description: "API Reference with Ease.",
-        color: "#000000 dark:invert",
+        color: "var(--foreground)",
     },
 ];

@@ -1,10 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { TechnologyCard } from "@/app/[locale]/about/components/TechnologyCard";
 import { ClientUtils } from "@/util/ClientUtils";
 import { instrumentSerif } from "@/fonts";
 
 const TechnologiesSection = () => {
+  const t = useTranslations("Pages.About.Technologies");
+
   return (
     <section
       id="technologies-used"
@@ -12,11 +15,10 @@ const TechnologiesSection = () => {
     >
       <header className="mb-6 flex flex-col gap-1">
         <h2 className={`${instrumentSerif.className} text-4xl tracking-tight`}>
-          Technologies Used
+          {t("Title")}
         </h2>
         <p className="text-sm text-muted-foreground">
-          Explore the stack below—each card links to the technology’s official
-          website.
+          {t("Description")}
         </p>
       </header>
 
@@ -25,7 +27,7 @@ const TechnologiesSection = () => {
       >
         {ClientUtils.Constants.TechnologiesUsed.map((tech, idx) => (
           <div key={idx} className="h-full">
-            <TechnologyCard technology={tech} />
+            <TechnologyCard technology={tech} description={t(`Items.${tech.id}`)} />
           </div>
         ))}
       </div>
