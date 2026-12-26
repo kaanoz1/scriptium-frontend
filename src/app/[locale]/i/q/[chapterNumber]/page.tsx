@@ -5,7 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
 import { getChapter } from "@/tool/Fetchers/quranRequests";
-import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
+import { chapterName, chapterReading } from "@/util/Islam/Quran/Chapter/chapterName";
 import Client from "@/app/[locale]/i/q/[chapterNumber]/client";
 import {
   breadcrumbJsonLd,
@@ -65,7 +65,7 @@ const Page: NextPage<Props> = async ({ params }) => {
   switch (response.status) {
     case ResponseCodes.OK: {
       const t = await getTranslations({ locale, namespace: "Metadata" });
-      const meaning = chapterName(response.data, locale);
+      const reading = chapterReading(response.data, locale);
       return (
         <>
           <JsonLd
@@ -74,7 +74,7 @@ const Page: NextPage<Props> = async ({ params }) => {
               crumbs.islam(locale),
               crumbs.quran(locale),
               {
-                name: t("Chapter.Crumb", { number: num, meaning }),
+                name: t("Chapter.Crumb", { number: num, reading }),
                 path: `/${locale}/i/q/${num}`,
               },
             ])}

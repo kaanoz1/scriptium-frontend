@@ -5,7 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
-import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
+import { chapterName, chapterReading } from "@/util/Islam/Quran/Chapter/chapterName";
 import Client from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/client";
 import { VerseCountIndicator } from "@/util/Islam/Quran/Chapter/VerseCountIndicator";
 import { TVerseBoth } from "@/dto/Islam/Quran/Verse/Both";
@@ -97,7 +97,7 @@ const Page: NextPage<Props> = async ({ params }) => {
   switch (response.status) {
     case ResponseCodes.OK: {
       const t = await getTranslations({ locale, namespace: "Metadata" });
-      const meaning = chapterName(response.data.chapter, locale);
+      const reading = chapterReading(response.data.chapter, locale);
       return (
         <>
           <JsonLd
@@ -106,7 +106,7 @@ const Page: NextPage<Props> = async ({ params }) => {
               crumbs.islam(locale),
               crumbs.quran(locale),
               {
-                name: t("Chapter.Crumb", { number: c, meaning }),
+                name: t("Chapter.Crumb", { number: c, reading }),
                 path: `/${locale}/i/q/${c}`,
               },
               {

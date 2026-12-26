@@ -75,7 +75,7 @@ export const zhMetadata: MetadataMessages = {
   Chapter: {
     Title: "古兰经第 {number} 章 {meaning}——原文与译本",
     Description: "阅读古兰经第 {number} 章 {meaning}（{name}）：全部 {count} 节经文的阿拉伯文原文，附译本、音译和逐词分析。",
-    Crumb: "第 {number} 章 {meaning}",
+    Crumb: "第 {number} 章 {reading}",
   },
   Verse: {
     Title: "古兰经 {chapter}:{verse}——{meaning}章第 {verse} 节",

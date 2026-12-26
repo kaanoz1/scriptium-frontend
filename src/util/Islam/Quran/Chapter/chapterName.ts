@@ -55,8 +55,7 @@ const titleOf = (
 
 export const chapterTitle = (chapter: NamedChapter, locale: string): ChapterTitle =>
   titleOf(
-    localized(chapter.transliterations ?? [], locale) ??
-      known(CHAPTER_READINGS, chapter.sequence, locale),
+    chapterReading(chapter, locale),
     localized(chapter.meanings, locale)?.replace(READING_WITH_MEANING, "$1") ??
       known(CHAPTER_MEANINGS, chapter.sequence, locale),
     locale,
@@ -68,6 +67,11 @@ const labelOf = ({ name, detail }: ChapterTitle, locale: string): string =>
 
 export const chapterName = (chapter: NamedChapter, locale: string): string =>
   labelOf(chapterTitle(chapter, locale), locale);
+
+export const chapterReading = (chapter: NamedChapter, locale: string): string =>
+  localized(chapter.transliterations ?? [], locale) ??
+  known(CHAPTER_READINGS, chapter.sequence, locale) ??
+  chapter.name;
 
 export const knownChapterTitle = (sequence: number, locale: string): ChapterTitle =>
   titleOf(

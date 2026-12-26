@@ -4,7 +4,7 @@ import React from "react";
 import { observer } from "mobx-react-lite";
 import { useLocale, useTranslations } from "next-intl";
 import { VerseBoth } from "@/classes/Islam/Quran/Verse/Both";
-import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
+import { chapterReading } from "@/util/Islam/Quran/Chapter/chapterName";
 import PageBreadcrumbs from "@/components/Page/PageBreadcrumbs";
 
 type Props = {
@@ -24,7 +24,7 @@ const Breadcrumbs: React.FC<Props> = observer(({ verse }) => {
         { label: t("this"), href: `/${locale}/i`, hideOnMobile: true },
         { label: t("Quran.this"), href: `/${locale}/i/q`, hideOnMobile: true },
         {
-          label: `${chapter.sequence}. ${chapterName(chapter, locale)}`,
+          label: `${chapter.sequence}. ${chapterReading(chapter, locale)}`,
           href: `/${locale}/i/q/${chapter.sequence}`,
         },
         { label: t("Quran.Verse.Numbered", { number: verse.sequence }) },
