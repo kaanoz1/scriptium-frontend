@@ -1,6 +1,6 @@
 import { Metadata, NextPage } from "next";
 import { getTranslations } from "next-intl/server";
-import { BackendApi } from "@/tool/Fetchers/BackendApi";
+import { getChapters } from "@/tool/Fetchers/quranRequests";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
 import Client from "@/app/[locale]/i/q/client";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const Page: NextPage<Props> = async ({ params }) => {
   const { locale } = await params;
 
-  const response = await BackendApi.ChapterController.list();
+  const response = await getChapters();
 
   switch (response.status) {
     case ResponseCodes.OK:
