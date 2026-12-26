@@ -586,7 +586,7 @@ export const de: SystemLanguage = {
           },
           ChapterMeanings: {
             Title: "Namen und Bedeutungen der Suren",
-            Description: "Die Namen der Suren und ihre Bedeutungen, zusammengestellt von Scriptium.",
+            Description: "Lesung und Bedeutung der Surennamen, zusammengestellt von Scriptium. Die chinesischen folgen Ma Jian.",
           },
           HadithCorpus: {
             Title: "Hadith-Korpus",

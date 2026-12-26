@@ -564,7 +564,7 @@ export const zh: SystemLanguage = {
           },
           ChapterMeanings: {
             Title: "章名及其含义",
-            Description: "各章名称及其含义，由 Scriptium 整理。",
+            Description: "各章名称的读音及含义，由 Scriptium 整理。中文名称依据马坚译本。",
           },
           HadithCorpus: {
             Title: "圣训库",

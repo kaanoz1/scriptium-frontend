@@ -607,7 +607,7 @@ export const tr: SystemLanguage = {
           ChapterMeanings: {
             Title: "Sure adları ve anlamları",
             Description:
-              "Scriptium tarafından derlenen sure adları ve anlamları.",
+              "Scriptium tarafından derlenen sure adlarının okunuşları ve anlamları. Çinceleri Ma Jian mealine dayanır.",
           },
           HadithCorpus: {
             Title: "Hadis külliyatı",

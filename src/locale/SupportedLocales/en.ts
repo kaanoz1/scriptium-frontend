@@ -609,7 +609,7 @@ export const en: SystemLanguage = {
           ChapterMeanings: {
             Title: "Chapter names and meanings",
             Description:
-              "Surah names and their meanings, compiled by Scriptium.",
+              "Readings and meanings of the surah names, compiled by Scriptium. The Chinese ones follow Ma Jian.",
           },
           HadithCorpus: {
             Title: "Hadith corpus",
