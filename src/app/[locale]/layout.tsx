@@ -133,6 +133,7 @@ export default async function RootLayout({
   if (!isLocale(locale)) notFound();
 
   const messages = await getMessages({ locale });
+  const clientMessages = { ...messages, Metadata: undefined };
 
   return (
     <html
@@ -149,7 +150,7 @@ export default async function RootLayout({
         className="h-full m-0 p-0"
         suppressHydrationWarning={EnvGuard.isDevelopment}
       >
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <Providers>
             <Navbar />
             {children}
