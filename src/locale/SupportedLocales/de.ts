@@ -427,11 +427,6 @@ export const de: SystemLanguage = {
               Descending: "Absteigend",
             },
           },
-          Messages: {
-            HighOccurrencesWarningTitle: "Sehr viele Vorkommen",
-            HighOccurrencesWarningDesc:
-              "Wir zeigen alle Ergebnisse an. Je nach Leistung Ihres Geräts kann das zu Verzögerungen führen. Wir arbeiten an einer Optimierung.",
-          },
         },
       },
     },

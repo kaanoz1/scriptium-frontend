@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import React from "react";
 import { RootUpToQuran } from "@/classes/Islam/Quran/Root/UpToQuran";
 import RootContainer from "@/app/[locale]/i/q/root/[latin]/components/RootContainer";
 import Header from "@/app/[locale]/i/q/root/[latin]/components/Header";
@@ -15,18 +13,6 @@ type Props = {
 };
 
 const Main: React.FC<Props> = ({ root }) => {
-  const t = useTranslations("Pages.Islam.Quran.Root.Messages");
-  const occurrences = root.words.length;
-
-  useEffect(() => {
-    if (occurrences > 250) {
-      toast.warning(t("HighOccurrencesWarningTitle"), {
-        description: t("HighOccurrencesWarningDesc"),
-        duration: 8000,
-      });
-    }
-  }, [occurrences, t]);
-
   return (
     <PageShell size="lg">
       <Breadcrumbs current={root.latin} />

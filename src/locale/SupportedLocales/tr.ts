@@ -442,11 +442,6 @@ export const tr: SystemLanguage = {
               Descending: "Azalan",
             },
           },
-          Messages: {
-            HighOccurrencesWarningTitle: "Çok fazla tekrar",
-            HighOccurrencesWarningDesc:
-              "Tüm sonuçları gösteriyoruz. Bu, cihazınızın güçünden bağımlı olarak yavaşlamanıza neden olabilir. Bu sorunu optimize etmek için uğraşıyoruz.",
-          },
         },
       },
     },

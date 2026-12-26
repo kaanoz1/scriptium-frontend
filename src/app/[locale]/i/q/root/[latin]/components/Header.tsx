@@ -24,12 +24,12 @@ const Header: React.FC<Props> = observer(({ root, actions }) => {
     <header
       className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col gap-6 rounded-3xl border border-border/60 bg-card/60 p-6 backdrop-blur-sm md:flex-row md:items-center md:justify-between md:p-8"
     >
-      <div className="flex items-center gap-6">
+      <div className="flex flex-wrap items-center gap-4 sm:gap-6">
         <div className="flex gap-1.5" dir="rtl">
           {letters.map((letter, i) => (
             <span
               key={i}
-              className={`flex h-16 w-14 items-center justify-center rounded-xl border border-border/60 bg-background/70 text-4xl md:h-20 md:w-16 md:text-5xl ${arabicFont.className}`}
+              className={`flex h-14 w-12 items-center justify-center rounded-xl border border-border/60 bg-background/70 text-3xl sm:h-16 sm:w-14 sm:text-4xl md:h-20 md:w-16 md:text-5xl ${arabicFont.className}`}
             >
               {letter}
             </span>

@@ -24,7 +24,6 @@ const ToastPanel: React.FC = () => {
   const st = useTranslations(
     "Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.ShareButton",
   );
-  const rt = useTranslations("Pages.Islam.Quran.Root.Messages");
 
   const notifyFailure = useRequestFailureToast();
   const retry = () => toast.dismiss();
@@ -43,15 +42,6 @@ const ToastPanel: React.FC = () => {
       label: "Copy failed",
       tag: "error",
       fire: () => toast.error(st("CopyFailed")),
-    },
-    {
-      label: "High occurrences",
-      tag: "warning",
-      fire: () =>
-        toast.warning(rt("HighOccurrencesWarningTitle"), {
-          description: rt("HighOccurrencesWarningDesc"),
-          duration: 8000,
-        }),
     },
     {
       label: "Network error",

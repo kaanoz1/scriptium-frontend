@@ -1,5 +1,6 @@
 import { Metadata, NextPage } from "next";
 import { cache } from "react";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
@@ -16,6 +17,10 @@ import {
 type Props = {
   params: Promise<{ latin: string; locale: string }>;
 };
+
+const RESERVED_NAME = "list";
+const isRootName = (latin: string) =>
+  /^[A-Za-z$]{3,5}$/.test(latin) && latin !== RESERVED_NAME;
 
 const getRootData = cache(async (latin: string) =>
   BackendApi.RootController.get(latin),
@@ -37,6 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const latin = safeDecode(rawLatin);
 
   const t = await getTranslations({ locale, namespace: "Metadata" });
+  if (!isRootName(latin)) return errorMetadata(t("Errors.RootNotFound"));
+
   const response = await getRootData(latin);
   if (response.status === ResponseCodes.NOT_FOUND)
     return errorMetadata(t("Errors.RootNotFound"));
@@ -61,6 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const Page: NextPage<Props> = async ({ params }) => {
   const { locale, latin: rawLatin } = await params;
   const latin = safeDecode(rawLatin);
+
+  if (!isRootName(latin)) notFound();
 
   const response = await getRootData(latin);
 

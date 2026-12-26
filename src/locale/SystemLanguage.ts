@@ -372,10 +372,6 @@ export type SystemLanguage = {
           };
         };
         Root: {
-          Messages: {
-            HighOccurrencesWarningTitle: string;
-            HighOccurrencesWarningDesc: string;
-          };
           Components: {
             Header: {
               Header: string;

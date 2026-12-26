@@ -410,10 +410,6 @@ export const zh: SystemLanguage = {
               Descending: "降序",
             },
           },
-          Messages: {
-            HighOccurrencesWarningTitle: "出现次数很多",
-            HighOccurrencesWarningDesc: "我们将显示全部结果，视设备性能可能会出现卡顿。我们正在努力优化。",
-          },
         },
       },
     },
