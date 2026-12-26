@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { LuInfo, LuTriangleAlert } from "react-icons/lu";
+import { LuInfo } from "react-icons/lu";
 import {
   Tooltip,
   TooltipContent,
@@ -77,8 +77,8 @@ const QuickNavigationInformation = () => {
               </div>
             </div>
 
-            <div className="mt-2 flex items-start gap-2 rounded-md bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">
-              <LuTriangleAlert size={14} className="mt-0.5 shrink-0" />
+            <div className="mt-2 flex items-start gap-2 rounded-md bg-muted p-2 text-muted-foreground">
+              <LuInfo size={14} className="mt-0.5 shrink-0" />
               <p className="text-[10px] leading-tight font-medium">
                 {t("ExampleDescriptions.WarningDescription")}
               </p>

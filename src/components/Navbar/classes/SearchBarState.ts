@@ -1,4 +1,4 @@
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, runInAction } from "mobx";
 import { QuickNavigationResult } from "@/components/Navbar/classes/QuickNavigationResult";
 import { ErrorResult } from "@/components/Navbar/classes/ErrorResult";
 import { VerseTranslationWithVerse } from "@/classes/Islam/Quran/VerseTranslation/WithVerse";
@@ -9,11 +9,13 @@ import {
   TranslationSearchMethodology,
 } from "@/components/Navbar/classes/TranslationSearchAlgorithm";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
-import { RootSearchAlgorithm } from "@/components/Navbar/classes/RootSearchAlgorithm";
+import { ResponseCodes } from "@/util/types/ResponseCodes";
 
 export class SearchBarState {
   private _query: string = "";
   private _result: Result | null = null;
+  private _chapters: QuickNavigationResult[] = [];
+  private _latestSearch: number = 0;
   private _isLoading: boolean = false;
   private _searchAlgorithm: SearchAlgorithm =
     TranslationSearchAlgorithm.getInstance();
@@ -43,9 +45,15 @@ export class SearchBarState {
   }
 
   set query(value: string) {
+    this._latestSearch++;
     this._result = null;
+    this._chapters = [];
     this._query = value;
     this._isLoading = !!value.trim();
+  }
+
+  get chapters(): QuickNavigationResult[] {
+    return this._chapters;
   }
 
   get result() {
@@ -57,61 +65,41 @@ export class SearchBarState {
   }
 
   async search() {
+    const search = ++this._latestSearch;
     const trimmed = this._query.trim();
 
-    if (!trimmed) {
+    this._result = trimmed ? QuickNavigationResult.produce(trimmed) : null;
+    this._chapters = this._result
+      ? []
+      : QuickNavigationResult.forChapterName(trimmed);
+    this._isLoading = this._result === null && trimmed.length > 1;
+    if (!this._isLoading) return;
+
+    const result = await this.fetch(trimmed);
+
+    runInAction(() => {
+      if (search !== this._latestSearch) return;
+      this._result = result;
       this._isLoading = false;
-      return;
-    }
+    });
+  }
 
-    this._result = null;
+  private async fetch(query: string): Promise<ErrorResult | FetchedResult> {
+    if (!(this._searchAlgorithm instanceof TranslationSearchAlgorithm))
+      return new ErrorResult("Failure");
 
-    const quickNavigation = QuickNavigationResult.produce(trimmed);
-    if (quickNavigation) {
-      this._result = quickNavigation;
-      this._isLoading = false;
-      return;
-    }
+    const controller = BackendApi.SearchController;
+    const response =
+      this._searchAlgorithm.methodology ===
+      TranslationSearchMethodology.ContextSearch
+        ? await controller.contextSearch(query)
+        : await controller.textSearch(query);
 
-    if (trimmed.length === 1) {
-      this._isLoading = false;
-      return;
-    }
-
-    this._isLoading = true;
-    try {
-      if (this.algorithm instanceof TranslationSearchAlgorithm) {
-        const controller = BackendApi.SearchController;
-
-        if (
-          this.algorithm.methodology === TranslationSearchMethodology.TextSearch
-        ) {
-          const result = await controller.textSearch(this._query);
-          this._result = result.data.verses.map(
-            VerseTranslationWithVerse.fromJson,
-          );
-          return;
-        }
-        if (
-          this.algorithm.methodology ===
-          TranslationSearchMethodology.ContextSearch
-        ) {
-          const result = await controller.contextSearch(this._query);
-          this._result = result.data.verses.map(
-            VerseTranslationWithVerse.fromJson,
-          );
-          return;
-        }
-      } else if (this.algorithm instanceof RootSearchAlgorithm)
-        throw new Error("Not implemented yet.");
-    } catch {
-      this._result = new ErrorResult(
-        "Error",
-        "Failed to search. This might be a temporary issue. Please try again later.",
-      );
-    } finally {
-      this._isLoading = false;
-    }
+    if (response.status === ResponseCodes.BAD_REQUEST)
+      return new ErrorResult("InvalidQuery");
+    if (!response.ok || !Array.isArray(response.data?.verses))
+      return new ErrorResult("Failure");
+    return response.data.verses.map(VerseTranslationWithVerse.fromJson);
   }
 }
 

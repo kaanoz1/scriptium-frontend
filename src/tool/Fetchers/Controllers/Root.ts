@@ -23,7 +23,7 @@ export class RootController {
 
     public async get(latin: string){
         try {
-            const res = await noCredentialsApiClient.get<Response<TRootUpToQuran>>(`/api/islam/quranic/root/${latin}`);
+            const res = await noCredentialsApiClient.get<Response<TRootUpToQuran>>(`/api/islam/quranic/root/${encodeURIComponent(latin)}`);
 
             if (EnvGuard.isDevelopment)
                 logger.info("Requested to : " + res.config.url)

@@ -18,7 +18,7 @@ export const en: SystemLanguage = {
         SurahVerse: "Surah {surah}, verse {verse}",
         GoesToSurah: "Goes to surah {surah}",
         WarningDescription:
-          "Destination existence is not verified before navigation. Ensure the Surah/Verse exists in the Quran.",
+          "You can also search by surah name, for example: Baqarah 255.",
       },
       MobileHamburgerButton: {
         Title: "Menu",
@@ -37,6 +37,19 @@ export const en: SystemLanguage = {
         IfThisPersistContactUs: "If this persists, contact us",
         NoResultsFound: "No results found",
         TryAdjustingYourSearch: "Try adjusting your search",
+        Translations: "Translations",
+        Roots: "Roots",
+        Local: "Your language",
+        Back: "Back",
+        Clear: "Clear",
+        Close: "Close",
+        Navigate: "Navigate",
+        Select: "Select",
+        Errors: {
+          InvalidReference: "There is no such chapter or verse",
+          InvalidQuery: "This text cannot be searched",
+          Failure: "The search failed. Please try again later.",
+        },
       },
     },
     Configuration: {
@@ -79,6 +92,7 @@ export const en: SystemLanguage = {
           Description: "Search based on Arabic word roots.",
         },
       },
+      Back: "Back",
     },
     Buttons: {
       LanguageChange: {

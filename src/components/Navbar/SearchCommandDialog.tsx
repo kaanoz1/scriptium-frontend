@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { LuSettings2, LuX } from "react-icons/lu";
-import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Command, CommandInput, CommandList } from "@/components/ui/command";
 import { Button } from "@/components/ui/button";
@@ -25,6 +24,7 @@ const SearchCommandDialog: React.FC<Props> = observer(
     const [view, setView] = useState<"search" | "settings">("search");
     const state = SearchBarState.getInstance();
     const t = useTranslations("Navbar");
+    const mt = useTranslations("Navbar.QuickNavigation.MobileSearchModal");
 
     useEffect(() => {
       if (!open) return;
@@ -79,6 +79,8 @@ const SearchCommandDialog: React.FC<Props> = observer(
 
                 <Button
                   type="button"
+                  aria-label={t("Configuration.Header")}
+                  aria-pressed={view === "settings"}
                   variant={view === "settings" ? "secondary" : "ghost"}
                   size="icon"
                   className="h-8 w-8 rounded-full"
@@ -94,6 +96,7 @@ const SearchCommandDialog: React.FC<Props> = observer(
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 rounded-full"
+                  aria-label={mt("Close")}
                   onClick={close}
                 >
                   <LuX size={16} />
@@ -112,19 +115,7 @@ const SearchCommandDialog: React.FC<Props> = observer(
                 />
               ) : (
                 <CommandList className="h-full max-h-full p-2">
-                  {state.isLoading ? (
-                    <div className="flex flex-col items-center justify-center gap-3 py-16">
-                      <Loader2
-                        className="h-6 w-6 animate-spin text-muted-foreground"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  ) : !state.query.trim() ? (
-                    <div className="flex flex-col items-center justify-center gap-1 px-6 py-16 text-center">
-                      <span className="text-sm font-medium text-muted-foreground">
-                      </span>
-                    </div>
-                  ) : (
+                  {state.query.trim() && (
                     <SearchResultsList state={state} onNavigate={close} />
                   )}
                 </CommandList>
@@ -135,13 +126,13 @@ const SearchCommandDialog: React.FC<Props> = observer(
               <div className="flex items-center gap-2">
                 <Kbd>↑</Kbd>
                 <Kbd>↓</Kbd>
-                <span>Navigate</span>
+                <span>{mt("Navigate")}</span>
                 <Kbd>↵</Kbd>
-                <span>Select</span>
+                <span>{mt("Select")}</span>
               </div>
               <div className="flex items-center gap-1">
                 <Kbd>Esc</Kbd>
-                <span>{view === "settings" ? "Back" : "Close"}</span>
+                <span>{view === "settings" ? mt("Back") : mt("Close")}</span>
               </div>
             </div>
           </Command>

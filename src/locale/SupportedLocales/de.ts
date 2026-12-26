@@ -18,7 +18,7 @@ export const de: SystemLanguage = {
         SurahVerse: "Sure {surah}, Vers {verse}",
         GoesToSurah: "Führt zu Sure {surah}",
         WarningDescription:
-          "Ob das Ziel existiert, wird vor dem Aufruf nicht geprüft. Achten Sie darauf, dass es die Sure bzw. den Vers im Koran gibt.",
+          "Sie können auch nach dem Namen der Sure suchen, zum Beispiel: Baqara 255.",
       },
       MobileHamburgerButton: {
         Title: "Menü",
@@ -37,6 +37,19 @@ export const de: SystemLanguage = {
         IfThisPersistContactUs: "Wenn das Problem bleibt, schreiben Sie uns",
         NoResultsFound: "Keine Ergebnisse",
         TryAdjustingYourSearch: "Versuchen Sie es mit anderen Suchbegriffen",
+        Translations: "Übersetzungen",
+        Roots: "Wurzeln",
+        Local: "Ihre Sprache",
+        Back: "Zurück",
+        Clear: "Löschen",
+        Close: "Schließen",
+        Navigate: "Navigieren",
+        Select: "Auswählen",
+        Errors: {
+          InvalidReference: "Diese Sure oder diesen Vers gibt es nicht",
+          InvalidQuery: "Nach diesem Text kann nicht gesucht werden",
+          Failure: "Die Suche ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+        },
       },
     },
     Configuration: {
@@ -78,6 +91,7 @@ export const de: SystemLanguage = {
           Description: "Nach arabischen Wortwurzeln suchen.",
         },
       },
+      Back: "Zurück",
     },
     Buttons: {
       LanguageChange: {

@@ -1,5 +1,5 @@
-export class ErrorResult {
-    constructor(public readonly message: string, public readonly description: string) {
-    }
+export type SearchErrorKind = "InvalidReference" | "InvalidQuery" | "Failure";
 
+export class ErrorResult {
+  constructor(public readonly kind: SearchErrorKind) {}
 }

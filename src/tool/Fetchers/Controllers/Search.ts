@@ -22,7 +22,7 @@ export class SearchController {
 
     public async contextSearch(query:string){
         try {
-            const res = await noCredentialsApiClient.get<Response<TSearchResultPlain>>(`/api/islam/quranic/context-search?query=${query}`);
+            const res = await noCredentialsApiClient.get<Response<TSearchResultPlain>>(`/api/islam/quranic/context-search?query=${encodeURIComponent(query)}`);
 
             if (EnvGuard.isDevelopment)
                 logger.info("Requested to : " + res.config.url)
@@ -44,7 +44,7 @@ export class SearchController {
 
     public async textSearch(query:string){
         try {
-            const res = await noCredentialsApiClient.get<Response<TSearchResultPlain>>(`/api/islam/quranic/text-search?query=${query}`);
+            const res = await noCredentialsApiClient.get<Response<TSearchResultPlain>>(`/api/islam/quranic/text-search?query=${encodeURIComponent(query)}`);
 
             if (EnvGuard.isDevelopment)
                 logger.info("Requested to : " + res.config.url)

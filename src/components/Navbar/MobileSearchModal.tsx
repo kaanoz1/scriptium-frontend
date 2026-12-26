@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { LuSearch, LuSettings2, LuX } from "react-icons/lu";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
@@ -34,6 +34,11 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
     };
   }, []);
 
+  const methodology =
+    state.algorithm instanceof TranslationSearchAlgorithm
+      ? state.algorithm.methodology
+      : null;
+
   useEffect(() => {
     if (!state.query.trim()) return;
 
@@ -42,17 +47,7 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
     }, 250);
 
     return () => clearTimeout(timeoutId);
-  }, [state.query, state]);
-
-  const methodology =
-    state.algorithm instanceof TranslationSearchAlgorithm
-      ? state.algorithm.methodology
-      : null;
-
-  useEffect(() => {
-    if (!state.query.trim()) return;
-    void state.search();
-  }, [state.algorithm, methodology]);
+  }, [state, state.query, state.algorithm, methodology]);
 
   const hasQuery = !!state.query.trim();
 
@@ -67,7 +62,7 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
             variant="ghost"
             size="icon"
             onClick={onClose}
-            aria-label="Back"
+            aria-label={t("Back")}
             className="h-10 w-10 shrink-0 rounded-full"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -85,13 +80,14 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
               type="search"
               enterKeyHint="search"
               placeholder={t("SearchInputPlaceholder")}
+              aria-label={t("SearchInputPlaceholder")}
               className="h-10 w-full rounded-full border border-border/60 bg-muted/40 pl-10 pr-9 text-base outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/25 focus:bg-background [&::-webkit-search-cancel-button]:hidden"
             />
             {state.query && (
               <button
                 type="button"
                 onClick={() => (state.query = "")}
-                aria-label="Clear"
+                aria-label={t("Clear")}
                 className="absolute right-2 flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <LuX size={14} />
@@ -112,14 +108,7 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
 
         <section className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
           <CommandList className="h-full max-h-full px-2 py-3">
-            {state.isLoading ? (
-              <div className="flex items-center justify-center py-20">
-                <Loader2
-                  className="h-6 w-6 animate-spin text-muted-foreground"
-                  aria-hidden="true"
-                />
-              </div>
-            ) : hasQuery ? (
+            {hasQuery ? (
               <SearchResultsList state={state} onNavigate={onClose} />
             ) : (
               <div className="flex flex-col items-center justify-center gap-3 px-6 py-20 text-center">

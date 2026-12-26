@@ -85,7 +85,7 @@ const MobileSearchBarSettingsModal: React.FC<Props> = observer(
             variant="ghost"
             size="icon"
             onClick={onClose}
-            aria-label="Back"
+            aria-label={t("Back")}
             className="h-10 w-10 shrink-0 rounded-full"
           >
             <ArrowLeft className="h-5 w-5" />

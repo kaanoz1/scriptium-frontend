@@ -21,7 +21,7 @@ export const tr: SystemLanguage = {
         SurahVerse: "{surah}. sure, {verse}. ayet",
         GoesToSurah: "{surah}. sureye gider",
         WarningDescription:
-          "Hedefin varlığı navigasyon öncesi doğrulanmaz. Sure/Ayetin Kur'an'da mevcut olduğundan emin olun.",
+          "Sure adıyla da arayabilirsiniz, örneğin: Bakara 255.",
       },
       MobileHamburgerButton: {
         Title: "Menü",
@@ -40,6 +40,19 @@ export const tr: SystemLanguage = {
         IfThisPersistContactUs: "Bu durum devam ederse, bize ulaşın.",
         NoResultsFound: "Sonuç bulunamadı.",
         TryAdjustingYourSearch: "Aramayı değiştirerek tekrar deneyin.",
+        Translations: "Mealler",
+        Roots: "Kökler",
+        Local: "Diliniz",
+        Back: "Geri",
+        Clear: "Temizle",
+        Close: "Kapat",
+        Navigate: "Gezin",
+        Select: "Seç",
+        Errors: {
+          InvalidReference: "Böyle bir sure veya ayet yok",
+          InvalidQuery: "Bu metin aranamıyor",
+          Failure: "Arama başarısız oldu. Lütfen daha sonra tekrar deneyin.",
+        },
       },
     },
     Configuration: {
@@ -84,6 +97,7 @@ export const tr: SystemLanguage = {
           Description: "Kelimelerin Arapça köklerine göre arama yapın.",
         },
       },
+      Back: "Geri",
     },
     Buttons: {
       LanguageChange: {

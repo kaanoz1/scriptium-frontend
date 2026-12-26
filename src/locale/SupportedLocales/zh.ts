@@ -17,7 +17,7 @@ export const zh: SystemLanguage = {
         Header: "示例",
         SurahVerse: "第 {surah} 章第 {verse} 节",
         GoesToSurah: "跳转到第 {surah} 章",
-        WarningDescription: "跳转前不会检查目标是否存在，请确认古兰经中确有该章或该节。",
+        WarningDescription: "也可以按章名搜索，例如：黄牛 255。",
       },
       MobileHamburgerButton: {
         Title: "菜单",
@@ -36,6 +36,19 @@ export const zh: SystemLanguage = {
         IfThisPersistContactUs: "如果问题持续，请联系我们",
         NoResultsFound: "未找到结果",
         TryAdjustingYourSearch: "请尝试换个关键词",
+        Translations: "译本",
+        Roots: "词根",
+        Local: "您的语言",
+        Back: "返回",
+        Clear: "清除",
+        Close: "关闭",
+        Navigate: "移动",
+        Select: "选择",
+        Errors: {
+          InvalidReference: "没有这一章或这一节",
+          InvalidQuery: "无法搜索此文本",
+          Failure: "搜索失败，请稍后再试。",
+        },
       },
     },
     Configuration: {
@@ -77,6 +90,7 @@ export const zh: SystemLanguage = {
           Description: "按阿拉伯文词根搜索。",
         },
       },
+      Back: "返回",
     },
     Buttons: {
       LanguageChange: {

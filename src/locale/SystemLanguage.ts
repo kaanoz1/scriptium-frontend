@@ -39,6 +39,19 @@ export type SystemLanguage = {
         IfThisPersistContactUs: string;
         NoResultsFound: string;
         TryAdjustingYourSearch: string;
+        Translations: string;
+        Roots: string;
+        Local: string;
+        Back: string;
+        Clear: string;
+        Close: string;
+        Navigate: string;
+        Select: string;
+        Errors: {
+          InvalidReference: string;
+          InvalidQuery: string;
+          Failure: string;
+        };
       };
     };
     Configuration: {
@@ -84,6 +97,7 @@ export type SystemLanguage = {
           Description: string;
         };
       };
+      Back: string;
     };
     Buttons: {
       Statistics: string;
