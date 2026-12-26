@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, HardHat } from "lucide-react";
 import PageBackdrop from "@/components/Page/PageBackdrop";
@@ -18,18 +17,11 @@ const ThisPageIsUnderConstruction: React.FC = () => {
     <div className="relative isolate flex min-h-[calc(100vh-150px)] flex-col items-center justify-center overflow-hidden px-4 py-16 text-center">
       <PageBackdrop className="h-full" />
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="flex max-w-lg flex-col items-center gap-6"
+      <div
+        className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex max-w-lg flex-col items-center gap-6"
       >
         <div className="relative">
-          <motion.span
-            className="absolute -inset-3 rounded-[2rem] border border-dashed border-border"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-          />
+          <span className="absolute -inset-3 rounded-[2rem] border border-dashed border-border animate-[spin_40s_linear_infinite]" />
           <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl border border-border/70 bg-background/80 text-amber-500 backdrop-blur">
             <HardHat size={40} />
           </div>
@@ -49,7 +41,7 @@ const ThisPageIsUnderConstruction: React.FC = () => {
           <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" />
           {gt("HomePage")}
         </LoadingLink>
-      </motion.div>
+      </div>
     </div>
   );
 };
