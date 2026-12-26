@@ -18,6 +18,7 @@ export const enMetadata = {
     Narrators: "Narrators",
     Scholars: "Critics",
     About: "About",
+    Discord: "Discord",
     Christianity: "Christianity",
     Judaism: "Judaism",
     Verse: "Verse {number}",
@@ -45,8 +46,8 @@ export const enMetadata = {
       "Learn about Scriptium: a platform that collects, structures and presents the world's theological and philosophical sources, starting with the Qur'an, in a modern, accessible format.",
   },
   Discord: {
-    Title: "Discord",
-    Description: "Join the Scriptium community on Discord.",
+    Title: "Discord Bot",
+    Description: "Read the Qur'an on Discord with the Scriptium bot: verses, surahs, roots, translations and every command explained.",
   },
   Developers: {
     Title: "For Developers",

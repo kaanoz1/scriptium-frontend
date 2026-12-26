@@ -1,7 +1,7 @@
 import { Metadata, NextPage } from "next";
 import { getTranslations } from "next-intl/server";
-import ThisPageIsUnderConstruction from "@/util/components/ThisPageIsUnderConstruction";
-import { buildMetadata } from "@/lib/seo";
+import Main from "@/app/[locale]/discord/main";
+import { breadcrumbJsonLd, buildMetadata, crumbs, JsonLd } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -16,11 +16,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t("Discord.Description"),
     path: `/${locale}/discord`,
     locale,
-    // TODO: Under construction: keep it out of search results until it has content.
-    noindex: true,
   });
 }
 
-const Page: NextPage<Props> = () => <ThisPageIsUnderConstruction />;
+const Page: NextPage<Props> = async ({ params }) => {
+  const { locale } = await params;
+
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([crumbs.home(locale), crumbs.discord(locale)])}
+      />
+      <Main />
+    </>
+  );
+};
 
 export default Page;

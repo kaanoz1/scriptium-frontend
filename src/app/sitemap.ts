@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entry(`${base}/i/q`, 0.9, "monthly"),
       entry(`${base}/i/q/root`, 0.7, "monthly"),
       entry(`${base}/about`, 0.4, "yearly"),
+      entry(`${base}/discord`, 0.4, "yearly"),
       entry(`${base}/i/h`, 0.8, "monthly"),
     );
 

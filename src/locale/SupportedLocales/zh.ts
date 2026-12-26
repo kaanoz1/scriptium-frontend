@@ -3,6 +3,7 @@ import { zhHadith } from "@/locale/SupportedLocales/Hadith/zh";
 import { zhJarhTadil } from "@/locale/SupportedLocales/JarhTadil/zh";
 import { zhErrors } from "@/locale/SupportedLocales/Errors/zh";
 import { zhStatistics } from "@/locale/SupportedLocales/Statistics/zh";
+import { zhDiscord } from "@/locale/SupportedLocales/Discord/zh";
 import { zhDevelopers } from "@/locale/SupportedLocales/Developers/zh";
 import { SystemLanguage } from "@/locale/SystemLanguage";
 
@@ -105,7 +106,7 @@ export const zh: SystemLanguage = {
         },
         Discord: {
           Header: "Discord",
-          Description: "加入我们的社区。",
+          Description: "我们的机器人及其命令。",
         },
         ForDevelopers: {
           Header: "开发者",
@@ -581,9 +582,9 @@ export const zh: SystemLanguage = {
         Description: "有问题、建议，或希望参与贡献？欢迎直接与我们联系。",
       },
       Discord: {
-        Title: "Discord 社区",
-        Description: "我们的 Discord 机器人正在开发中。",
-        Status: "即将推出",
+        Title: "Discord 机器人",
+        Description: "使用 Scriptium 机器人，在您的服务器中阅读经文、章节与词根。",
+        SeeCommands: "查看命令",
       },
       Support: {
         DisabledStatus: "尚未开放。",
@@ -622,6 +623,7 @@ export const zh: SystemLanguage = {
       },
     },
     Developers: zhDevelopers,
+    Discord: zhDiscord,
   },
   Terms: {
     General: {

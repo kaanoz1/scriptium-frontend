@@ -241,7 +241,7 @@ export const ENTRIES: Entry[] = [
     label: "Under construction",
     code: "WIP",
     file: "src/util/components/ThisPageIsUnderConstruction.tsx",
-    usage: "/statistics, /developers, /discord",
+    usage: "/statistics, /developers",
     url: "/en/statistics",
     render: () => <ThisPageIsUnderConstruction />,
   },

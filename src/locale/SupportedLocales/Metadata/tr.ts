@@ -20,6 +20,7 @@ export const trMetadata: MetadataMessages = {
     Narrators: "Raviler",
     Scholars: "Münekkitler",
     About: "Hakkında",
+    Discord: "Discord",
     Christianity: "Hristiyanlık",
     Judaism: "Yahudilik",
     Verse: "{number}. Ayet",
@@ -47,8 +48,8 @@ export const trMetadata: MetadataMessages = {
       "Scriptium'u tanıyın: Kur'an'dan başlayarak dünyanın ilahiyat ve felsefe kaynaklarını toplayan, düzenleyen ve modern, erişilebilir bir biçimde sunan bir platform.",
   },
   Discord: {
-    Title: "Discord",
-    Description: "Discord'daki Scriptium topluluğuna katılın.",
+    Title: "Discord Botu",
+    Description: "Scriptium botuyla Discord'da Kur'an okuyun: ayetler, sureler, kökler, mealler ve bütün komutların açıklaması.",
   },
   Developers: {
     Title: "Geliştiriciler İçin",

@@ -2,6 +2,7 @@ import { HadithMessages } from "@/locale/SupportedLocales/Hadith/types";
 import { JarhTadilMessages } from "@/locale/SupportedLocales/JarhTadil/types";
 import { ErrorMessages } from "@/locale/SupportedLocales/Errors/types";
 import { StatisticsMessages } from "@/locale/SupportedLocales/Statistics/types";
+import { DiscordMessages } from "@/locale/SupportedLocales/Discord/types";
 import { DevelopersMessages } from "@/locale/SupportedLocales/Developers/types";
 import { MetadataMessages } from "@/locale/SupportedLocales/Metadata/types";
 
@@ -482,7 +483,7 @@ export type SystemLanguage = {
       Discord: {
         Title: string;
         Description: string;
-        Status: string;
+        SeeCommands: string;
       };
       Support: {
         DisabledStatus: string;
@@ -521,6 +522,7 @@ export type SystemLanguage = {
       };
     };
     Developers: DevelopersMessages;
+    Discord: DiscordMessages;
   };
   Terms: {
     General: {

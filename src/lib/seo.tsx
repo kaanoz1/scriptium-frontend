@@ -179,6 +179,7 @@ const CRUMB_PATHS: Record<CrumbKey, string> = {
   Narrators: "/i/jt/ao/narrator",
   Scholars: "/i/jt/ao/scholar",
   About: "/about",
+  Discord: "/discord",
   Christianity: "/c",
   Judaism: "/j",
 };
@@ -201,6 +202,7 @@ export const crumbs = {
   narrators: crumb("Narrators"),
   scholars: crumb("Scholars"),
   about: crumb("About"),
+  discord: crumb("Discord"),
   christianity: crumb("Christianity"),
   judaism: crumb("Judaism"),
 };

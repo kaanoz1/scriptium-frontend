@@ -20,6 +20,7 @@ export const deMetadata: MetadataMessages = {
     Narrators: "Überlieferer",
     Scholars: "Kritiker",
     About: "Über uns",
+    Discord: "Discord",
     Christianity: "Christentum",
     Judaism: "Judentum",
     Verse: "Vers {number}",
@@ -47,8 +48,8 @@ export const deMetadata: MetadataMessages = {
       "Lernen Sie Scriptium kennen: eine Plattform, die – beginnend mit dem Koran – die theologischen und philosophischen Quellen der Welt sammelt, ordnet und modern und zugänglich präsentiert.",
   },
   Discord: {
-    Title: "Discord",
-    Description: "Treten Sie der Scriptium-Community auf Discord bei.",
+    Title: "Discord-Bot",
+    Description: "Den Koran auf Discord lesen: Verse, Suren, Wurzeln und Übersetzungen mit dem Scriptium-Bot, alle Befehle erklärt.",
   },
   Developers: {
     Title: "Für Entwickler",

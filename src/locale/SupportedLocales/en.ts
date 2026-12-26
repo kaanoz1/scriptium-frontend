@@ -3,6 +3,7 @@ import { enHadith } from "@/locale/SupportedLocales/Hadith/en";
 import { enJarhTadil } from "@/locale/SupportedLocales/JarhTadil/en";
 import { enErrors } from "@/locale/SupportedLocales/Errors/en";
 import { enStatistics } from "@/locale/SupportedLocales/Statistics/en";
+import { enDiscord } from "@/locale/SupportedLocales/Discord/en";
 import { enDevelopers } from "@/locale/SupportedLocales/Developers/en";
 import { SystemLanguage } from "@/locale/SystemLanguage";
 
@@ -107,7 +108,7 @@ export const en: SystemLanguage = {
         },
         Discord: {
           Header: "Discord",
-          Description: "Join our community.",
+          Description: "Our bot and its commands.",
         },
         ForDevelopers: {
           Header: "For Developers",
@@ -629,9 +630,9 @@ export const en: SystemLanguage = {
           "Have a question, feedback, or want to contribute? Reach out to us directly.",
       },
       Discord: {
-        Title: "Discord Community",
-        Description: "Our Discord bot is currently under construction.",
-        Status: "Coming Soon",
+        Title: "Discord Bot",
+        Description: "Read verses, surahs and roots in your own server with the Scriptium bot.",
+        SeeCommands: "See the commands",
       },
       Support: {
         DisabledStatus: "Not Active Yet.",
@@ -671,6 +672,7 @@ export const en: SystemLanguage = {
       },
     },
     Developers: enDevelopers,
+    Discord: enDiscord,
   },
   Terms: {
     General: {

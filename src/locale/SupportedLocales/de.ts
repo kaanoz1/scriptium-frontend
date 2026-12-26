@@ -3,6 +3,7 @@ import { deHadith } from "@/locale/SupportedLocales/Hadith/de";
 import { deJarhTadil } from "@/locale/SupportedLocales/JarhTadil/de";
 import { deErrors } from "@/locale/SupportedLocales/Errors/de";
 import { deStatistics } from "@/locale/SupportedLocales/Statistics/de";
+import { deDiscord } from "@/locale/SupportedLocales/Discord/de";
 import { deDevelopers } from "@/locale/SupportedLocales/Developers/de";
 import { SystemLanguage } from "@/locale/SystemLanguage";
 
@@ -106,7 +107,7 @@ export const de: SystemLanguage = {
         },
         Discord: {
           Header: "Discord",
-          Description: "Werden Sie Teil unserer Gemeinschaft.",
+          Description: "Unser Bot und seine Befehle.",
         },
         ForDevelopers: {
           Header: "Für Entwickler",
@@ -605,9 +606,9 @@ export const de: SystemLanguage = {
           "Sie haben eine Frage, Feedback oder möchten mitwirken? Schreiben Sie uns direkt.",
       },
       Discord: {
-        Title: "Discord-Community",
-        Description: "Unser Discord-Bot befindet sich noch im Aufbau.",
-        Status: "Demnächst",
+        Title: "Discord-Bot",
+        Description: "Lesen Sie Verse, Suren und Wurzeln mit dem Scriptium-Bot auf Ihrem eigenen Server.",
+        SeeCommands: "Befehle ansehen",
       },
       Support: {
         DisabledStatus: "Noch nicht verfügbar.",
@@ -647,6 +648,7 @@ export const de: SystemLanguage = {
       },
     },
     Developers: deDevelopers,
+    Discord: deDiscord,
   },
   Terms: {
     General: {

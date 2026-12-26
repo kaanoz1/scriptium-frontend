@@ -20,6 +20,7 @@ export const zhMetadata: MetadataMessages = {
     Narrators: "传述人",
     Scholars: "评判学者",
     About: "关于",
+    Discord: "Discord",
     Christianity: "基督教",
     Judaism: "犹太教",
     Verse: "第 {number} 节",
@@ -45,8 +46,8 @@ export const zhMetadata: MetadataMessages = {
     Description: "了解 Scriptium：一个从古兰经开始，收集、整理世界神学与哲学文献，并以现代、易用的形式呈现的平台。",
   },
   Discord: {
-    Title: "Discord",
-    Description: "加入 Scriptium 的 Discord 社区。",
+    Title: "Discord 机器人",
+    Description: "使用 Scriptium 机器人在 Discord 上阅读古兰经：经文、章节、词根、译本以及全部命令说明。",
   },
   Developers: {
     Title: "开发者",

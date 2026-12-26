@@ -3,6 +3,7 @@ import { trHadith } from "@/locale/SupportedLocales/Hadith/tr";
 import { trJarhTadil } from "@/locale/SupportedLocales/JarhTadil/tr";
 import { trErrors } from "@/locale/SupportedLocales/Errors/tr";
 import { trStatistics } from "@/locale/SupportedLocales/Statistics/tr";
+import { trDiscord } from "@/locale/SupportedLocales/Discord/tr";
 import { trDevelopers } from "@/locale/SupportedLocales/Developers/tr";
 // noinspection GrazieInspectionRunner
 
@@ -112,7 +113,7 @@ export const tr: SystemLanguage = {
         },
         Discord: {
           Header: "Discord",
-          Description: "Topluluğumuza katılın.",
+          Description: "Botumuz ve komutları.",
         },
         ForDevelopers: {
           Header: "Geliştiriciler İçin",
@@ -627,10 +628,10 @@ export const tr: SystemLanguage = {
           "Bir sorunuz, geri bildiriminiz mi var veya katkıda bulunmak mı istiyorsunuz? Bize doğrudan ulaşın.",
       },
       Discord: {
-        Title: "Discord Topluluğu",
+        Title: "Discord Botu",
         Description:
-          "Discord botumuz ve topluluk sunucumuz şu anda yapım aşamasındadır.",
-        Status: "Yakında",
+          "Scriptium botuyla ayetleri, sureleri ve kökleri kendi sunucunuzda okuyun.",
+        SeeCommands: "Komutları gör",
       },
       Support: {
         DisabledStatus: "Devre Dışı",
@@ -670,6 +671,7 @@ export const tr: SystemLanguage = {
       },
     },
     Developers: trDevelopers,
+    Discord: trDiscord,
   },
   Terms: {
     General: {
