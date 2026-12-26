@@ -10,17 +10,12 @@ import Breadcrumbs from "@/app/[locale]/i/q/components/Breadcrumbs";
 import Header from "@/app/[locale]/i/q/components/Header";
 import ChapterContainer from "@/app/[locale]/i/q/components/ChapterContainer";
 import PageShell from "@/components/Page/PageShell";
+import { matchesChapter } from "@/util/Islam/Quran/Chapter/chapterName";
 import LoadingLink from "@/components/LoadingLink";
 
 type Props = {
   chapters: ChapterWithVerseCount[];
 };
-
-const normalize = (s: string) =>
-  s
-    .toLocaleLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ'’ʿʾ-]/g, "");
 
 const Page: NextPage<Props> = observer(({ chapters }) => {
   const locale = useLocale();
@@ -28,15 +23,10 @@ const Page: NextPage<Props> = observer(({ chapters }) => {
   const it = useTranslations("Terms.Islam.Quran.Root");
   const [query, setQuery] = useState("");
 
-  const filtered = useMemo(() => {
-    const q = normalize(query.trim());
-    if (!q) return chapters;
-    return chapters.filter((c) => {
-      if (String(c.sequence) === q) return true;
-      if (c.name.includes(query.trim())) return true;
-      return c.meanings.some((m) => normalize(m.text).includes(q));
-    });
-  }, [chapters, query]);
+  const filtered = useMemo(
+    () => chapters.filter((chapter) => matchesChapter(chapter, query)),
+    [chapters, query],
+  );
 
   return (
     <PageShell size="xl">
@@ -47,15 +37,16 @@ const Page: NextPage<Props> = observer(({ chapters }) => {
         <label className="relative flex-1">
           <LuSearch
             size={18}
-            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted-foreground"
           />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("FilterPlaceholder")}
+            aria-label={t("FilterPlaceholder")}
             className="h-12 w-full rounded-xl border border-border/60 bg-background/80 pl-11 pr-16 text-sm shadow-sm outline-none backdrop-blur transition-all placeholder:text-muted-foreground focus:border-foreground/30 focus:ring-4 focus:ring-foreground/5"
           />
-          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs tabular-nums text-muted-foreground">
+          <span className="pointer-events-none absolute right-4 top-1/2 z-10 -translate-y-1/2 font-mono text-xs tabular-nums text-muted-foreground">
             {filtered.length}/{chapters.length}
           </span>
         </label>

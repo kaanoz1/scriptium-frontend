@@ -9,6 +9,7 @@ import VerseTransliteration from "@/app/[locale]/i/q/[chapterNumber]/[verseNumbe
 import VerseTable from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseTable";
 import UtilToolButtons from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/UtilToolButtons";
 import VerseReadingGrid from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseReadingGrid";
+import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
 import PageShell from "@/components/Page/PageShell";
 import LoadingLink from "@/components/LoadingLink";
 import { instrumentSerif } from "@/fonts";
@@ -21,9 +22,6 @@ type Props = {
 const Main: React.FC<Props> = observer(({ verse }) => {
   const locale = useLocale();
   const chapter = verse.chapter;
-  const meaning = chapter.meanings.find(
-    (m) => m.language.code === locale,
-  )?.text;
 
   return (
     <PageShell size="xl" className="gap-8">
@@ -42,11 +40,15 @@ const Main: React.FC<Props> = observer(({ verse }) => {
             href={`/${locale}/i/q/${chapter.sequence}#verse-${verse.sequence}`}
             className="group flex items-baseline gap-3"
           >
-            <span
+            <h1
               className={cn(instrumentSerif.className, "text-3xl md:text-4xl")}
             >
-              {meaning ?? chapter.name}
-            </span>
+              {chapterName(chapter, locale)}
+              <span className="sr-only">
+                {" "}
+                {chapter.sequence}:{verse.sequence}
+              </span>
+            </h1>
           </LoadingLink>
           <span className="rounded-full border border-border/60 bg-background/60 px-3 py-1 font-mono text-xs tabular-nums text-muted-foreground">
             {chapter.sequence}:{verse.sequence}

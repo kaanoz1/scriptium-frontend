@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
 import { getChapter } from "@/tool/Fetchers/quranRequests";
+import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
 import Client from "@/app/[locale]/i/q/[chapterNumber]/client";
 import {
   breadcrumbJsonLd,
@@ -36,11 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return errorMetadata(t("Errors.Error"));
 
   const chapter = response.data;
-  const localMeaning = chapter.meanings.find(
-    (m) => m.language.code === locale,
-  )?.text;
   const values = {
-    meaning: localMeaning ?? chapter.name,
+    meaning: chapterName(chapter, locale),
     number: num,
     name: chapter.name,
     count: chapter.verses.length,
@@ -48,10 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildMetadata({
     title: t("Chapter.Title", values),
-    description: t(
-      localMeaning ? "Chapter.Description" : "Chapter.DescriptionWithoutName",
-      values,
-    ),
+    description: t("Chapter.Description", values),
     path: `/${locale}/i/q/${num}`,
     locale,
   });
@@ -70,9 +65,7 @@ const Page: NextPage<Props> = async ({ params }) => {
   switch (response.status) {
     case ResponseCodes.OK: {
       const t = await getTranslations({ locale, namespace: "Metadata" });
-      const meaning =
-        response.data.meanings.find((m) => m.language.code === locale)?.text ??
-        response.data.name;
+      const meaning = chapterName(response.data, locale);
       return (
         <>
           <JsonLd

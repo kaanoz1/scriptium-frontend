@@ -6,6 +6,7 @@ import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import { ChapterWithVerses } from "@/classes/Islam/Quran/Chapter/WithVerses";
 import { instrumentSerif } from "@/fonts";
+import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -19,9 +20,7 @@ const Header: React.FC<Props> = observer(({ chapter }) => {
   const vt = useTranslations("Pages.Islam.Quran.Components.ChapterCard");
   const locale = useLocale();
 
-  const meaning = chapter.meanings.find(
-    (m) => m.language.code === locale,
-  )?.text;
+  const name = chapterName(chapter, locale);
   const selectedFont = usePreferences().arabicFont.font;
 
   const showBismillah = chapter.sequence !== 1 && chapter.sequence !== 9;
@@ -46,35 +45,32 @@ const Header: React.FC<Props> = observer(({ chapter }) => {
         <span className="h-px w-10 bg-linear-to-l from-amber-500 to-emerald-500" />
       </span>
 
-      <h1
-        dir="rtl"
-        className={cn(
-          "text-5xl leading-tight md:text-7xl",
-          selectedFont.className,
-        )}
-      >
-        {chapter.name}
+      <h1 className="flex flex-col items-center gap-5">
+        <span
+          dir="rtl"
+          lang="ar"
+          className={cn(
+            "text-5xl leading-tight md:text-7xl",
+            selectedFont.className,
+          )}
+        >
+          {chapter.name}
+        </span>
+        <span
+          className={cn(instrumentSerif.className, "text-2xl md:text-3xl")}
+        >
+          {name}
+        </span>
       </h1>
 
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-muted-foreground">
-        {meaning && (
-          <span
-            className={cn(
-              instrumentSerif.className,
-              "text-2xl text-foreground md:text-3xl",
-            )}
-          >
-            {meaning}
-          </span>
-        )}
-        <span className="rounded-full border border-border/60 bg-background/60 px-2.5 py-0.5 text-xs tabular-nums">
-          {chapter.verses.length} {vt("Verses")}
-        </span>
-      </div>
+      <span className="rounded-full border border-border/60 bg-background/60 px-2.5 py-0.5 text-xs tabular-nums text-muted-foreground">
+        {chapter.verses.length} {vt("Verses")}
+      </span>
 
       {showBismillah && (
         <p
           dir="rtl"
+          lang="ar"
           className={cn(
             "mt-3 border-t border-border/50 pt-6 text-2xl text-foreground/80 md:text-3xl",
             selectedFont.className,

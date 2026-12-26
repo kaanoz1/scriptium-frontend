@@ -7,6 +7,7 @@ import { useLocale } from "next-intl";
 import { ChevronRight } from "lucide-react";
 import { WordUpToQuran } from "@/classes/Islam/Quran/Word/UpToQuran";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
 import VerseBox from "@/app/[locale]/i/q/[chapterNumber]/components/VerseBox";
 import { Badge } from "@/components/ui/badge";
 
@@ -26,9 +27,6 @@ const RootRow: React.FC<Props> = observer(({ word, accordionValue: value }) => {
     const chapter = verse.chapter;
     const chapterNumber = chapter.sequence;
 
-    const chapterMeaning = chapter.meanings.find(m => m.language.code === locale)?.text;
-    const chapterName = chapter.name;
-
     const wordIndex = parseInt(value) + 1;
 
     return (
@@ -45,11 +43,7 @@ const RootRow: React.FC<Props> = observer(({ word, accordionValue: value }) => {
 
                     <div className="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-medium text-muted-foreground">
                         <span className="text-foreground">{chapterNumber}.</span>
-                        {chapterMeaning ? (
-                            <span>{chapterMeaning}</span>
-                        ) : (
-                            <span className={`text-lg ${arabicFont.className}`} dir="rtl">{chapterName}</span>
-                        )}
+                        <span>{chapterName(chapter, locale)}</span>
                         <ChevronRight size={14} className="opacity-50 mx-0.5" />
                         <span>{verseNumber}</span>
                         <ChevronRight size={14} className="opacity-50 mx-0.5" />

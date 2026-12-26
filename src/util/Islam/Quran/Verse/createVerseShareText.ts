@@ -1,5 +1,6 @@
 "use client";
 
+import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
 import { VerseComplete } from "@/classes/Islam/Quran/Verse/Complete";
 import { ChapterComplete } from "@/classes/Islam/Quran/Chapter/Complete";
 import { TranslationPlain } from "@/classes/Islam/Quran/Translation/Plain";
@@ -12,11 +13,6 @@ export const createVerseShareText = (
   locale: string,
 ) => {
   const chapterNumber = chapter.sequence;
-  const chapterMeaning =
-    chapter.meanings.find((meaning) => meaning.language.code === locale)
-      ?.text ??
-    chapter.meanings.find((meaning) => meaning.language.code === "en")?.text ??
-    chapter.name;
   const verseNumber = verse.sequence;
   const verseText = verse.simple;
   const preferredTranslationsOrdered: VerseTranslationComplete[] = [];
@@ -34,7 +30,7 @@ export const createVerseShareText = (
 
   let result = "";
 
-  result += `Qur'an, ${chapterNumber}. ${chapterMeaning}:${verseNumber}\n`;
+  result += `Qur'an, ${chapterNumber}:${verseNumber} (${chapterName(chapter, locale)})\n`;
   result += verseText + "\n\n";
 
   for (const t of translationShown) {

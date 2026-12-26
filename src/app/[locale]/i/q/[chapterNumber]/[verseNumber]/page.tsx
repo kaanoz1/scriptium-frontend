@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
+import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
 import Client from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/client";
 import { VerseCountIndicator } from "@/util/Islam/Quran/Chapter/VerseCountIndicator";
 import { TVerseBoth } from "@/dto/Islam/Quran/Verse/Both";
@@ -43,10 +44,6 @@ const parseReference = (
   return [c, v];
 };
 
-const chapterMeaning = (verse: TVerseBoth, locale: string) =>
-  verse.chapter.meanings.find((m) => m.language.code === locale)?.text ??
-  verse.chapter.name;
-
 const pickTranslation = (verse: TVerseBoth, locale: string) =>
   verse.translations.find(
     (t) => t.translation.language?.code === locale && t.text,
@@ -67,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (response.status !== ResponseCodes.OK || !response.data)
     return errorMetadata(t("Errors.Error"));
 
-  const meaning = chapterMeaning(response.data, locale);
+  const meaning = chapterName(response.data.chapter, locale);
   const translation = pickTranslation(response.data, locale);
   const values = { chapter: c, verse: v, meaning };
 
@@ -100,7 +97,7 @@ const Page: NextPage<Props> = async ({ params }) => {
   switch (response.status) {
     case ResponseCodes.OK: {
       const t = await getTranslations({ locale, namespace: "Metadata" });
-      const meaning = chapterMeaning(response.data, locale);
+      const meaning = chapterName(response.data.chapter, locale);
       return (
         <>
           <JsonLd

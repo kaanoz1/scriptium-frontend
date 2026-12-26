@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
 import { ChapterWithVerseCount } from "@/classes/Islam/Quran/Chapter/WithVerseCount";
+import { chapterName } from "@/util/Islam/Quran/Chapter/chapterName";
 import LoadingLink from "@/components/LoadingLink";
 
 type Props = {
@@ -16,9 +17,7 @@ const ChapterCard: React.FC<Props> = observer(({ chapter }) => {
   const t = useTranslations("Pages.Islam.Quran.Components.ChapterCard");
   const selectedFont = usePreferences().arabicFont.font;
 
-  const meaningText =
-    chapter.meanings.find((meaning) => meaning.language.code === locale)
-      ?.text ?? "";
+  const name = chapterName(chapter, locale);
 
   return (
     <div className="h-full">
@@ -36,7 +35,7 @@ const ChapterCard: React.FC<Props> = observer(({ chapter }) => {
 
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-semibold tracking-tight">
-            {meaningText}
+            {name}
           </h3>
           <p className="mt-0.5 text-xs text-muted-foreground">
             <span className="tabular-nums">{chapter.verseCount}</span>{" "}
@@ -46,6 +45,7 @@ const ChapterCard: React.FC<Props> = observer(({ chapter }) => {
 
         <span
           dir="rtl"
+          lang="ar"
           className={`shrink-0 text-2xl leading-none text-foreground/90 transition-colors group-hover:text-emerald-700 dark:group-hover:text-emerald-300 ${selectedFont.className}`}
         >
           {chapter.name}
