@@ -30,8 +30,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
   const pathname = usePathname();
 
-  const isHomePage =
-    pathname === "/" || pathname === "/en" || pathname === "/tr";
+  const isHomePage = pathname === "/";
 
   const t = useTranslations("Footer");
 
@@ -48,17 +47,17 @@ const Footer = () => {
       <div className="container mx-auto px-4 md:px-8 lg:px-16 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex flex-col md:flex-row items-center gap-4">
           {!isHomePage && (
-            <LoadingLink href="/en" className="flex items-center gap-2 group">
+            <LoadingLink href={`/${locale}`} aria-label="Scriptium" className="flex items-center gap-2 group">
               <Image
                 src={ClientUtils.AssetManager.ScriptiumIconLight}
-                alt="Scriptium Logo"
+                alt=""
                 width={24}
                 height={24}
                 className="dark:hidden object-contain"
               />
               <Image
                 src={ClientUtils.AssetManager.ScriptiumIconDark}
-                alt="Scriptium Logo"
+                alt=""
                 width={24}
                 height={24}
                 className="hidden dark:block  object-contain"
@@ -77,7 +76,7 @@ const Footer = () => {
             className="text-muted-foreground transition-all hover:text-gray-500 hover:scale-110"
           >
             <FaEnvelope className="w-5 h-5" />
-            <span className="sr-only">Email</span>
+            <span className="sr-only">{t("Email")}</span>
           </Link>
 
           <Link

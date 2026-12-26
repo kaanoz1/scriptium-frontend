@@ -111,12 +111,14 @@ export const zh: SystemLanguage = {
           Header: "开发者",
           Description: "API 与文档。",
         },
+        Header: "关于与文档",
       },
       Statistics: "统计",
     },
   },
   Footer: {
     AllRightsReserved: "保留所有权利。",
+    Email: "电子邮件",
   },
   Tooltip: {
     Platform: {

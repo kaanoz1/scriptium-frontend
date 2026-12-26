@@ -113,12 +113,14 @@ export const en: SystemLanguage = {
           Header: "For Developers",
           Description: "API and documentation details.",
         },
+        Header: "About and documentation",
       },
       Statistics: "Statistics",
     },
   },
   Footer: {
     AllRightsReserved: "All rights reserved.",
+    Email: "Email",
   },
   Tooltip: {
     Platform: {

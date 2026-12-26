@@ -63,6 +63,7 @@ const NavbarButtons = () => {
         <NavigationMenuItem>
           <NavigationMenuTrigger className="h-11 px-2 sm:px-4 gap-2">
             <IoBookOutline className="w-4 h-4" />
+            <span className="sr-only">{t("Documentation.Header")}</span>
           </NavigationMenuTrigger>
           <NavigationMenuContent>
             <DocumentationMenuContent />

@@ -118,12 +118,14 @@ export const tr: SystemLanguage = {
           Header: "Geliştiriciler İçin",
           Description: "API ve dökümantasyon detayları.",
         },
+        Header: "Hakkında ve belgeler",
       },
       Statistics: "İstatistikler",
     },
   },
   Footer: {
     AllRightsReserved: "Tüm hakları saklıdır.",
+    Email: "E-posta",
   },
   Tooltip: {
     Platform: {

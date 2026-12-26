@@ -33,7 +33,7 @@ import ScriptiumText from "@/components/Navbar/ScriptiumText";
 import { Theme, useTheme } from "@/hooks/useTheme";
 import { LOCALES } from "@/locale/config";
 import { LOCALE_NAMES } from "@/locale/names";
-import { usePathname as useIntlPathname, useRouter } from "@/navigation";
+import LanguageLink from "@/components/Navbar/LanguageLink";
 import { ClientUtils } from "@/util/ClientUtils";
 import { cn } from "@/lib/utils";
 
@@ -56,8 +56,6 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({
 const MobileHamburgerButton = () => {
   const locale = useLocale();
   const pathname = usePathname();
-  const intlPathname = useIntlPathname();
-  const router = useRouter();
   const [theme, setTheme] = useTheme();
 
   const t = useTranslations("Navbar.QuickNavigation.MobileHamburgerButton");
@@ -295,13 +293,10 @@ const MobileHamburgerButton = () => {
                   const info = LOCALE_NAMES[key];
                   const selected = key === locale;
                   return (
-                    <button
+                    <LanguageLink
                       key={key}
-                      type="button"
-                      onClick={() =>
-                        router.replace(intlPathname, { locale: key })
-                      }
-                      aria-pressed={selected}
+                      locale={key}
+                      aria-current={selected ? "true" : undefined}
                       className={cn(
                         "flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors",
                         selected
@@ -313,7 +308,7 @@ const MobileHamburgerButton = () => {
                         {key}
                       </span>
                       <span lang={key}>{info.nameOwn}</span>
-                    </button>
+                    </LanguageLink>
                   );
                 })}
               </div>

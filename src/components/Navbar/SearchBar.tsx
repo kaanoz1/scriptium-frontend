@@ -66,25 +66,28 @@ const SearchBar: React.FC<Props> = observer(({ isCentered = true }) => {
 
   return (
     <>
-      <div className="flex lg:hidden items-center justify-end w-full">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleTriggerClick}
-          className="rounded-full h-10 w-10 text-muted-foreground"
-        >
-          <LuSearch size={22} />
-        </Button>
-      </div>
+      {isCentered && (
+        <div className="flex lg:hidden items-center justify-end w-full">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleTriggerClick}
+            aria-label={t("Placeholder")}
+            className="rounded-full h-10 w-10 text-muted-foreground"
+          >
+            <LuSearch size={22} />
+          </Button>
+        </div>
+      )}
 
       <button
         type="button"
         onClick={handleTriggerClick}
         className={cn(
-          "hidden lg:flex items-center w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-muted-foreground transition-all",
+          "items-center w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-muted-foreground transition-all",
           "hover:border-ring/50 hover:bg-accent/30",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/20",
-          isCentered && "fixed z-50 left-1/2 top-5 -translate-x-1/2 max-w-2xl",
+          isCentered ? "hidden max-w-2xl lg:flex" : "flex",
         )}
       >
         <LuSearch size={18} className="shrink-0" />
@@ -93,9 +96,11 @@ const SearchBar: React.FC<Props> = observer(({ isCentered = true }) => {
             ? searchBarState.query
             : t("Placeholder")}
         </span>
-        <Kbd>
-          <span>⌘</span>K
-        </Kbd>
+        <span className="hidden lg:block">
+          <Kbd>
+            <span>⌘</span>K
+          </Kbd>
+        </span>
       </button>
 
       {isDialogMounted && (

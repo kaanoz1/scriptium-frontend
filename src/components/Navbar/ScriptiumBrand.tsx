@@ -2,9 +2,9 @@
 
 import React from "react";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
+import { usePathname } from "@/navigation";
 import ScriptiumText from "@/components/Navbar/ScriptiumText";
-import Link from "next/link";
 import { ClientUtils } from "@/util/ClientUtils";
 import LoadingLink from "../LoadingLink";
 
@@ -15,15 +15,18 @@ type Props = {
 const ScriptiumBrand: React.FC<Props> = ({ showText = true }) => {
   const pathname = usePathname();
 
-  const isHomePage =
-    (pathname === "/" || pathname === "/en" || pathname === "/tr") && showText;
+  const locale = useLocale();
+  const isHomePage = pathname === "/" && showText;
 
   return (
-    <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
+    <LoadingLink
+      href={`/${locale}`}
+      aria-label="Scriptium"
+      className="flex items-center gap-2 sm:gap-3 group">
       <div className="relative w-10 h-10 sm:w-16 sm:h-16 shrink-0">
         <Image
           src={ClientUtils.AssetManager.ScriptiumIconLightSvg}
-          alt="Scriptium Logo"
+          alt=""
           width={96}
           height={96}
           className="dark:hidden"
@@ -31,7 +34,7 @@ const ScriptiumBrand: React.FC<Props> = ({ showText = true }) => {
 
         <Image
           src={ClientUtils.AssetManager.ScriptiumIconDarkSvg}
-          alt="Scriptium Logo"
+          alt=""
           width={96}
           height={96}
           className="hidden dark:block"
@@ -39,7 +42,7 @@ const ScriptiumBrand: React.FC<Props> = ({ showText = true }) => {
       </div>
 
       {isHomePage && <ScriptiumText className="hidden sm:block" />}
-    </Link>
+    </LoadingLink>
   );
 };
 

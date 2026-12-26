@@ -119,11 +119,13 @@ export type SystemLanguage = {
           Header: string;
           Description: string;
         };
+        Header: string;
       };
     };
   };
   Footer: {
     AllRightsReserved: string;
+    Email: string;
   };
   Tooltip: {
     Platform: {

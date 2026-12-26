@@ -4,13 +4,13 @@ import React, {useEffect, useRef} from "react";
 import NavbarButtons from "@/components/Navbar/NavbarButtons";
 import SearchBar from "@/components/Navbar/SearchBar";
 import ScriptiumBrand from "@/components/Navbar/ScriptiumBrand";
-import {usePathname} from "next/navigation";
+import {usePathname} from "@/navigation";
 import MobileHamburgerButton from "@/components/Navbar/MobileHamburgerButton";
 
 const Navbar: React.FC = () => {
 
     const pathname = usePathname();
-    const isHomePage = pathname === "/" || pathname === "/en" || pathname === "/tr";
+    const isHomePage = pathname === "/";
 
     const navRef = useRef<HTMLElement>(null);
 

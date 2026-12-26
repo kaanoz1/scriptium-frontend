@@ -4,15 +4,12 @@ import {FiCheck} from "react-icons/fi";
 import {Sparkles} from "lucide-react";
 import {useTranslations} from "next-intl";
 import {useLocale} from "use-intl";
-import {usePathname, useRouter} from "@/navigation";
+import LanguageLink from "@/components/Navbar/LanguageLink";
 
 const ChangeLanguageMenuContent = () => {
     const t = useTranslations("Navbar.Buttons.LanguageChange")
 
     const locale = useLocale();
-    const router = useRouter();
-    const pathname = usePathname();
-    const handleLanguageChange = (newLocale: string) => router.replace(pathname, {locale: newLocale})
     const languageName = (code: string, fallback: string) => {
         try {
             return new Intl.DisplayNames([locale], {type: "language"}).of(code) ?? fallback;
@@ -38,8 +35,8 @@ const ChangeLanguageMenuContent = () => {
 
                 return (
                     <li key={localeKey}>
-                        <button
-                            onClick={() => handleLanguageChange(localeKey)}
+                        <LanguageLink
+                            locale={localeKey}
                             aria-current={isSelected ? "true" : undefined}
                             className={`w-full flex items-center justify-between px-3 py-2 rounded-md transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 ${
                                 isSelected ? "bg-slate-100 dark:bg-slate-800 font-medium" : "text-slate-600 dark:text-slate-300"
@@ -54,7 +51,7 @@ const ChangeLanguageMenuContent = () => {
                                 </span>
                             </div>
                             {isSelected && <FiCheck className="w-4 h-4 text-primary shrink-0"/>}
-                        </button>
+                        </LanguageLink>
                     </li>
                 );
             })}
