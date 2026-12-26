@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { observer } from "mobx-react-lite";
 import { useLocale } from "next-intl";
 import { VerseBoth } from "@/classes/Islam/Quran/Verse/Both";
@@ -35,11 +34,8 @@ const Main: React.FC<Props> = observer(({ verse }) => {
         </div>
       </div>
 
-      <motion.section
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-clip rounded-3xl border border-border/60 bg-card/60 backdrop-blur-sm"
+      <section
+      className="animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-clip rounded-3xl border border-border/60 bg-card/60 backdrop-blur-sm"
       >
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 px-6 py-4 md:px-10">
           <LoadingLink
@@ -62,7 +58,7 @@ const Main: React.FC<Props> = observer(({ verse }) => {
         <div className="px-6 pb-8 md:px-10">
           <VerseTransliteration verse={verse} />
         </div>
-      </motion.section>
+      </section>
 
       <VerseTable verse={verse} />
     </PageShell>

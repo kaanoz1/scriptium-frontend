@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ChapterWithVerseCount } from "@/classes/Islam/Quran/Chapter/WithVerseCount";
 import ChapterCard from "@/app/[locale]/i/q/components/ChapterCard";
@@ -21,25 +20,14 @@ const ChapterContainer: React.FC<Props> = ({ chapters }) => {
     );
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    <div
+      className="animate-in fade-in duration-300 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
     >
       {chapters.map((chapter) => (
         <ChapterCard key={chapter.sequence} chapter={chapter} />
       ))}
-    </motion.div>
+    </div>
   );
 };
 
 export default ChapterContainer;
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.015 },
-  },
-};

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
@@ -28,11 +27,8 @@ const Header: React.FC<Props> = observer(({ chapter }) => {
   const showBismillah = chapter.sequence !== 1 && chapter.sequence !== 9;
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex flex-col items-center gap-5 overflow-hidden rounded-3xl border border-border/60 bg-card/60 px-6 py-10 text-center backdrop-blur-sm md:py-14"
+    <header
+      className="animate-in fade-in slide-in-from-bottom-4 duration-500 relative flex flex-col items-center gap-5 overflow-hidden rounded-3xl border border-border/60 bg-card/60 px-6 py-10 text-center backdrop-blur-sm md:py-14"
     >
       <span
         aria-hidden
@@ -87,7 +83,7 @@ const Header: React.FC<Props> = observer(({ chapter }) => {
           {BISMILLAH}
         </p>
       )}
-    </motion.header>
+    </header>
   );
 });
 

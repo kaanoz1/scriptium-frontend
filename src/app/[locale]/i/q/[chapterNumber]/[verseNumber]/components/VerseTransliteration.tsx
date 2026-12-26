@@ -4,7 +4,6 @@ import React from "react";
 import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
-import { motion, AnimatePresence } from "framer-motion";
 import { VerseComplete } from "@/classes/Islam/Quran/Verse/Complete";
 import { languageLabel } from "@/app/[locale]/i/q/logic/groupTranslationsByLanguage";
 
@@ -24,14 +23,9 @@ const VerseTransliteration: React.FC<Props> = observer(({ verse }) => {
     const transliteration = verse.transliterations.find(t => t.language.code === locale) ?? verse.transliterations[0];
 
     return (
-        <AnimatePresence>
+        <>
             {preferences.shouldTransliterationShown && (
-                <motion.footer
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="overflow-hidden"
-                >
+                <footer className="animate-in fade-in overflow-hidden duration-300">
                     <div className="rounded-xl border border-border/40 bg-muted/40 px-4 py-3 text-center">
                         {transliteration ? (
                             <>
@@ -52,9 +46,9 @@ const VerseTransliteration: React.FC<Props> = observer(({ verse }) => {
                             </p>
                         )}
                     </div>
-                </motion.footer>
+                </footer>
             )}
-        </AnimatePresence>
+        </>
     );
 });
 

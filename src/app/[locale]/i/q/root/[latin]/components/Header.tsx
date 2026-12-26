@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useTranslations } from "next-intl";
@@ -22,11 +21,8 @@ const Header: React.FC<Props> = observer(({ root, actions }) => {
   const letters = [...root.text.replace(/\s/g, "")];
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col gap-6 rounded-3xl border border-border/60 bg-card/60 p-6 backdrop-blur-sm md:flex-row md:items-center md:justify-between md:p-8"
+    <header
+      className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col gap-6 rounded-3xl border border-border/60 bg-card/60 p-6 backdrop-blur-sm md:flex-row md:items-center md:justify-between md:p-8"
     >
       <div className="flex items-center gap-6">
         <div className="flex gap-1.5" dir="rtl">
@@ -64,7 +60,7 @@ const Header: React.FC<Props> = observer(({ root, actions }) => {
           {actions}
         </div>
       )}
-    </motion.header>
+    </header>
   );
 });
 

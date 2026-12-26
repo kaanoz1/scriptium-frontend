@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion, Variants } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
@@ -22,7 +21,7 @@ const ChapterCard: React.FC<Props> = observer(({ chapter }) => {
       ?.text ?? "";
 
   return (
-    <motion.div variants={itemVariants} className="h-full">
+    <div className="h-full">
       <LoadingLink
         href={`/${locale}/i/q/${chapter.sequence}`}
         className="group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-border/60 bg-card/70 p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -52,17 +51,8 @@ const ChapterCard: React.FC<Props> = observer(({ chapter }) => {
           {chapter.name}
         </span>
       </LoadingLink>
-    </motion.div>
+    </div>
   );
 });
 
 export default ChapterCard;
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 320, damping: 26 },
-  },
-};

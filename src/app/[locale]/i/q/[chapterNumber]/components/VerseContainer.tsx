@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import {motion, Variants} from "framer-motion";
 import {observer} from "mobx-react-lite";
 import {ChapterWithVerses} from "@/classes/Islam/Quran/Chapter/WithVerses";
 import VerseBox from "@/app/[locale]/i/q/[chapterNumber]/components/VerseBox";
@@ -21,39 +20,16 @@ const VerseContainer: React.FC<Props> = observer(({chapter}) => {
                 <VerseContainerHeader chapter={chapter}/>
             </div>
 
-            <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="flex flex-col gap-3"
+            <div
+                className="animate-in fade-in duration-300 flex flex-col gap-3"
             >
                 {chapter.verses.map((verse) => (
-                    <motion.div
-                        key={verse.sequence}
-                        variants={itemVariants}
-                        className="w-full"
-                    >
-                        <VerseBox chapter={chapter} verse={verse}/>
-                    </motion.div>
+                    <VerseBox key={verse.sequence} chapter={chapter} verse={verse}/>
                 ))}
-            </motion.div>
+            </div>
 
         </section>
     );
 });
 
 export default VerseContainer;
-
-
-const containerVariants: Variants = {
-    hidden: {opacity: 0},
-    visible: {
-        opacity: 1,
-        transition: {delayChildren: 0.05}
-    }
-};
-
-const itemVariants: Variants = {
-    hidden: {opacity: 0, y: 20},
-    visible: {opacity: 1, y: 0, transition: {type: "spring", stiffness: 300, damping: 24}}
-};
