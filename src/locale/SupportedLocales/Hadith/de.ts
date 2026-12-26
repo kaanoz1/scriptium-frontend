@@ -137,6 +137,7 @@ export const deHadith: HadithMessages = {
     JumpTo: "Zu Hadith-Nummer springen",
     Go: "Los",
     NumberNotFound: "Dieses Buch enthält keinen Hadith mit dieser Nummer.",
+    NumberLookupFailed: "Die Nummer konnte nicht geprüft werden. Bitte versuchen Sie es erneut.",
     SearchInBook: "In diesem Buch suchen",
   },
   Hadith: {

@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { TIsnadGraph, TIsnadNode } from "@/dto/Islam/Hadith/ArabicOnly";
 import { rankInfo, TONE_STROKE } from "@/util/Islam/Hadith/Codes";
+import LoadingLink from "@/components/LoadingLink";
 import { Amiri } from "@/fonts/Arabic/Amiri";
 
 const NODE_W = 150;
@@ -59,7 +59,6 @@ function layout(graph: TIsnadGraph): { nodes: Placed[]; width: number; height: n
 }
 
 const IsnadGraph: React.FC<{ graph: TIsnadGraph }> = ({ graph }) => {
-  const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");
   const [hover, setHover] = useState<number | null>(null);
@@ -87,7 +86,7 @@ const IsnadGraph: React.FC<{ graph: TIsnadGraph }> = ({ graph }) => {
           width={width}
           height={height}
           viewBox={`0 0 ${width} ${height}`}
-          role="img"
+          role="group"
           aria-label={t("Isnad.Title")}
           className="mx-auto block"
         >
@@ -119,39 +118,45 @@ const IsnadGraph: React.FC<{ graph: TIsnadGraph }> = ({ graph }) => {
             const info = rankInfo(n.narrator.rankNo);
             const label = n.narrator.nickname || n.narrator.name;
             return (
-              <g
+              <LoadingLink
                 key={n.narrator.id}
-                transform={`translate(${n.x},${n.y})`}
-                className="cursor-pointer"
-                opacity={connected(n.narrator.id) ? 1 : 0.25}
-                onMouseEnter={() => setHover(n.narrator.id)}
-                onMouseLeave={() => setHover(null)}
-                onClick={() => router.push(`/${locale}/i/jt/ao/narrator/${n.narrator.id}`)}
+                href={`/${locale}/i/jt/ao/narrator/${n.narrator.id}`}
+                aria-label={n.narrator.name}
+                className="group/node cursor-pointer outline-none"
+                onFocus={() => setHover(n.narrator.id)}
+                onBlur={() => setHover(null)}
               >
-                <title>{`${n.narrator.name}\n${t(`Ranks.${info.key}`)} · ${t("Isnad.NodeChains", { count: n.chainCount })}`}</title>
-                <rect
-                  width={NODE_W}
-                  height={NODE_H}
-                  rx={12}
-                  className="fill-card"
-                  stroke={TONE_STROKE[info.tone]}
-                  strokeWidth={n.isAuthor ? 2.5 : 1.5}
-                  strokeDasharray={n.isAuthor ? "5 3" : undefined}
-                />
-                <text
-                  x={NODE_W / 2}
-                  y={20}
-                  textAnchor="middle"
-                  direction="rtl"
-                  className={`fill-foreground ${Amiri.className}`}
-                  fontSize={15}
+                <g
+                  transform={`translate(${n.x},${n.y})`}
+                  opacity={connected(n.narrator.id) ? 1 : 0.25}
+                  onMouseEnter={() => setHover(n.narrator.id)}
+                  onMouseLeave={() => setHover(null)}
                 >
-                  {label.length > 18 ? `${label.slice(0, 17)}…` : label}
-                </text>
-                <text x={NODE_W / 2} y={37} textAnchor="middle" className="fill-muted-foreground" fontSize={10}>
-                  {n.chainCount.toLocaleString(locale)} · {t(`Ranks.${info.key}`)}
-                </text>
-              </g>
+                  <title>{`${n.narrator.name}\n${t(`Ranks.${info.key}`)} · ${t("Isnad.NodeChains", { count: n.chainCount })}`}</title>
+                  <rect
+                    width={NODE_W}
+                    height={NODE_H}
+                    rx={12}
+                    className="fill-card group-focus-visible/node:fill-muted"
+                    stroke={TONE_STROKE[info.tone]}
+                    strokeWidth={n.isAuthor ? 2.5 : 1.5}
+                    strokeDasharray={n.isAuthor ? "5 3" : undefined}
+                  />
+                  <text
+                    x={NODE_W / 2}
+                    y={20}
+                    textAnchor="middle"
+                    direction="rtl"
+                    className={`fill-foreground ${Amiri.className}`}
+                    fontSize={15}
+                  >
+                    {label.length > 18 ? `${label.slice(0, 17)}…` : label}
+                  </text>
+                  <text x={NODE_W / 2} y={37} textAnchor="middle" className="fill-muted-foreground" fontSize={10}>
+                    {n.chainCount.toLocaleString(locale)} · {t(`Ranks.${info.key}`)}
+                  </text>
+                </g>
+              </LoadingLink>
             );
           })}
         </svg>

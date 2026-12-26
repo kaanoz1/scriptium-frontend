@@ -4,6 +4,7 @@ import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/group/[id]/client";
 import { intInRange, positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { ensurePage } from "@/app/[locale]/i/h/ao/components/ensurePage";
 import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, errorMetadata, hadithCrumbs, JsonLd, truncate } from "@/lib/seo";
 
@@ -50,6 +51,7 @@ const Page: NextPage<Props> = async ({ params, searchParams }) => {
   const [hadiths, isnad] = await Promise.all([api.groupHadiths(gid!, { page, pageSize: 20, book, grade }), api.groupIsnad(gid!)]);
   const listError = statusView(hadiths.status);
   if (listError) return listError;
+  ensurePage(page, hadiths.data);
 
   return (
     <>

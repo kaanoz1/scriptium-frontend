@@ -13,7 +13,7 @@ const VerseTranslation: React.FC<Props> = observer(({ verse }) => {
   const preferredTranslations =
     usePreferences().quranTranslations.preferredTranslations;
 
-  const t = useTranslations("Pages.Islam.Quran.Chapter.Verse.VerseTranslation");
+  const t = useTranslations("Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseBox");
 
   const translationShown: TranslationComplete[] = [];
 

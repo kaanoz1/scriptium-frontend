@@ -137,6 +137,7 @@ export const enHadith = {
     JumpTo: "Go to hadith number",
     Go: "Go",
     NumberNotFound: "This book has no hadith with that number.",
+    NumberLookupFailed: "The number could not be checked. Please try again.",
     SearchInBook: "Search in this book",
   },
   Hadith: {

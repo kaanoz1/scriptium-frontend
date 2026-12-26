@@ -4,6 +4,7 @@ import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/[bookId]/client";
 import { intInRange, positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { ensurePage } from "@/app/[locale]/i/h/ao/components/ensurePage";
 import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, errorMetadata, hadithCrumbs, JsonLd } from "@/lib/seo";
 
@@ -53,6 +54,7 @@ const Page: NextPage<Props> = async ({ params, searchParams }) => {
   const hadiths = await BackendApi.HadithArabicOnlyController.bookHadiths(id!, { page, pageSize: PAGE_SIZE, grade, type });
   const listError = statusView(hadiths.status);
   if (listError) return listError;
+  ensurePage(page, hadiths.data);
 
   return (
     <>

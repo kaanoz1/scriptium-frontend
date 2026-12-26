@@ -143,7 +143,7 @@ const Main: React.FC<Props> = ({ narrator: n, hadiths, activeBook }) => {
             .map((f) => (
               <div key={f.k} className="flex items-baseline justify-between gap-3 border-b border-dashed border-border/50 pb-1.5">
                 <dt className="text-muted-foreground">{f.k}</dt>
-                <dd dir="rtl" className={cn(Amiri.className, "text-base")}>{f.v}</dd>
+                <dd dir="auto" className={cn(Amiri.className, "text-base")}>{f.v}</dd>
               </div>
             ))}
         </dl>

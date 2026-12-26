@@ -40,6 +40,10 @@ const Main: React.FC<Props> = ({ query, mode, results, categories, category, boo
   const keep: Record<string, string> = {};
   if (book) keep.book = String(book);
   if (category) keep.category = String(category);
+  for (const key of ["grade", "type"]) {
+    const value = searchParams.get(key);
+    if (value) keep[key] = value;
+  }
 
   return (
     <PageShell size="lg">

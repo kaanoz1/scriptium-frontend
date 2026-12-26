@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/narrator/client";
 import { intInRange, positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { ensurePage } from "@/app/[locale]/i/h/ao/components/ensurePage";
 import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, crumbs, jarhTadilCrumbs, JsonLd } from "@/lib/seo";
 
@@ -33,6 +34,7 @@ const Page: NextPage<Props> = async ({ params, searchParams }) => {
   const res = await BackendApi.JarhTadilArabicOnlyController.narrators({ query, rank, bukhari, muslim, page, pageSize: 36 });
   const error = statusView(res.status);
   if (error) return error;
+  ensurePage(page, res.data);
 
   return (
     <>

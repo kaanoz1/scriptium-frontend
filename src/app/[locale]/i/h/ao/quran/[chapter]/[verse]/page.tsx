@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/quran/[chapter]/[verse]/client";
 import { positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { ensurePage } from "@/app/[locale]/i/h/ao/components/ensurePage";
 import { statusView } from "@/util/components/Error/statusView";
 import { buildMetadata, errorMetadata } from "@/lib/seo";
 import { VerseCountIndicator } from "@/util/Islam/Quran/Chapter/VerseCountIndicator";
@@ -38,6 +39,7 @@ const Page: NextPage<Props> = async ({ params, searchParams }) => {
   const res = ref ? await BackendApi.HadithArabicOnlyController.quranVerseHadiths(ref[0], ref[1], page, 20) : null;
   const error = statusView(res?.status ?? 404);
   if (error || !res || !ref) return error;
+  ensurePage(page, res.data);
   return <Client chapter={ref[0]} verse={ref[1]} hadiths={res.data} />;
 };
 

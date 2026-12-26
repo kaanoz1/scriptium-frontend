@@ -124,6 +124,7 @@ export const trHadith: HadithMessages = {
     JumpTo: "Hadis numarasına git",
     Go: "Git",
     NumberNotFound: "Bu eserde bu numarada bir hadis yok.",
+    NumberLookupFailed: "Numara kontrol edilemedi. Lütfen tekrar deneyin.",
     SearchInBook: "Bu eserde ara",
   },
   Hadith: {

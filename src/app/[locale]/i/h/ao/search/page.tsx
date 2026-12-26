@@ -3,12 +3,14 @@ import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/h/ao/search/client";
 import { intInRange, positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { ensurePage } from "@/app/[locale]/i/h/ao/components/ensurePage";
 import { statusView } from "@/util/components/Error/statusView";
 import { buildMetadata } from "@/lib/seo";
 import { THadithSearchMode } from "@/dto/Islam/Hadith/ArabicOnly";
 
 type Props = { params: Promise<{ locale: string }>; searchParams: SearchParams };
 
+const CATEGORY_COUNT = 18;
 const MODES: THadithSearchMode[] = ["Smart", "Exact", "Phrase"];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -30,7 +32,7 @@ const Page: NextPage<Props> = async ({ searchParams }) => {
   const page = positiveInt(sp.page) ?? 1;
   const grade = intInRange(sp.grade, -1, 8);
   const type = intInRange(sp.type, 0, 3);
-  const category = intInRange(sp.category, 1, 99);
+  const category = intInRange(sp.category, 1, CATEGORY_COUNT);
   const book = positiveInt(sp.book);
 
   const [results, books] = await Promise.all([
@@ -42,6 +44,7 @@ const Page: NextPage<Props> = async ({ searchParams }) => {
   if (results) {
     const error = statusView(results.status);
     if (error) return error;
+    ensurePage(page, results.data);
   }
 
   return (

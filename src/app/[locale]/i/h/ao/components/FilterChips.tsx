@@ -19,8 +19,12 @@ const FilterChips: React.FC<Props> = ({ gradeCodes, typeCodes, showTypes = true,
   const searchParams = useSearchParams();
   const t = useTranslations("Pages.Islam.Hadith");
 
-  const current = (key: string) => searchParams.get(key);
-  const href = (key: string, value: number | null) => {
+  const current = (key: "grade" | "type") => {
+    const value = searchParams.get(key);
+    const known = key === "grade" ? GRADE_ORDER : Object.keys(HADITH_TYPES).map(Number);
+    return value !== null && known.includes(Number(value)) ? value : null;
+  };
+  const href = (key: "grade" | "type", value: number | null) => {
     const p = new URLSearchParams(searchParams.toString());
     p.delete("page");
     if (value === null || current(key) === String(value)) p.delete(key);

@@ -4,6 +4,7 @@ import { cache } from "react";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import Client from "@/app/[locale]/i/jt/ao/narrator/[id]/client";
 import { intInRange, positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/components/params";
+import { ensurePage } from "@/app/[locale]/i/h/ao/components/ensurePage";
 import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, crumbs, errorMetadata, jarhTadilCrumbs, JsonLd } from "@/lib/seo";
 
@@ -53,6 +54,7 @@ const Page: NextPage<Props> = async ({ params, searchParams }) => {
   const hadiths = await BackendApi.JarhTadilArabicOnlyController.narratorHadiths(nid!, { page, pageSize: 20, book, grade });
   const listError = statusView(hadiths.status);
   if (listError) return listError;
+  ensurePage(page, hadiths.data);
 
   const n = narrator.data;
   return (

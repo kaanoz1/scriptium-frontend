@@ -94,9 +94,9 @@ const Main: React.FC<Props> = ({ overview }) => {
                     className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/60 px-4 py-3 transition-colors hover:bg-muted"
                   >
                     <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{n(b.hadithCount)}</span>
-                    <span dir="rtl" className="flex min-w-0 flex-col items-end">
-                      <span className={cn(Amiri.className, "truncate text-lg")}>{b.name}</span>
-                      <span className={cn(Amiri.className, "truncate text-sm text-muted-foreground")}>
+                    <span dir="rtl" className="flex min-w-0 flex-col items-start">
+                      <span className={cn(Amiri.className, "max-w-full truncate text-lg")}>{b.name}</span>
+                      <span className={cn(Amiri.className, "max-w-full truncate text-sm text-muted-foreground")}>
                         {b.authorName}
                         {b.authorDeathYear ? ` (ت ${b.authorDeathYear}هـ)` : ""}
                       </span>

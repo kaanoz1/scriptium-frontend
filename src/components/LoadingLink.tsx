@@ -23,7 +23,7 @@ export default function LoadingLink({
     const isNewTab = props.target === "_blank";
 
     if (!isModified && !isNewTab && e.button === 0)
-      startLoading(e.currentTarget.href);
+      startLoading(e.currentTarget.getAttribute("href") ?? "");
 
     onClick?.(e);
   };

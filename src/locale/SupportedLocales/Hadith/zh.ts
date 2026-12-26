@@ -134,6 +134,7 @@ export const zhHadith: HadithMessages = {
     JumpTo: "跳转到圣训编号",
     Go: "前往",
     NumberNotFound: "本书没有这个编号的圣训。",
+    NumberLookupFailed: "无法检查该编号，请重试。",
     SearchInBook: "在本书中搜索",
   },
   Hadith: {

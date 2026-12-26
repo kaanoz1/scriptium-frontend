@@ -18,6 +18,9 @@ import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 
+const toWesternDigits = (text: string) =>
+  text.replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) & 0xf));
+
 type Props = { book: TBookComplete; hadiths: TPaged<THadithListItem> };
 
 const Main: React.FC<Props> = ({ book, hadiths }) => {
@@ -25,19 +28,23 @@ const Main: React.FC<Props> = ({ book, hadiths }) => {
   const router = useLoadingRouter();
   const t = useTranslations("Pages.Islam.Hadith");
   const [jump, setJump] = useState("");
-  const [jumpError, setJumpError] = useState(false);
+  const [jumpError, setJumpError] = useState<"NumberNotFound" | "NumberLookupFailed" | null>(null);
   const n = (v: number) => v.toLocaleString(locale);
 
   const goTo = async (e: React.FormEvent) => {
     e.preventDefault();
     const num = Number.parseInt(jump, 10);
-    if (!Number.isInteger(num) || num < 1) return;
-    const res = await BackendApi.HadithArabicOnlyController.locate(book.id, num);
-    if (!res.ok) {
-      setJumpError(true);
+    if (!Number.isInteger(num)) return;
+    if (num < 1) {
+      setJumpError("NumberNotFound");
       return;
     }
-    setJumpError(false);
+    const res = await BackendApi.HadithArabicOnlyController.locate(book.id, num);
+    if (!res.ok) {
+      setJumpError(res.status === 404 ? "NumberNotFound" : "NumberLookupFailed");
+      return;
+    }
+    setJumpError(null);
     router.push(`/${locale}/i/h/ao/${book.id}/${num}`);
   };
 
@@ -100,7 +107,7 @@ const Main: React.FC<Props> = ({ book, hadiths }) => {
               id="jump"
               inputMode="numeric"
               value={jump}
-              onChange={(e) => setJump(e.target.value.replace(/\D/g, ""))}
+              onChange={(e) => setJump(toWesternDigits(e.target.value).replace(/\D/g, ""))}
               placeholder={`${book.firstNumber}–${book.lastNumber}`}
               className="h-9 min-w-0 flex-1 rounded-lg border border-border/60 bg-background/80 px-3 tabular-nums outline-none focus:border-foreground/30"
             />
@@ -109,7 +116,7 @@ const Main: React.FC<Props> = ({ book, hadiths }) => {
               {t("Book.Go")}
             </Button>
           </div>
-          {jumpError && <p className="text-sm text-destructive">{t("Book.NumberNotFound")}</p>}
+          {jumpError && <p role="alert" className="text-sm text-destructive">{t(`Book.${jumpError}`)}</p>}
         </form>
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium">{t("Book.SearchInBook")}</span>

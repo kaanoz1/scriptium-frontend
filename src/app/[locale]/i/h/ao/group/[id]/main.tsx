@@ -70,7 +70,7 @@ const Main: React.FC<Props> = ({ group, hadiths, isnad, activeBook }) => {
         <Stat label={t("Group.Narrations")} value={n(g.hadithCount)} />
         <Stat label={t("Common.Chains")} value={n(group.chainCount)} />
         <Stat label={t("Common.Books")} value={n(group.books.length)} />
-        <Stat label={t("Group.Companions")} value={n(group.companions.length)} />
+        <Stat label={t("Group.Companions")} value={n(g.companionCount)} />
       </div>
 
       {group.topicPaths.length > 0 && (
