@@ -31,10 +31,8 @@ import LoadingLink from "@/components/LoadingLink";
 import StatisticsCustomSvgIcon from "./StatisticsCustomSvgIcon";
 import ScriptiumText from "@/components/Navbar/ScriptiumText";
 import { Theme, useTheme } from "@/hooks/useTheme";
-import {
-  SUPPORTED_LOCAL_KEYS,
-  SUPPORTED_LOCALES,
-} from "@/locale/SupportedLocales/_index";
+import { LOCALES } from "@/locale/config";
+import { LOCALE_NAMES } from "@/locale/names";
 import { usePathname as useIntlPathname, useRouter } from "@/navigation";
 import { ClientUtils } from "@/util/ClientUtils";
 import { cn } from "@/lib/utils";
@@ -296,8 +294,8 @@ const MobileHamburgerButton = () => {
             <section>
               <SectionTitle>{t("Language")}</SectionTitle>
               <div className="flex flex-wrap gap-1.5">
-                {SUPPORTED_LOCAL_KEYS.map((key) => {
-                  const info = SUPPORTED_LOCALES[key];
+                {LOCALES.map((key) => {
+                  const info = LOCALE_NAMES[key];
                   const selected = key === locale;
                   return (
                     <button

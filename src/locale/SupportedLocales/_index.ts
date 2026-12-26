@@ -3,6 +3,7 @@ import enTranslation from "@/locale/SupportedLocales/en";
 import deTranslations from "@/locale/SupportedLocales/de";
 import zhTranslations from "@/locale/SupportedLocales/zh";
 import { LOCALES } from "@/locale/config";
+import { LOCALE_NAMES } from "@/locale/names";
 import { SystemLanguage } from "@/locale/SystemLanguage";
 
 export type TLocaleInformation = {
@@ -14,26 +15,22 @@ export type TLocaleInformation = {
 
 export const SUPPORTED_LOCALES = {
   en: {
-    nameEnglish: "English",
-    nameOwn: "English",
+    ...LOCALE_NAMES.en,
     code: "en",
     translations: enTranslation,
   },
   tr: {
-    nameEnglish: "Turkish",
-    nameOwn: "Türkçe",
+    ...LOCALE_NAMES.tr,
     code: "tr",
     translations: trTranslations,
   },
   de: {
-    nameEnglish: "German",
-    nameOwn: "Deutsch",
+    ...LOCALE_NAMES.de,
     code: "de",
     translations: deTranslations,
   },
   zh: {
-    nameEnglish: "Chinese",
-    nameOwn: "中文",
+    ...LOCALE_NAMES.zh,
     code: "zh",
     translations: zhTranslations,
   },

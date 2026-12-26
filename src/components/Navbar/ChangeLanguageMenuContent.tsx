@@ -1,4 +1,5 @@
-import {SUPPORTED_LOCAL_KEYS, SUPPORTED_LOCALES} from "@/locale/SupportedLocales/_index";
+import {LOCALES} from "@/locale/config";
+import {LOCALE_NAMES} from "@/locale/names";
 import {FiCheck} from "react-icons/fi";
 import {Sparkles} from "lucide-react";
 import {useTranslations} from "next-intl";
@@ -31,8 +32,8 @@ const ChangeLanguageMenuContent = () => {
         </div>
 
         <ul className="flex flex-col gap-1">
-            {SUPPORTED_LOCAL_KEYS.map((localeKey) => {
-                const localeInfo = SUPPORTED_LOCALES[localeKey];
+            {LOCALES.map((localeKey) => {
+                const localeInfo = LOCALE_NAMES[localeKey];
                 const isSelected = locale === localeKey;
 
                 return (
