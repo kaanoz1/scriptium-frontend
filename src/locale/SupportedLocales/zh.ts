@@ -324,11 +324,13 @@ export const zh: SystemLanguage = {
                     ShowTranslationDescription: "显示所选译本。",
                     ShowTransliteration: "显示音译",
                     ShowTransliterationDescription: "以拉丁字母显示阿拉伯文的读音。",
+                    EnglishTransliterationFallback: "以英文音译代替",
+                    EnglishTransliterationFallbackDescription: "没有您所用语言的音译时，显示英文音译。",
                   },
                 },
               },
               VerseBox: {
-                NoTransliterationAvailable: "这节经文暂无音译。",
+                NoTransliterationAvailable: "未找到中文音译。",
                 TransliterationLanguage: "{language}音译",
                 VerseBoxTranslation: {
                   NoProvidedTranslation: "所选来源没有这节经文的译文。",
@@ -343,7 +345,7 @@ export const zh: SystemLanguage = {
                 Description: "比较这节经文的不同译本。",
               },
               VerseTransliterations: {
-                NoTransliterationAvailable: "这节经文暂无音译。",
+                NoTransliterationAvailable: "未找到中文音译。",
                 TransliterationLanguage: "{language}音译",
               },
               VerseWordTable: {

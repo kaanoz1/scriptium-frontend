@@ -25,6 +25,7 @@ import {
   QuranTextVariations,
 } from "@/configuration/UserPreferences/Islam/Quran/QuranTextVariationPreferences";
 import { ARABIC_FONT_INSTANCES } from "@/fonts/Arabic/_index";
+import { DEFAULT_LOCALE } from "@/locale/config";
 import LoadingLink from "@/components/LoadingLink";
 import { cn } from "@/lib/utils";
 
@@ -318,6 +319,14 @@ const QuranConfigurationButton: React.FC = observer(() => {
                     checked={viewSettings.shouldTransliterationShown}
                     onToggle={() => viewSettings.toggleTransliterationShown()}
                   />
+                  {locale !== DEFAULT_LOCALE && (
+                    <ToggleRow
+                      label={t("EnglishTransliterationFallback")}
+                      description={t("EnglishTransliterationFallbackDescription")}
+                      checked={viewSettings.shouldEnglishTransliterationFallback}
+                      onToggle={() => viewSettings.toggleEnglishTransliterationFallback()}
+                    />
+                  )}
                 </div>
               </section>
             </div>

@@ -337,11 +337,14 @@ export const de: SystemLanguage = {
                     ShowTransliteration: "Transliteration anzeigen",
                     ShowTransliterationDescription:
                       "Die Aussprache des arabischen Textes in lateinischer Schrift anzeigen.",
+                    EnglishTransliterationFallback: "Englische Transliteration als Ersatz",
+                    EnglishTransliterationFallbackDescription:
+                      "Zeigt die englische Transliteration, wenn es in Ihrer Sprache keine gibt.",
                   },
                 },
               },
               VerseBox: {
-                NoTransliterationAvailable: "Für diesen Vers gibt es keine Transliteration.",
+                NoTransliterationAvailable: "Keine deutsche Transliteration gefunden.",
                 TransliterationLanguage: "Transliteration ({language})",
                 VerseBoxTranslation: {
                   NoProvidedTranslation: "Für die gewählte Quelle gibt es keine Übersetzung.",
@@ -356,7 +359,7 @@ export const de: SystemLanguage = {
                 Description: "Verschiedene Übersetzungen dieses Verses vergleichen.",
               },
               VerseTransliterations: {
-                NoTransliterationAvailable: "Für diesen Vers gibt es keine Transliteration.",
+                NoTransliterationAvailable: "Keine deutsche Transliteration gefunden.",
                 TransliterationLanguage: "Transliteration ({language})",
               },
               VerseWordTable: {

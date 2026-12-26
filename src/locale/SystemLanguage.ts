@@ -300,6 +300,8 @@ export type SystemLanguage = {
                     ShowTranslationDescription: string;
                     ShowTransliteration: string;
                     ShowTransliterationDescription: string;
+                    EnglishTransliterationFallback: string;
+                    EnglishTransliterationFallbackDescription: string;
                   };
                 };
               };

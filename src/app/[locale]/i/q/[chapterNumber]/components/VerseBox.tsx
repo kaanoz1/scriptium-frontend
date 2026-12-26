@@ -14,6 +14,7 @@ import { ChapterComplete } from "@/classes/Islam/Quran/Chapter/Complete";
 import { ClientUtils } from "@/util/ClientUtils";
 import LoadingLink from "@/components/LoadingLink";
 import { SITE_URL } from "@/configuration";
+import { pickTransliteration } from "@/util/Islam/Quran/Verse/pickTransliteration";
 import { languageLabel } from "@/app/[locale]/i/q/logic/groupTranslationsByLanguage";
 
 type Props = {
@@ -31,9 +32,11 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
 
   const verseNumber = verse.sequence;
   const chapterNumber = chapter.sequence;
-  const transliteration =
-    verse.transliterations.find((t) => t.language.code === locale) ??
-    verse.transliterations[0];
+  const transliteration = pickTransliteration(
+    verse,
+    locale,
+    preferences.shouldEnglishTransliterationFallback,
+  );
 
   const t = useTranslations(
     "Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseBox",

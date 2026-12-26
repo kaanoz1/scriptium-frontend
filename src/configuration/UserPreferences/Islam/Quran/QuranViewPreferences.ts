@@ -10,6 +10,7 @@ export class QuranViewPreferences implements PreferenceStore {
   private _fontSize = 32;
   private _shouldTranslationShown = true;
   private _shouldTransliterationShown = true;
+  private _shouldEnglishTransliterationFallback = false;
   private _shouldVerseTextShown = true;
 
   public constructor() {
@@ -24,6 +25,9 @@ export class QuranViewPreferences implements PreferenceStore {
       this._shouldTranslationShown = values._shouldTranslationShown;
     if (typeof values._shouldTransliterationShown === "boolean")
       this._shouldTransliterationShown = values._shouldTransliterationShown;
+    if (typeof values._shouldEnglishTransliterationFallback === "boolean")
+      this._shouldEnglishTransliterationFallback =
+        values._shouldEnglishTransliterationFallback;
     if (typeof values._shouldVerseTextShown === "boolean")
       this._shouldVerseTextShown = values._shouldVerseTextShown;
   }
@@ -33,6 +37,8 @@ export class QuranViewPreferences implements PreferenceStore {
       _fontSize: this._fontSize,
       _shouldTranslationShown: this._shouldTranslationShown,
       _shouldTransliterationShown: this._shouldTransliterationShown,
+      _shouldEnglishTransliterationFallback:
+        this._shouldEnglishTransliterationFallback,
       _shouldVerseTextShown: this._shouldVerseTextShown,
     };
   }
@@ -51,6 +57,15 @@ export class QuranViewPreferences implements PreferenceStore {
 
   public toggleTransliterationShown(): void {
     this._shouldTransliterationShown = !this._shouldTransliterationShown;
+  }
+
+  public get shouldEnglishTransliterationFallback(): boolean {
+    return this._shouldEnglishTransliterationFallback;
+  }
+
+  public toggleEnglishTransliterationFallback(): void {
+    this._shouldEnglishTransliterationFallback =
+      !this._shouldEnglishTransliterationFallback;
   }
 
   public get shouldVerseTextShown(): boolean {

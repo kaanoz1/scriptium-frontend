@@ -347,12 +347,14 @@ export const en: SystemLanguage = {
                     ShowTransliteration: "Show Transliteration",
                     ShowTransliterationDescription:
                       "Display Latin pronunciation of the Arabic text.",
+                    EnglishTransliterationFallback: "Fall Back to English Transliteration",
+                    EnglishTransliterationFallbackDescription:
+                      "Show the English transliteration when there is none in your language.",
                   },
                 },
               },
               VerseBox: {
-                NoTransliterationAvailable:
-                  "No transliteration available for this verse.",
+                NoTransliterationAvailable: "No English transliteration was found.",
                 TransliterationLanguage: "{language} transliteration",
                 VerseBoxTranslation: {
                   NoProvidedTranslation:
@@ -368,8 +370,7 @@ export const en: SystemLanguage = {
                 Description: "Compare different translations for this verse.",
               },
               VerseTransliterations: {
-                NoTransliterationAvailable:
-                  "No transliteration available for this verse.",
+                NoTransliterationAvailable: "No English transliteration was found.",
                 TransliterationLanguage: "{language} transliteration",
               },
               VerseWordTable: {

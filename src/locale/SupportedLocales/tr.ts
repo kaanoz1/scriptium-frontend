@@ -348,12 +348,14 @@ export const tr: SystemLanguage = {
                     ShowTransliteration: "Transliterasyonu Göster",
                     ShowTransliterationDescription:
                       "Arapça metnin Latin harfleriyle okunuşunu görüntüler.",
+                    EnglishTransliterationFallback: "İngilizce Transliterasyonu Kullan",
+                    EnglishTransliterationFallbackDescription:
+                      "Dilinizde transliterasyon yoksa İngilizcesini gösterir.",
                   },
                 },
               },
               VerseBox: {
-                NoTransliterationAvailable:
-                  "Bu ayet için okunuş bilgisi mevcut değil.",
+                NoTransliterationAvailable: "Türkçe transliterasyon bulunamadı.",
                 TransliterationLanguage: "{language} transliterasyon",
                 VerseBoxTranslation: {
                   NoProvidedTranslation: "Seçili kaynak için meal bulunamadı.",
@@ -368,8 +370,7 @@ export const tr: SystemLanguage = {
                 Description: "Bu ayet için farklı mealleri karşılaştırın.",
               },
               VerseTransliterations: {
-                NoTransliterationAvailable:
-                  "Bu ayet için okunuş bilgisi mevcut değil.",
+                NoTransliterationAvailable: "Türkçe transliterasyon bulunamadı.",
                 TransliterationLanguage: "{language} transliterasyon",
               },
               VerseWordTable: {

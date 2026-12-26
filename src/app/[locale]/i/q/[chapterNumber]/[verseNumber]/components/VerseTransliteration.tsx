@@ -5,6 +5,7 @@ import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import { VerseComplete } from "@/classes/Islam/Quran/Verse/Complete";
+import { pickTransliteration } from "@/util/Islam/Quran/Verse/pickTransliteration";
 import { languageLabel } from "@/app/[locale]/i/q/logic/groupTranslationsByLanguage";
 
 type Props = {
@@ -20,7 +21,11 @@ const VerseTransliteration: React.FC<Props> = observer(({ verse }) => {
     const preferences = usePreferences().quranView;
     const t = useTranslations("Pages.Islam.Quran.Chapter.Verse.Components.VerseTransliterations");
 
-    const transliteration = verse.transliterations.find(t => t.language.code === locale) ?? verse.transliterations[0];
+    const transliteration = pickTransliteration(
+        verse,
+        locale,
+        preferences.shouldEnglishTransliterationFallback,
+    );
 
     return (
         <>
