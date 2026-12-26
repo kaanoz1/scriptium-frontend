@@ -8,8 +8,6 @@ import { THadithListItem } from "@/dto/Islam/Hadith/ArabicOnly";
 import { GradeBadge, TypeBadge } from "@/app/[locale]/i/h/ao/components/Badges";
 import HighlightedText from "@/app/[locale]/i/h/ao/components/HighlightedText";
 import ReadingText from "@/app/[locale]/i/h/ao/components/ReadingText";
-import { Amiri } from "@/fonts/Arabic/Amiri";
-import { cn } from "@/lib/utils";
 
 type Props = {
   item: THadithListItem;
@@ -32,7 +30,7 @@ const HadithListRow: React.FC<Props> = ({ item, hideBook }) => {
             #{item.number.toLocaleString(locale)}
           </span>
           {!hideBook && (
-            <span dir="rtl" className={cn(Amiri.className, "truncate text-base")}>
+            <span dir="rtl" className="font-arabic truncate text-base">
               {item.book.name}
             </span>
           )}

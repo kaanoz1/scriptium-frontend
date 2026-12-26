@@ -87,7 +87,7 @@ const HeroSection = () => {
                 className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 py-1 pl-3 pr-2 text-sm backdrop-blur transition-all hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-sm"
               >
                 <span>{link.label}</span>
-                <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                <span className="rounded-full bg-muted font-arabic px-1.5 py-0.5 text-[10px] text-muted-foreground">
                   {link.ref}
                 </span>
                 <LuArrowUpRight

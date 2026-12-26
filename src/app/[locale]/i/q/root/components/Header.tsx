@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import PageHeader from "@/components/Page/PageHeader";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 
 type Props = {
   count: number;
@@ -17,7 +16,7 @@ const Header: React.FC<Props> = ({ count }) => {
       eyebrow={it("this")}
       title={t("Header")}
       native="الجذور"
-      nativeClassName={Amiri.className}
+      nativeClassName="font-arabic"
       description={t("Description") || undefined}
       actions={
         <span className="rounded-2xl border border-border/60 bg-background/70 px-4 py-3 text-sm text-muted-foreground backdrop-blur">

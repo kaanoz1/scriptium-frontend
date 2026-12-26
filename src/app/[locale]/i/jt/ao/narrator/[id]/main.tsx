@@ -17,7 +17,6 @@ import NarratorLink from "@/app/[locale]/i/h/ao/components/NarratorLink";
 import { RankBadge } from "@/app/[locale]/i/h/ao/components/Badges";
 import SettingsButton from "@/app/[locale]/i/h/ao/components/SettingsButton";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 import { hijri } from "@/util/Islam/Hadith/Codes";
 import { useRequestFailureToast } from "@/util/components/Error/useRequestFailureToast";
@@ -107,7 +106,7 @@ const Main: React.FC<Props> = ({ narrator: n, hadiths, activeBook }) => {
       <JarhTadilBreadcrumbs
         items={[
           { label: t("Common.Narrators"), href: `/${locale}/i/jt/ao/narrator` },
-          { label: <span dir="rtl" className={Amiri.className}>{n.nickname || n.name}</span> },
+          { label: <span dir="rtl" className="font-arabic">{n.nickname || n.name}</span> },
         ]}
       />
 
@@ -116,8 +115,8 @@ const Main: React.FC<Props> = ({ narrator: n, hadiths, activeBook }) => {
           <SettingsButton showToggles={false} />
           <div dir="rtl" className="flex flex-col items-start gap-2">
             <RankBadge rankNo={n.rankNo} rank={n.rank} size="md" />
-            <h1 className={cn(Amiri.className, "text-4xl leading-tight md:text-5xl")}>{n.nickname || n.name}</h1>
-            <p className={cn(Amiri.className, "text-xl text-muted-foreground")}>{n.name}</p>
+            <h1 className="font-arabic text-4xl leading-tight md:text-5xl">{n.nickname || n.name}</h1>
+            <p className="font-arabic text-xl text-muted-foreground">{n.name}</p>
           </div>
         </div>
         {n.isStub && <p className="text-sm text-amber-600 dark:text-amber-400">{t("Narrator.StubNote")}</p>}
@@ -143,7 +142,7 @@ const Main: React.FC<Props> = ({ narrator: n, hadiths, activeBook }) => {
             .map((f) => (
               <div key={f.k} className="flex items-baseline justify-between gap-3 border-b border-dashed border-border/50 pb-1.5">
                 <dt className="text-muted-foreground">{f.k}</dt>
-                <dd dir="auto" className={cn(Amiri.className, "text-base")}>{f.v}</dd>
+                <dd dir="auto" className="font-arabic text-base">{f.v}</dd>
               </div>
             ))}
         </dl>
@@ -161,10 +160,10 @@ const Main: React.FC<Props> = ({ narrator: n, hadiths, activeBook }) => {
           <ul className="flex flex-col divide-y divide-border/50 rounded-2xl border border-border/60 bg-card/60">
             {n.statements.map((s) => (
               <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-3 px-4 py-3">
-                <span dir="rtl" className={cn(Amiri.className, "text-lg")}>{s.text}</span>
+                <span dir="rtl" className="font-arabic text-lg">{s.text}</span>
                 <LoadingLink href={`/${locale}/i/jt/ao/scholar/${s.scholar.id}`} className="flex items-baseline gap-2 text-sm hover:underline">
                   <span className="text-xs tabular-nums text-muted-foreground">{hijri(s.scholar.deathYear, AH)}</span>
-                  <span dir="rtl" className={cn(Amiri.className, "text-base text-muted-foreground")}>{s.scholar.knownAs}</span>
+                  <span dir="rtl" className="font-arabic text-base text-muted-foreground">{s.scholar.knownAs}</span>
                 </LoadingLink>
               </li>
             ))}
@@ -205,7 +204,7 @@ const Main: React.FC<Props> = ({ narrator: n, hadiths, activeBook }) => {
                   activeBook === b.book.id ? "border-foreground/30 bg-foreground text-background" : "border-border/60 hover:bg-muted",
                 )}
               >
-                <span className={Amiri.className}>{b.book.name}</span>
+                <span className="font-arabic">{b.book.name}</span>
                 <span className="text-[11px] tabular-nums opacity-70">{b.count.toLocaleString(locale)}</span>
               </LoadingLink>
             ))}

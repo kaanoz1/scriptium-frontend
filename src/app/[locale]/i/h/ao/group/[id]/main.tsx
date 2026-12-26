@@ -17,7 +17,6 @@ import SettingsButton from "@/app/[locale]/i/h/ao/components/SettingsButton";
 import ReadingText from "@/app/[locale]/i/h/ao/components/ReadingText";
 import SourceNote from "@/app/[locale]/i/h/ao/components/SourceNote";
 import { GradeBadge } from "@/app/[locale]/i/h/ao/components/Badges";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -81,7 +80,7 @@ const Main: React.FC<Props> = ({ group, hadiths, isnad, activeBook }) => {
                 {path.map((tp, j) => (
                   <React.Fragment key={tp.id}>
                     {j > 0 && <span className="text-muted-foreground/50">‹</span>}
-                    <LoadingLink href={`${base}/topic/${tp.id}`} className={cn(Amiri.className, "max-w-[18rem] truncate rounded-md px-1.5 py-0.5 text-base hover:bg-muted")} title={tp.name}>
+                    <LoadingLink href={`${base}/topic/${tp.id}`} className="font-arabic max-w-[18rem] truncate rounded-md px-1.5 py-0.5 text-base hover:bg-muted" title={tp.name}>
                       {tp.name}
                     </LoadingLink>
                   </React.Fragment>
@@ -127,7 +126,7 @@ const Main: React.FC<Props> = ({ group, hadiths, isnad, activeBook }) => {
                 activeBook === b.book.id ? "border-foreground/30 bg-foreground text-background" : "border-border/60 hover:bg-muted",
               )}
             >
-              <span className={Amiri.className}>{b.book.name}</span>
+              <span className="font-arabic">{b.book.name}</span>
               <span className="text-[11px] tabular-nums opacity-70">{n(b.count)}</span>
             </LoadingLink>
           ))}

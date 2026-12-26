@@ -12,7 +12,6 @@ import HeroSection from "./components/HeroSection";
 import HeroBackground from "./components/HeroBackground";
 import ScriptureCard from "./components/ScriptureCard";
 import { BuddhismIcon } from "./components/BuddhismIcon";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { instrumentSerif } from "@/fonts";
 import { devanagariSerif, greekSerif, hebrewSerif } from "@/fonts/Watermark";
 import { cn } from "@/lib/utils";
@@ -61,7 +60,7 @@ const Client: React.FC = () => {
               description={t("IslamCard.Description")}
               icon={<FaStarAndCrescent size={22} />}
               watermark="الإسلام"
-              watermarkClassName={Amiri.className}
+              watermarkClassName="font-arabic"
               accent="16 185 129"
               href={`/${locale}/i`}
               ctaLabel={t("Explore")}

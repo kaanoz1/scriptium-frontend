@@ -4,7 +4,6 @@ import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import LoadingLink from "@/components/LoadingLink";
 import { TNarratorPlain } from "@/dto/Islam/Hadith/ArabicOnly";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 import { hijri, rankInfo, TONE_BADGE } from "@/util/Islam/Hadith/Codes";
 
@@ -30,7 +29,7 @@ const NarratorLink: React.FC<Props> = ({ narrator, count, className }) => {
       )}
       title={narrator.name}
     >
-      <span dir="rtl" className={cn(Amiri.className, "truncate text-base text-foreground")}>
+      <span dir="rtl" className="font-arabic truncate text-base text-foreground">
         {narrator.nickname || narrator.name}
       </span>
       {died && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{died}</span>}

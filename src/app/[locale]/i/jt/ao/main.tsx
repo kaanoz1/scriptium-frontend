@@ -12,8 +12,6 @@ import Section, { Stat } from "@/app/[locale]/i/h/ao/components/Section";
 import Distribution from "@/app/[locale]/i/h/ao/components/Distribution";
 import NarratorLink from "@/app/[locale]/i/h/ao/components/NarratorLink";
 import SourceNote from "@/app/[locale]/i/h/ao/components/SourceNote";
-import { Amiri } from "@/fonts/Arabic/Amiri";
-import { cn } from "@/lib/utils";
 
 type Props = { overview: TJarhTadilOverview };
 
@@ -38,7 +36,7 @@ const Main: React.FC<Props> = ({ overview }) => {
         eyebrow={t("Corpus.Eyebrow")}
         title={t("Corpus.Title")}
         native="الجرح والتعديل"
-        nativeClassName={Amiri.className}
+        nativeClassName="font-arabic"
         description={t("Corpus.Description")}
       />
 
@@ -103,9 +101,9 @@ const Main: React.FC<Props> = ({ overview }) => {
             >
               <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{n(s.statementCount)}</span>
               <span dir="rtl" className="flex min-w-0 flex-col items-end">
-                <span className={cn(Amiri.className, "truncate text-lg")}>{s.knownAs}</span>
+                <span className="font-arabic truncate text-lg">{s.knownAs}</span>
                 {s.deathYear > 0 && (
-                  <span className={cn(Amiri.className, "text-sm text-muted-foreground")}>{`ت ${s.deathYear}هـ`}</span>
+                  <span className="font-arabic text-sm text-muted-foreground">{`ت ${s.deathYear}هـ`}</span>
                 )}
               </span>
             </LoadingLink>

@@ -4,7 +4,6 @@ import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Languages, UserCheck } from "lucide-react";
 import TraditionIndex, { TraditionSection } from "@/app/[locale]/components/TraditionIndex";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 
 const SECTIONS: TraditionSection[] = [
   {
@@ -26,8 +25,8 @@ const Client: React.FC = () => {
       namespace="Pages.Islam.JarhTadil.Index"
       basePath="i/jt"
       native="الجرح والتعديل"
-      nativeClassName={Amiri.className}
-      watermarkClassName={Amiri.className}
+      nativeClassName="font-arabic"
+      watermarkClassName="font-arabic"
       sections={SECTIONS}
     />
   );

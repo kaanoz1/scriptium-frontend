@@ -8,5 +8,5 @@ const amiri = Amiri_Font({weight: ['400', '700'], subsets: ['arabic']});
 
 export const Amiri =   new ArabicFont(
     "Amiri",
-    amiri.className,
+    amiri,
 );

@@ -6,5 +6,5 @@ const readex = Readex_Pro({ subsets: ['arabic'], preload: false });
 
 export const ReadexPro = new ArabicFont(
     "Readex Pro",
-    readex.className,
+    readex,
 );

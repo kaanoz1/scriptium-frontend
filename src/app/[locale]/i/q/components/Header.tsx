@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import PageHeader from "@/components/Page/PageHeader";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 
 const Header = () => {
   const t = useTranslations("Pages.Islam.Quran.Components.Header");
@@ -13,7 +12,7 @@ const Header = () => {
       eyebrow={it("this")}
       title={t("Header")}
       native="القرآن الكريم"
-      nativeClassName={Amiri.className}
+      nativeClassName="font-arabic"
       description={t("Description")}
     />
   );

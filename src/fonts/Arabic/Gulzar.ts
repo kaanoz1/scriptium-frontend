@@ -6,5 +6,5 @@ const gulzar = Gulzar_Font({ weight: '400', subsets: ['arabic'], preload: false 
 
 export const Gulzar = new ArabicFont(
     "Gulzar",
-    gulzar.className,
+    gulzar,
 );

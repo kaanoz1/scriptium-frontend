@@ -14,8 +14,6 @@ import Section, { Stat } from "@/app/[locale]/i/h/ao/components/Section";
 import Distribution from "@/app/[locale]/i/h/ao/components/Distribution";
 import NarratorLink from "@/app/[locale]/i/h/ao/components/NarratorLink";
 import SourceNote from "@/app/[locale]/i/h/ao/components/SourceNote";
-import { Amiri } from "@/fonts/Arabic/Amiri";
-import { cn } from "@/lib/utils";
 
 type Props = { overview: TCorpusOverview };
 
@@ -42,7 +40,7 @@ const Main: React.FC<Props> = ({ overview }) => {
         eyebrow={t("Corpus.Eyebrow")}
         title={t("Corpus.Title")}
         native="موسوعة الحديث الشريف"
-        nativeClassName={Amiri.className}
+        nativeClassName="font-arabic"
         description={t("Corpus.Description")}
         actions={<SettingsButton showToggles={false} />}
       />
@@ -82,7 +80,7 @@ const Main: React.FC<Props> = ({ overview }) => {
         <div className="flex flex-col gap-8">
           {overview.categories.map((cat) => (
             <div key={cat.id} className="flex flex-col gap-3">
-              <h3 dir="rtl" className={cn(Amiri.className, "flex items-center justify-end gap-3 text-2xl")}>
+              <h3 dir="rtl" className="font-arabic flex items-center justify-end gap-3 text-2xl">
                 <span className="text-sm font-sans text-muted-foreground">{t("Corpus.BookCount", { count: cat.books.length })}</span>
                 {cat.name}
               </h3>
@@ -95,8 +93,8 @@ const Main: React.FC<Props> = ({ overview }) => {
                   >
                     <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{n(b.hadithCount)}</span>
                     <span dir="rtl" className="flex min-w-0 flex-col items-start">
-                      <span className={cn(Amiri.className, "max-w-full truncate text-lg")}>{b.name}</span>
-                      <span className={cn(Amiri.className, "max-w-full truncate text-sm text-muted-foreground")}>
+                      <span className="font-arabic max-w-full truncate text-lg">{b.name}</span>
+                      <span className="font-arabic max-w-full truncate text-sm text-muted-foreground">
                         {b.authorName}
                         {b.authorDeathYear ? ` (ت ${b.authorDeathYear}هـ)` : ""}
                       </span>
@@ -140,7 +138,7 @@ const Main: React.FC<Props> = ({ overview }) => {
               className="flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-background/60 px-4 py-3 transition-colors hover:bg-muted"
             >
               <span className="text-xs tabular-nums text-muted-foreground">{n(tp.descendantCount)}</span>
-              <span dir="rtl" className={cn(Amiri.className, "text-lg")}>{tp.name}</span>
+              <span dir="rtl" className="font-arabic text-lg">{tp.name}</span>
             </LoadingLink>
           ))}
         </div>

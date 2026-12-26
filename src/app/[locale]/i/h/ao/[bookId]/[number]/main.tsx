@@ -19,8 +19,6 @@ import CopyLinkButton from "@/app/[locale]/i/h/ao/components/CopyLinkButton";
 import SourceNote from "@/app/[locale]/i/h/ao/components/SourceNote";
 import { GradeBadge, TypeBadge } from "@/app/[locale]/i/h/ao/components/Badges";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
-import { Amiri } from "@/fonts/Arabic/Amiri";
-import { cn } from "@/lib/utils";
 
 const CHAIN_PREVIEW = 3;
 
@@ -57,7 +55,7 @@ const Main: React.FC<{ hadith: HadithComplete }> = ({ hadith }) => {
       <div className="sticky top-[calc(var(--navbar-offset,5rem)+0.5rem)] z-20 flex flex-col gap-2 rounded-2xl border border-border/60 bg-background/80 p-1.5 shadow-lg shadow-black/[0.03] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
         <HadithBreadcrumbs
           items={[
-            { label: <span dir="rtl" className={Amiri.className}>{h.book.name}</span>, href: `${base}/${h.book.id}` },
+            { label: <span dir="rtl" className="font-arabic">{h.book.name}</span>, href: `${base}/${h.book.id}` },
             { label: h.number.toLocaleString(locale) },
           ]}
         />
@@ -82,7 +80,7 @@ const Main: React.FC<{ hadith: HadithComplete }> = ({ hadith }) => {
           </div>
           <h1 dir="rtl" lang="ar">
             <LoadingLink href={`${base}/${h.book.id}`} className="flex items-baseline gap-3 hover:underline">
-              <span className={cn(Amiri.className, "text-2xl md:text-3xl")}>{h.book.name}</span>
+              <span className="font-arabic text-2xl md:text-3xl">{h.book.name}</span>
               <span className="rounded-full border border-border/60 bg-background/60 px-3 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
                 {h.number}
               </span>
@@ -161,7 +159,7 @@ const Main: React.FC<{ hadith: HadithComplete }> = ({ hadith }) => {
                   {path.map((tp, j) => (
                     <React.Fragment key={tp.id}>
                       {j > 0 && <span className="text-muted-foreground/50">‹</span>}
-                      <LoadingLink href={`${base}/topic/${tp.id}`} className={cn(Amiri.className, "max-w-[18rem] truncate rounded-md px-1.5 py-0.5 text-base hover:bg-muted")} title={tp.name}>
+                      <LoadingLink href={`${base}/topic/${tp.id}`} className="font-arabic max-w-[18rem] truncate rounded-md px-1.5 py-0.5 text-base hover:bg-muted" title={tp.name}>
                         {tp.name}
                       </LoadingLink>
                     </React.Fragment>

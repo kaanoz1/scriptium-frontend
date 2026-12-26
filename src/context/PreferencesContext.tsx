@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
-import { enableStaticRendering } from "mobx-react-lite";
+import { enableStaticRendering, observer } from "mobx-react-lite";
 import { useLocale } from "next-intl";
 import { UserPreferences } from "@/configuration/UserPreferences/UserPreferences";
 import { PreferencesSnapshot } from "@/configuration/UserPreferences/PreferencesSnapshot";
@@ -31,10 +31,20 @@ export function PreferencesProvider({ snapshot, translations, children }: Props)
 
   return (
     <PreferencesContext.Provider value={preferences}>
+      <ArabicFontVariable />
       {children}
     </PreferencesContext.Provider>
   );
 }
+
+const ArabicFontVariable = observer(() => (
+  <style
+    dangerouslySetInnerHTML={{
+      __html: `:root{--arabic-font:${usePreferences().arabicFont.font.family}}`,
+    }}
+  />
+));
+ArabicFontVariable.displayName = "ArabicFontVariable";
 
 export function usePreferences(): UserPreferences {
   const preferences = useContext(PreferencesContext);

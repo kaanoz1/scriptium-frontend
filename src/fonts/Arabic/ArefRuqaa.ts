@@ -6,5 +6,5 @@ const aref = Aref_Ruqaa({ weight: ['400', '700'], subsets: ['arabic'], preload: 
 
 export const ArefRuqaa = new ArabicFont(
     "Aref Ruqaa",
-    aref.className,
+    aref,
 );

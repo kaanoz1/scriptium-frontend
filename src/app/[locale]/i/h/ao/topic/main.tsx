@@ -8,9 +8,8 @@ import PageShell from "@/components/Page/PageShell";
 import PageHeader from "@/components/Page/PageHeader";
 import LoadingLink from "@/components/LoadingLink";
 import HadithBreadcrumbs from "@/app/[locale]/i/h/ao/components/Breadcrumbs";
+import ReadingText from "@/app/[locale]/i/h/ao/components/ReadingText";
 import { GradeBadge } from "@/app/[locale]/i/h/ao/components/Badges";
-import { Amiri } from "@/fonts/Arabic/Amiri";
-import { cn } from "@/lib/utils";
 
 const TopicView: React.FC<{ topic: TTopicComplete }> = ({ topic }) => {
   const locale = useLocale();
@@ -23,8 +22,8 @@ const TopicView: React.FC<{ topic: TTopicComplete }> = ({ topic }) => {
       <HadithBreadcrumbs
         items={[
           { label: t("Common.Topics"), href: isRoot ? undefined : `${base}/topic` },
-          ...topic.path.map((p) => ({ label: <span dir="rtl" className={Amiri.className}>{p.name}</span>, href: `${base}/topic/${p.id}` })),
-          ...(topic.topic ? [{ label: <span dir="rtl" className={Amiri.className}>{topic.topic.name}</span> }] : []),
+          ...topic.path.map((p) => ({ label: <span dir="rtl" className="font-arabic">{p.name}</span>, href: `${base}/topic/${p.id}` })),
+          ...(topic.topic ? [{ label: <span dir="rtl" className="font-arabic">{topic.topic.name}</span> }] : []),
         ]}
       />
 
@@ -33,7 +32,7 @@ const TopicView: React.FC<{ topic: TTopicComplete }> = ({ topic }) => {
           eyebrow={t("Topics.Eyebrow")}
           title={t("Topics.Title")}
           native="موضوعات الحديث"
-          nativeClassName={Amiri.className}
+          nativeClassName="font-arabic"
           description={t("Topics.Description")}
         />
       ) : (
@@ -43,14 +42,14 @@ const TopicView: React.FC<{ topic: TTopicComplete }> = ({ topic }) => {
               {topic.path.map((p, i) => (
                 <React.Fragment key={p.id}>
                   {i > 0 && <span>‹</span>}
-                  <LoadingLink href={`${base}/topic/${p.id}`} className={cn(Amiri.className, "hover:text-foreground")}>
+                  <LoadingLink href={`${base}/topic/${p.id}`} className="font-arabic hover:text-foreground">
                     {p.name}
                   </LoadingLink>
                 </React.Fragment>
               ))}
             </div>
           )}
-          <h1 className={cn(Amiri.className, "text-4xl leading-snug md:text-5xl")}>{topic.topic!.name}</h1>
+          <h1 className="font-arabic text-4xl leading-snug md:text-5xl">{topic.topic!.name}</h1>
         </header>
       )}
 
@@ -65,7 +64,7 @@ const TopicView: React.FC<{ topic: TTopicComplete }> = ({ topic }) => {
             </span>
             <GradeBadge grade={topic.group.grade} />
           </div>
-          <p dir="rtl" className={cn(Amiri.className, "text-xl leading-loose")}>{topic.group.text}</p>
+          <ReadingText scale={0.8} minSize={16} className="leading-loose">{topic.group.text}</ReadingText>
         </LoadingLink>
       )}
 
@@ -85,7 +84,7 @@ const TopicView: React.FC<{ topic: TTopicComplete }> = ({ topic }) => {
                         : null}
                     {c.group && <GradeBadge grade={c.group.grade} />}
                   </span>
-                  <span dir="rtl" className={cn(Amiri.className, "text-right text-lg leading-relaxed")}>{c.name}</span>
+                  <span dir="rtl" className="font-arabic text-right text-lg leading-relaxed">{c.name}</span>
                 </LoadingLink>
               </li>
             );

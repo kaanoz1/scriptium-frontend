@@ -147,7 +147,7 @@ const SampleTranslation: React.FC<{
 const NoticesPreview: React.FC = () => (
   <div className="p-6 md:p-10">
     <article className="rounded-2xl border border-border/60 bg-card/60 p-5 md:p-7">
-      <p dir="rtl" className="text-right text-3xl leading-[2.1]">
+      <p dir="rtl" className="font-arabic text-right text-3xl leading-[2.1]">
         إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
       </p>
       <div className="mt-6 flex flex-col gap-5 border-t border-dashed border-border/60 pt-5">
@@ -173,7 +173,7 @@ const UnverifiedPreview: React.FC = () => (
   <div className="flex flex-col gap-4 p-6 md:p-10">
     <UnverifiedNotice reportSubject="Unverified translation" />
     <article className="rounded-2xl border border-dashed border-orange-500/30 bg-card/60 p-5 md:p-7">
-      <p dir="rtl" className="text-right text-3xl leading-[2.1]">
+      <p dir="rtl" className="font-arabic text-right text-3xl leading-[2.1]">
         ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ
       </p>
       <div className="mt-6 flex flex-col gap-2 border-t border-dashed border-border/60 pt-5">

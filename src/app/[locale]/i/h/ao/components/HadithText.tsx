@@ -78,12 +78,12 @@ const Segment: React.FC<{ segment: HadithSegment }> = observer(({ segment: s }) 
           </LoadingLink>
         </TooltipTrigger>
         <TooltipContent className="flex max-w-sm flex-col items-end gap-1 text-right">
-          <span dir="rtl" className="text-sm font-semibold">
+          <span dir="rtl" className="font-arabic text-sm font-semibold">
             {n.name}
           </span>
           <span className="text-xs opacity-80">
             {t(`Ranks.${info.key}`)}
-            {n.rank ? ` · ${n.rank}` : ""}
+            {n.rank && <> · <bdi className="font-arabic">{n.rank}</bdi></>}
             {died ? ` · ${t("Common.DiedIn", { year: died })}` : ""}
           </span>
         </TooltipContent>

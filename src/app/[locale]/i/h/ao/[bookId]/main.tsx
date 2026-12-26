@@ -15,8 +15,6 @@ import HadithList from "@/app/[locale]/i/h/ao/components/HadithList";
 import SettingsButton from "@/app/[locale]/i/h/ao/components/SettingsButton";
 import SearchForm from "@/app/[locale]/i/h/ao/components/SearchForm";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
-import { Amiri } from "@/fonts/Arabic/Amiri";
-import { cn } from "@/lib/utils";
 
 const toWesternDigits = (text: string) =>
   text.replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) & 0xf));
@@ -56,17 +54,17 @@ const Main: React.FC<Props> = ({ book, hadiths }) => {
 
   return (
     <PageShell size="lg">
-      <HadithBreadcrumbs items={[{ label: <span dir="rtl" className={Amiri.className}>{book.name}</span> }]} />
+      <HadithBreadcrumbs items={[{ label: <span dir="rtl" className="font-arabic">{book.name}</span> }]} />
 
       <header className="flex flex-col gap-6 rounded-3xl border border-border/60 bg-card/60 p-6 backdrop-blur-sm md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <SettingsButton showToggles={false} />
           <div dir="rtl" className="flex flex-col items-start gap-2">
-            <span className={cn(Amiri.className, "rounded-full border border-border/60 bg-background/70 px-3 py-0.5 text-sm text-muted-foreground")}>
+            <span className="font-arabic rounded-full border border-border/60 bg-background/70 px-3 py-0.5 text-sm text-muted-foreground">
               {book.category.name}
             </span>
-            <h1 className={cn(Amiri.className, "text-4xl leading-tight md:text-5xl")}>{book.name}</h1>
-            <p className={cn(Amiri.className, "text-xl text-muted-foreground")}>
+            <h1 className="font-arabic text-4xl leading-tight md:text-5xl">{book.name}</h1>
+            <p className="font-arabic text-xl text-muted-foreground">
               {book.authorName}
               {book.authorDeathYear ? ` (ت ${book.authorDeathYear}هـ)` : ""}
             </p>
@@ -77,7 +75,7 @@ const Main: React.FC<Props> = ({ book, hadiths }) => {
             {facts.map((f) => (
               <div key={f.k} className="flex gap-2">
                 <dt className="text-muted-foreground">{f.k}:</dt>
-                <dd className={Amiri.className}>{f.v}</dd>
+                <dd className="font-arabic">{f.v}</dd>
               </div>
             ))}
           </dl>

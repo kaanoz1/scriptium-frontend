@@ -1,9 +1,8 @@
 "use client";
 
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { devanagariSerif, greekSerif, hebrewSerif } from "@/fonts/Watermark";
 
-const AR = Amiri.className;
+const AR = "font-arabic";
 const HE = hebrewSerif.className;
 const GR = greekSerif.className;
 const DV = devanagariSerif.className;

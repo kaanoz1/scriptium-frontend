@@ -12,7 +12,6 @@ import SearchForm from "@/app/[locale]/i/h/ao/components/SearchForm";
 import FilterChips from "@/app/[locale]/i/h/ao/components/FilterChips";
 import HadithList from "@/app/[locale]/i/h/ao/components/HadithList";
 import SettingsButton from "@/app/[locale]/i/h/ao/components/SettingsButton";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -59,7 +58,7 @@ const Main: React.FC<Props> = ({ query, mode, results, categories, category, boo
       {bookName && (
         <div className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">{t("Search.InBook")}:</span>
-          <span dir="rtl" className={cn(Amiri.className, "text-base")}>{bookName}</span>
+          <span dir="rtl" className="font-arabic text-base">{bookName}</span>
           <LoadingLink href={href((p) => p.delete("book"))} className="text-xs text-muted-foreground underline">
             {t("Common.Clear")}
           </LoadingLink>
@@ -81,7 +80,7 @@ const Main: React.FC<Props> = ({ query, mode, results, categories, category, boo
                   key={c.id}
                   href={href((p) => p.set("category", String(c.id)))}
                   className={cn(
-                    Amiri.className,
+                    "font-arabic",
                     "rounded-full border px-3 py-1 text-sm",
                     category === c.id ? "border-foreground/30 bg-foreground text-background" : "border-border/60 hover:bg-muted",
                   )}

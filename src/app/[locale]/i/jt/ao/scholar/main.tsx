@@ -8,7 +8,6 @@ import PageHeader from "@/components/Page/PageHeader";
 import LoadingLink from "@/components/LoadingLink";
 import { Button } from "@/components/ui/button";
 import JarhTadilBreadcrumbs from "@/app/[locale]/i/jt/ao/components/Breadcrumbs";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 import { normalizeArabic } from "@/util/Islam/Hadith/normalizeArabic";
 
@@ -40,7 +39,7 @@ const Main: React.FC<{ scholars: TScholarPlain[] }> = ({ scholars }) => {
         eyebrow={t("Scholars.Eyebrow")}
         title={t("Scholars.Title")}
         native="أئمة الجرح والتعديل"
-        nativeClassName={Amiri.className}
+        nativeClassName="font-arabic"
         description={t("Scholars.Description")}
       />
       <div className="flex flex-wrap items-center gap-3">
@@ -54,7 +53,7 @@ const Main: React.FC<{ scholars: TScholarPlain[] }> = ({ scholars }) => {
           }}
           placeholder={t("Scholars.FilterPlaceholder")}
           aria-label={t("Scholars.FilterPlaceholder")}
-          className="h-10 min-w-0 flex-1 rounded-xl border border-border/60 bg-background/80 px-3 text-lg outline-none focus:border-foreground/30"
+          className="h-10 min-w-0 flex-1 rounded-xl border border-border/60 bg-background/80 px-3 font-arabic text-lg outline-none focus:border-foreground/30"
         />
         <div className="flex gap-1.5 text-xs">
           {(["statements", "death"] as Sort[]).map((s) => (
@@ -82,8 +81,8 @@ const Main: React.FC<{ scholars: TScholarPlain[] }> = ({ scholars }) => {
               {s.deathYear > 0 && <span>{t("Common.DiedIn", { year: `${s.deathYear} ${t("Common.AH")}` })}</span>}
             </span>
             <span dir="rtl" className="flex min-w-0 flex-col items-start">
-              <span className={cn(Amiri.className, "truncate text-xl")}>{s.knownAs}</span>
-              <span className={cn(Amiri.className, "line-clamp-1 text-sm text-muted-foreground")}>{s.name}</span>
+              <span className="font-arabic truncate text-xl">{s.knownAs}</span>
+              <span className="font-arabic line-clamp-1 text-sm text-muted-foreground">{s.name}</span>
             </span>
           </LoadingLink>
         ))}

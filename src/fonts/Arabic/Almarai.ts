@@ -6,5 +6,5 @@ const almarai = Almarai_Font({ weight: ['400', '700'], subsets: ['arabic'], prel
 
 export const Almarai = new ArabicFont(
     "Almarai",
-    almarai.className,
+    almarai,
 );

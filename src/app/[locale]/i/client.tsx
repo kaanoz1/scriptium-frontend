@@ -15,7 +15,6 @@ import {
 import TraditionIndex, {
   TraditionSection,
 } from "@/app/[locale]/components/TraditionIndex";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 
 const SECTIONS: TraditionSection[] = [
   {
@@ -46,8 +45,8 @@ const Client: React.FC = () => (
     namespace="Pages.Islam.Index"
     basePath="i"
     native="الإسلام"
-    nativeClassName={Amiri.className}
-    watermarkClassName={Amiri.className}
+    nativeClassName="font-arabic"
+    watermarkClassName="font-arabic"
     sections={SECTIONS}
   />
 );

@@ -6,5 +6,5 @@ const cairo = Cairo_Font({weight: ['400', '700'], subsets: ['arabic'], preload: 
 
 export const Cairo = new ArabicFont(
     "Cairo",
-    cairo.className,
+    cairo,
 )

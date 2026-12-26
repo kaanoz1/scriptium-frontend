@@ -46,7 +46,7 @@ const SearchForm: React.FC<Props> = ({ initialQuery = "", initialMode = "Smart",
           placeholder={t("Placeholder")}
           aria-label={t("Placeholder")}
           maxLength={100}
-          className="min-w-0 flex-1 bg-transparent px-3 py-2 text-lg outline-none placeholder:text-muted-foreground/70"
+          className="min-w-0 flex-1 bg-transparent px-3 py-2 font-arabic text-lg outline-none placeholder:text-muted-foreground/70"
         />
         <Button type="submit" size="lg" className="shrink-0 rounded-xl px-4">
           <LuSearch />

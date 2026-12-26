@@ -6,5 +6,5 @@ const ibmPlex = IBM_Plex_Sans_Arabic({ weight: ['400', '700'], subsets: ['arabic
 
 export const IBMPlex = new ArabicFont(
     "IBM Plex Sans",
-    ibmPlex.className,
+    ibmPlex,
 );

@@ -8,5 +8,5 @@ const vazirmatn = Vazirmatn_Font({ subsets: ['arabic'], preload: false });
 
 export const Vazirmatn = new ArabicFont(
     "Vazirmatn",
-    vazirmatn.className,
+    vazirmatn,
 );

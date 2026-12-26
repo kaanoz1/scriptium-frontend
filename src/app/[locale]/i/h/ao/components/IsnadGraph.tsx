@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { TIsnadGraph, TIsnadNode } from "@/dto/Islam/Hadith/ArabicOnly";
 import { rankInfo, TONE_STROKE } from "@/util/Islam/Hadith/Codes";
 import LoadingLink from "@/components/LoadingLink";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 
 const NODE_W = 150;
 const NODE_H = 46;
@@ -147,7 +146,7 @@ const IsnadGraph: React.FC<{ graph: TIsnadGraph }> = ({ graph }) => {
                     y={20}
                     textAnchor="middle"
                     direction="rtl"
-                    className={`fill-foreground ${Amiri.className}`}
+                    className="fill-foreground font-arabic"
                     fontSize={15}
                   >
                     {label.length > 18 ? `${label.slice(0, 17)}…` : label}

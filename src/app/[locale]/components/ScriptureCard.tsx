@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
+const ARABIC_SCRIPT = /\p{Script=Arabic}/u;
+
 type Props = {
   title: string;
   nativeTitle: string;
@@ -121,7 +123,12 @@ const ScriptureCard: React.FC<Props> = ({
       </div>
 
       <div className={cn("mt-auto space-y-2 pt-10", !enabled && "opacity-70")}>
-        <p className="text-sm font-medium text-muted-foreground">
+        <p
+          className={cn(
+            "text-sm font-medium text-muted-foreground",
+            ARABIC_SCRIPT.test(nativeTitle) && "font-arabic",
+          )}
+        >
           {nativeTitle}
         </p>
         <h3

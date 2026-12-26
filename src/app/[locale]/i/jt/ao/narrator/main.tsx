@@ -13,7 +13,6 @@ import { useLoadingRouter } from "@/context/LoadingContext";
 import JarhTadilBreadcrumbs from "@/app/[locale]/i/jt/ao/components/Breadcrumbs";
 import Pagination from "@/app/[locale]/i/h/ao/components/Pagination";
 import { RankBadge } from "@/app/[locale]/i/h/ao/components/Badges";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 import { hijri, NARRATOR_RANKS, rankInfo, TONE_BADGE, TONE_STROKE } from "@/util/Islam/Hadith/Codes";
 
@@ -49,7 +48,7 @@ const Main: React.FC<Props> = ({ page, query, rank }) => {
         eyebrow={t("Narrators.Eyebrow")}
         title={t("Narrators.Title")}
         native="رجال الحديث"
-        nativeClassName={Amiri.className}
+        nativeClassName="font-arabic"
         description={t("Narrators.Description")}
       />
 
@@ -62,7 +61,7 @@ const Main: React.FC<Props> = ({ page, query, rank }) => {
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("Narrators.SearchPlaceholder")}
           aria-label={t("Narrators.SearchPlaceholder")}
-          className="min-w-0 flex-1 bg-transparent px-3 py-2 text-lg outline-none"
+          className="min-w-0 flex-1 bg-transparent px-3 py-2 font-arabic text-lg outline-none"
           maxLength={100}
         />
         <Button type="submit" size="lg" className="rounded-xl">
@@ -108,8 +107,8 @@ const Main: React.FC<Props> = ({ page, query, rank }) => {
                 style={{ borderInlineEndWidth: 4, borderInlineEndColor: TONE_STROKE[info.tone] }}
               >
                 <div dir="rtl" className="flex flex-col">
-                  <span className={cn(Amiri.className, "text-xl")}>{n.nickname || n.name}</span>
-                  <span className={cn(Amiri.className, "line-clamp-1 text-sm text-muted-foreground")}>{n.name}</span>
+                  <span className="font-arabic text-xl">{n.nickname || n.name}</span>
+                  <span className="font-arabic line-clamp-1 text-sm text-muted-foreground">{n.name}</span>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <RankBadge rankNo={n.rankNo} rank={n.rank} />

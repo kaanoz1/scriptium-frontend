@@ -6,5 +6,5 @@ const tajawal = Tajawal_Font({ weight: ['400', '700'], subsets: ['arabic'], prel
 
 export const Tajawal = new ArabicFont(
     "Tajawal",
-    tajawal.className,
+    tajawal,
 );

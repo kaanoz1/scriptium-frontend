@@ -4,7 +4,6 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import {
   gradeInfo,
   rankInfo,
@@ -33,7 +32,7 @@ const CodeBadge: React.FC<BaseProps> = ({ tone, arabic, label, tooltip, size = "
       )}
     >
       <span>{label}</span>
-      <span className={cn(Amiri.className, "text-[1.15em] leading-none opacity-80")} dir="rtl">
+      <span className="font-arabic text-[1.15em] leading-none opacity-80" dir="rtl">
         {arabic}
       </span>
     </span>

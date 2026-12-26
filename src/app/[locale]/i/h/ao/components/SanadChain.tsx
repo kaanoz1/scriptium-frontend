@@ -6,7 +6,6 @@ import { LuArrowDown } from "react-icons/lu";
 import LoadingLink from "@/components/LoadingLink";
 import { TNarratorPlain, TSanadComplete } from "@/dto/Islam/Hadith/ArabicOnly";
 import { GradeBadge, RankBadge } from "@/app/[locale]/i/h/ao/components/Badges";
-import { Amiri } from "@/fonts/Arabic/Amiri";
 import { cn } from "@/lib/utils";
 import { hijri, rankInfo, TONE_STROKE } from "@/util/Islam/Hadith/Codes";
 
@@ -33,7 +32,7 @@ const SanadChain: React.FC<Props> = ({ sanad, index, narrator }) => {
         </span>
         <GradeBadge grade={sanad.grade} />
       </div>
-      <p dir="rtl" className={cn(Amiri.className, "text-lg text-muted-foreground")}>
+      <p dir="rtl" className="font-arabic text-lg text-muted-foreground">
         {sanad.verdict}
       </p>
       <ol className="flex flex-col items-stretch">
@@ -62,7 +61,7 @@ const SanadChain: React.FC<Props> = ({ sanad, index, narrator }) => {
                   </span>
                   <span className="flex items-center gap-2">
                     <RankBadge rankNo={n.rankNo} />
-                    <span dir="rtl" className={cn(Amiri.className, "text-lg")}>
+                    <span dir="rtl" className="font-arabic text-lg">
                       {n.nickname || n.name}
                     </span>
                   </span>

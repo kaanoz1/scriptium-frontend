@@ -6,5 +6,5 @@ const reem = Reem_Kufi({weight: ['400', '700'], subsets: ['arabic'], preload: fa
 
 export const Reem = new ArabicFont(
     "Reem Kufi",
-    reem.className,
+    reem,
 );
