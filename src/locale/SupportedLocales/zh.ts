@@ -245,6 +245,8 @@ export const zh: SystemLanguage = {
             Done: "完成",
             Selected: "已选译本",
             OrderHint: "排在第一位的最先显示。拖动可调整顺序。",
+            Add: "将{name}添加到已选译本",
+            Added: "{name}已添加到已选译本。",
             DragHandle: "移动{name}：拖动，或使用方向键",
             MoveUp: "将{name}上移",
             MoveDown: "将{name}下移",

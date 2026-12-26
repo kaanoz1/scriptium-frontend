@@ -221,6 +221,8 @@ export type SystemLanguage = {
             Done: string;
             Selected: string;
             OrderHint: string;
+            Add: string;
+            Added: string;
             DragHandle: string;
             MoveUp: string;
             MoveDown: string;

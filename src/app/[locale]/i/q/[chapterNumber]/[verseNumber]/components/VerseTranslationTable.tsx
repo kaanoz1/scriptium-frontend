@@ -4,9 +4,11 @@ import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpenText, Languages, Lock } from "lucide-react";
+import { BookOpenText, Languages, Lock, Plus } from "lucide-react";
+import { toast } from "sonner";
 import { LuScrollText } from "react-icons/lu";
 import { Tabs as TabsPrimitive } from "radix-ui";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
   Tooltip,
@@ -14,6 +16,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { VerseTranslationComplete } from "@/classes/Islam/Quran/VerseTranslation/Complete";
+import PreferredTranslationList from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/PreferredTranslationList";
+import TranslationRow from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/TranslationRow";
+import { useRevealOnTap } from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/logic/useRevealOnTap";
 import VerseHadithTab from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseHadithTab";
 import { useVerseHadiths } from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/logic/useVerseHadiths";
 import { groupTranslationsByLanguage } from "@/app/[locale]/i/q/logic/groupTranslationsByLanguage";
@@ -43,9 +48,12 @@ const VerseTranslationTable: React.FC<Props> = observer(
       "Pages.Islam.Quran.Chapter.Verse.Components.VerseTranslationTable",
     );
     const lt = useTranslations("Terms.Labels");
+    const pt = useTranslations("Pages.Islam.Quran.Components.TranslationPicker");
     const locale = useLocale();
     const preferences = usePreferences().quranTranslations;
     const hadiths = useVerseHadiths(chapter, verse);
+
+    const { revealedId, reveal } = useRevealOnTap();
 
     const [isSticky, setIsSticky] = useState(true);
     const [tab, setTab] = useState<Tab>("translations");
@@ -78,6 +86,16 @@ const VerseTranslationTable: React.FC<Props> = observer(
     ].filter((section) => section.translations.length > 0);
 
     const translationCount = allTranslations.length;
+
+    const textOf = (translation: TranslationComplete) =>
+      translationOfVerse.find((tv) => tv.translation.id === translation.id)?.text;
+
+    const add = (translation: TranslationComplete) => {
+      preferences.addPreferredTranslation(translation);
+      toast.success(pt("Added", { name: translation.name }), {
+        position: "bottom-right",
+      });
+    };
 
     const hadithCount =
       hadiths.status === "ready"
@@ -173,51 +191,38 @@ const VerseTranslationTable: React.FC<Props> = observer(
                     {section.label}
                     <CountChip>{section.translations.length.toLocaleString(locale)}</CountChip>
                   </h3>
-                  <div className="flex flex-col divide-y">
-                    {section.translations.map((meta) => {
-                      const isPreferred = section.isPreferred;
-                      const content = translationOfVerse.find(
-                        (tv) => tv.translation.id === meta.id,
-                      );
-                      const authorsNamedConcatenated = meta.authors
-                        .map((a) => a.name)
-                        .filter((a) => a != meta.name)
-                        .join(", ");
-
-                      return (
-                        <div
-                          key={meta.id}
-                          lang={meta.language.code}
-                          className={`p-5 transition-colors hover:bg-muted/50 ${isPreferred ? "" : "opacity-80 bg-muted/10"}`}
-                        >
-                          <header className="mb-3 flex flex-wrap items-center gap-2">
-                            <span
-                              className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
-                                isPreferred
-                                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                                  : "bg-secondary text-secondary-foreground"
-                              }`}
+                  {section.isPreferred ? (
+                    <PreferredTranslationList
+                      textOf={textOf}
+                      revealedId={revealedId}
+                      onTap={reveal}
+                    />
+                  ) : (
+                    <div className="flex flex-col divide-y">
+                      {section.translations.map((translation) => (
+                        <TranslationRow
+                          key={translation.id}
+                          translation={translation}
+                          text={textOf(translation)}
+                          isPreferred={false}
+                          areControlsRevealed={revealedId === translation.id}
+                          onTap={reveal}
+                          controls={
+                            <Button
+                              variant="outline"
+                              size="icon-sm"
+                              aria-label={pt("Add", { name: translation.name })}
+                              title={pt("Add", { name: translation.name })}
+                              onClick={() => add(translation)}
+                              className="[@media(hover:none)]:size-9"
                             >
-                              {meta.name}
-                            </span>
-                            <span className="text-xs font-medium italic text-muted-foreground">
-                              {authorsNamedConcatenated}
-                            </span>
-                          </header>
-
-                          <div dir="auto" className="text-base leading-relaxed text-foreground/90">
-                            {content?.text ? (
-                              <p>{content.text}</p>
-                            ) : (
-                              <span lang={locale} className="italic text-muted-foreground/60">
-                                {t("NoProvidedTranslation")}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                              <Plus aria-hidden />
+                            </Button>
+                          }
+                        />
+                      ))}
+                    </div>
+                  )}
                 </section>
               ))}
             </div>

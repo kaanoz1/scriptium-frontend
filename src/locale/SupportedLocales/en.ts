@@ -260,6 +260,8 @@ export const en: SystemLanguage = {
             Done: "Done",
             Selected: "Your translations",
             OrderHint: "The first one is shown first. Drag to reorder.",
+            Add: "Add {name} to your translations",
+            Added: "{name} added to your translations.",
             DragHandle: "Move {name}: drag, or use the arrow keys",
             MoveUp: "Move {name} up",
             MoveDown: "Move {name} down",

@@ -262,6 +262,8 @@ export const tr: SystemLanguage = {
             Done: "Bitti",
             Selected: "Seçtiğiniz mealler",
             OrderHint: "İlk sıradaki en önce gösterilir. Sıralamak için sürükleyin.",
+            Add: "{name} mealini seçtiklerinize ekle",
+            Added: "{name} seçtiğiniz çevirilere eklendi.",
             DragHandle: "{name} mealini taşı: sürükleyin veya ok tuşlarını kullanın",
             MoveUp: "{name} mealini yukarı taşı",
             MoveDown: "{name} mealini aşağı taşı",

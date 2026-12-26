@@ -254,6 +254,8 @@ export const de: SystemLanguage = {
             Done: "Fertig",
             Selected: "Ihre Übersetzungen",
             OrderHint: "Die erste wird zuerst angezeigt. Zum Umsortieren ziehen.",
+            Add: "{name} zu Ihren Übersetzungen hinzufügen",
+            Added: "{name} wurde zu Ihren Übersetzungen hinzugefügt.",
             DragHandle: "{name} verschieben: ziehen oder die Pfeiltasten verwenden",
             MoveUp: "{name} nach oben",
             MoveDown: "{name} nach unten",
