@@ -50,7 +50,7 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
   return (
     <article
       id={`verse-${verseNumber}`}
-      className="group relative scroll-mt-40 rounded-2xl border border-border/60 bg-card/60 p-5 backdrop-blur-sm transition-all duration-300 hover:border-emerald-500/30 hover:bg-card hover:shadow-lg hover:shadow-black/[0.03] md:p-7"
+      className="group relative scroll-mt-40 rounded-2xl border border-border/60 bg-card/60 p-5 backdrop-blur-sm transition-all [contain-intrinsic-size:auto_22rem] [content-visibility:auto] duration-300 hover:border-emerald-500/30 hover:bg-card hover:shadow-lg hover:shadow-black/[0.03] md:p-7"
     >
       <header className="mb-5 flex w-full items-center justify-between">
         <LoadingLink
