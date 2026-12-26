@@ -1,9 +1,8 @@
 import React from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { FaDiscord } from "react-icons/fa";
+import { ArabicName, ArabicVerse } from "@/app/[locale]/discord/components/ArabicText";
 import LoadingLink from "@/components/LoadingLink";
-import { Amiri } from "@/fonts/Arabic/Amiri";
-import { cn } from "@/lib/utils";
 import { Locale } from "@/locale/config";
 import { CHAPTER_MEANINGS } from "@/util/Islam/Quran/Chapter/chapterNames";
 
@@ -38,11 +37,9 @@ const ExampleAnswer: React.FC = async () => {
             href={`/${locale}/i/q/${CHAPTER}/${VERSE}`}
             className="font-semibold text-[#5865F2] hover:underline dark:text-[#949CF7]"
           >
-            {meaning} (<bdi lang="ar">{CHAPTER_NAME}</bdi>) · {CHAPTER}:{VERSE}
+            {meaning} (<ArabicName>{CHAPTER_NAME}</ArabicName>) · {CHAPTER}:{VERSE}
           </LoadingLink>
-          <p dir="rtl" lang="ar" className={cn(Amiri.className, "text-2xl leading-loose")}>
-            {VERSE_TEXT}
-          </p>
+          <ArabicVerse>{VERSE_TEXT}</ArabicVerse>
           <p className="text-sm leading-relaxed">{t("Translation")}</p>
           <p className="text-xs text-muted-foreground">{t("Source")} · Scriptium</p>
         </div>
