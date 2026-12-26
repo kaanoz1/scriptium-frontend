@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion } from "framer-motion";
 import { LuArrowRight, LuClock, LuLock } from "react-icons/lu";
 import LoadingLink from "@/components/LoadingLink";
 import {
@@ -11,7 +10,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { itemVariants } from "./HeroSection";
 
 type Props = {
   title: string;
@@ -171,7 +169,7 @@ const ScriptureCard: React.FC<Props> = ({
   );
 
   return (
-    <motion.div variants={itemVariants} className={cn("h-full", className)}>
+    <div className={cn("h-full", className)}>
       {enabled ? (
         <LoadingLink
           href={href}
@@ -189,7 +187,7 @@ const ScriptureCard: React.FC<Props> = ({
           </Tooltip>
         </TooltipProvider>
       )}
-    </motion.div>
+    </div>
   );
 };
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { LuArrowUpRight, LuLock } from "react-icons/lu";
 import SearchBar from "@/components/Navbar/SearchBar";
@@ -13,16 +12,6 @@ import {
 } from "@/components/ui/tooltip";
 import { instrumentSerif } from "@/fonts";
 import { cn } from "@/lib/utils";
-
-export const itemVariants: Variants = {
-  hidden: { y: 24, opacity: 0, filter: "blur(6px)" },
-  visible: {
-    y: 0,
-    opacity: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
 
 type QuickLink = {
   label: string;
@@ -59,7 +48,7 @@ const HeroSection = () => {
 
   return (
     <div className="flex w-full flex-col items-center gap-8 text-center">
-      <motion.div variants={itemVariants} className="space-y-5">
+      <div className="space-y-5">
         <h1
           className={cn(
             instrumentSerif.className,
@@ -74,17 +63,16 @@ const HeroSection = () => {
         <p className="mx-auto max-w-xl text-base text-muted-foreground text-balance sm:text-lg">
           {t("Eyebrow")}
         </p>
-      </motion.div>
+      </div>
 
-      <motion.div variants={itemVariants} className="relative z-20 w-full max-w-2xl">
+      <div className="relative z-20 w-full max-w-2xl">
         <div className="absolute -inset-px rounded-xl bg-linear-to-r from-amber-400/40 via-emerald-400/30 to-sky-400/40 opacity-60 blur-md" />
         <div className="relative rounded-xl bg-background shadow-2xl shadow-black/5 dark:shadow-black/40">
           <SearchBar isCentered={false} />
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        variants={itemVariants}
+      <div
         className="flex flex-wrap items-center justify-center gap-2"
       >
         <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/70">
@@ -131,7 +119,7 @@ const HeroSection = () => {
             ),
           )}
         </TooltipProvider>
-      </motion.div>
+      </div>
     </div>
   );
 };

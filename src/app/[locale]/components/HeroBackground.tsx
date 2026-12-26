@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { Amiri } from "@/fonts/Arabic/Amiri";
 import { devanagariSerif, greekSerif, hebrewSerif } from "@/fonts/Watermark";
 
@@ -25,8 +24,6 @@ const GLYPHS: { char: string; font: string }[] = [
 ];
 
 const HeroBackground = () => {
-  const reduceMotion = useReducedMotion();
-
   return (
     <div
       aria-hidden
@@ -47,11 +44,7 @@ const HeroBackground = () => {
 
       <div className="absolute left-1/2 top-[18%] h-72 w-[min(90vw,48rem)] -translate-x-1/2 rounded-full bg-linear-to-r from-amber-300/25 via-emerald-300/20 to-sky-300/25 blur-[100px] dark:from-amber-500/15 dark:via-emerald-500/10 dark:to-sky-500/15" />
 
-      <motion.div
-        className="absolute left-1/2 top-[38%] h-144 w-xl -translate-x-1/2 -translate-y-1/2 md:h-184 md:w-184"
-        animate={reduceMotion ? undefined : { rotate: 360 }}
-        transition={{ duration: 180, repeat: Infinity, ease: "linear" }}
-      >
+      <div className="absolute left-1/2 top-[38%] h-144 w-xl -translate-x-1/2 -translate-y-1/2 md:h-184 md:w-184 animate-[spin_180s_linear_infinite] motion-reduce:animate-none">
         <div className="absolute inset-0 rounded-full border border-dashed border-foreground/[0.07]" />
         {GLYPHS.map((glyph, i) => {
           const angle = (i / GLYPHS.length) * Math.PI * 2;
@@ -69,7 +62,7 @@ const HeroBackground = () => {
             </span>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 };

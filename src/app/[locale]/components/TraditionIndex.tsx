@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion, Variants } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import PageShell from "@/components/Page/PageShell";
 import PageHeader from "@/components/Page/PageHeader";
@@ -32,14 +31,6 @@ type Props = {
   sections: TraditionSection[];
   /** Crumbs between "Home" and this page, e.g. "Islam" for a discipline index. */
   parentCrumbs?: Crumb[];
-};
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.06, delayChildren: 0.1 },
-  },
 };
 
 const TraditionIndex: React.FC<Props> = ({
@@ -87,11 +78,8 @@ const TraditionIndex: React.FC<Props> = ({
         }
       />
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      <div
+        className="animate-in fade-in slide-in-from-bottom-4 duration-500 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
         {sections.map((section, i) => {
           const featured = i === 0;
@@ -121,7 +109,7 @@ const TraditionIndex: React.FC<Props> = ({
             />
           );
         })}
-      </motion.div>
+      </div>
     </PageShell>
   );
 };

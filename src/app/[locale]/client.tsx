@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion, Variants } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import {
   FaCross,
@@ -9,7 +8,7 @@ import {
   FaStarAndCrescent,
   FaStarOfDavid,
 } from "react-icons/fa6";
-import HeroSection, { itemVariants } from "./components/HeroSection";
+import HeroSection from "./components/HeroSection";
 import HeroBackground from "./components/HeroBackground";
 import ScriptureCard from "./components/ScriptureCard";
 import { BuddhismIcon } from "./components/BuddhismIcon";
@@ -17,14 +16,6 @@ import { Amiri } from "@/fonts/Arabic/Amiri";
 import { instrumentSerif } from "@/fonts";
 import { devanagariSerif, greekSerif, hebrewSerif } from "@/fonts/Watermark";
 import { cn } from "@/lib/utils";
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { delayChildren: 0.1, staggerChildren: 0.08 },
-  },
-};
 
 const Client: React.FC = () => {
   const t = useTranslations("Pages.Home");
@@ -39,19 +30,13 @@ const Client: React.FC = () => {
     <main className="relative overflow-hidden px-6 md:px-8">
       <HeroBackground />
 
-      <motion.div
-        className="mx-auto flex w-full max-w-6xl flex-col items-center"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
+      <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 mx-auto flex w-full max-w-6xl flex-col items-center">
         <section className="flex min-h-[calc(100vh-150px)] w-full items-center justify-center py-16">
           <HeroSection />
         </section>
 
         <section className="w-full pb-24">
-          <motion.div
-            variants={itemVariants}
+          <div
             className="mb-8 flex flex-col gap-2 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between"
           >
             <h2
@@ -65,7 +50,7 @@ const Client: React.FC = () => {
             <p className="text-sm text-muted-foreground">
               {t("CollectionDescription")}
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-2">
             <ScriptureCard
@@ -156,7 +141,7 @@ const Client: React.FC = () => {
             />
           </div>
         </section>
-      </motion.div>
+      </div>
     </main>
   );
 };
