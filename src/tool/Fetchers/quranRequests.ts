@@ -10,13 +10,10 @@ export const getChapters = cachedRequest("quran-chapters", () =>
   BackendApi.ChapterController.list(),
 );
 
-export const getChapter = cachedRequest(
-  "quran-chapter",
-  async (chapterNumber: number) => {
-    const response = await BackendApi.ChapterController.get(chapterNumber);
-    return { ...response, data: compactChapter(response.data) };
-  },
-);
+export async function getChapter(chapterNumber: number) {
+  const response = await BackendApi.ChapterController.get(chapterNumber);
+  return { ...response, data: compactChapter(response.data) };
+}
 
 export const getRoots = cachedRequest("quran-roots", () =>
   BackendApi.RootController.listAdvanced(),
