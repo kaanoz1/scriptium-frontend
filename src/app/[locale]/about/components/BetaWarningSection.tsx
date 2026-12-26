@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { AlertTriangle } from "lucide-react";
 
@@ -9,12 +8,8 @@ const BetaWarningSection: React.FC = () => {
   const t = useTranslations("Pages.About.BetaWarning");
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="flex items-start gap-4 rounded-2xl border border-amber-500/25 bg-amber-500/[0.07] p-5"
+    <section
+      className="animate-in fade-in slide-in-from-bottom-4 duration-500 flex items-start gap-4 rounded-2xl border border-amber-500/25 bg-amber-500/[0.07] p-5"
     >
       <div className="rounded-xl bg-amber-500/15 p-2.5 text-amber-600 dark:text-amber-400">
         <AlertTriangle size={20} />
@@ -33,7 +28,7 @@ const BetaWarningSection: React.FC = () => {
           </a>
         </p>
       </div>
-    </motion.section>
+    </section>
   );
 };
 

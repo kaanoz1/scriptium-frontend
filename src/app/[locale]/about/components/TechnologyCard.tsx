@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Technology } from "@/util/Constants/TechnologiesUsed";
 
@@ -19,15 +18,14 @@ export const TechnologyCard: React.FC<Props> = ({ technology, className }) => {
       rel="noopener noreferrer"
       className={cn("block w-full h-full", className)}
     >
-      <motion.div
-        whileHover={{ y: -5, scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
+      <div
         className="
                     flex flex-col items-center justify-center
                     p-4 h-full min-h-35
                     bg-background/60 hover:bg-background
                     border border-border/50 hover:border-foreground/20
                     rounded-xl transition-all duration-150
+                    hover:-translate-y-1 hover:scale-[1.02] active:scale-[0.98]
                     text-center group
                 "
       >
@@ -56,7 +54,7 @@ export const TechnologyCard: React.FC<Props> = ({ technology, className }) => {
         <p className="text-xs text-muted-foreground px-2">
           {technology.description}
         </p>
-      </motion.div>
+      </div>
     </Link>
   );
 };
