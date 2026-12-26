@@ -18,6 +18,7 @@ export default function LoadingLink({
   children,
   onClick,
   href,
+  prefetch = false,
   ...props
 }: LoadingLinkProps) {
   const startLoading = useStartLoading();
@@ -32,7 +33,7 @@ export default function LoadingLink({
   };
 
   return (
-    <Link href={href} onClick={handleClick} {...props}>
+    <Link href={href} prefetch={prefetch} onClick={handleClick} {...props}>
       {children}
     </Link>
   );
