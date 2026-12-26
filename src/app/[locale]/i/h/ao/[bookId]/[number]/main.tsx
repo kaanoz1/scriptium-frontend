@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
-import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { LuChevronLeft, LuChevronRight, LuBookOpenText } from "react-icons/lu";
 import { HadithComplete } from "@/classes/Islam/Hadith/ArabicOnly/HadithComplete";
@@ -70,11 +69,8 @@ const Main: React.FC<{ hadith: HadithComplete }> = ({ hadith }) => {
         </div>
       </div>
 
-      <motion.article
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="overflow-hidden rounded-3xl border border-border/60 bg-card/60 backdrop-blur-sm"
+      <article
+      className="animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-hidden rounded-3xl border border-border/60 bg-card/60 backdrop-blur-sm"
       >
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 px-6 py-4 md:px-10">
           <div className="flex flex-wrap items-center gap-2">
@@ -100,7 +96,7 @@ const Main: React.FC<{ hadith: HadithComplete }> = ({ hadith }) => {
             <ReadingText as="span" scale={0.7} className="text-muted-foreground">{h.tarafText}</ReadingText>
           </footer>
         )}
-      </motion.article>
+      </article>
 
       {resolvedQuotes.length > 0 && (
         <Section title={t("Hadith.QuranQuotes")}>
