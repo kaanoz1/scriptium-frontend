@@ -57,6 +57,7 @@ type BuildMetadataOptions = {
   locale: string;
   absoluteTitle?: boolean;
   noindex?: boolean;
+  arabicOnly?: boolean;
   type?: "website" | "article";
 };
 
@@ -70,23 +71,26 @@ export const buildMetadata = ({
   locale,
   absoluteTitle = false,
   noindex = false,
+  arabicOnly = false,
   type = "website",
 }: BuildMetadataOptions): Metadata => {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  const alternates = localeAlternates(path, locale);
+  const canonical = arabicOnly ? alternates["x-default"] : path;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
-      canonical: path,
-      languages: localeAlternates(path, locale),
+      canonical,
+      ...(!arabicOnly && { languages: alternates }),
     },
     openGraph: {
       type,
       siteName: SITE_NAME,
       title: fullTitle,
       description,
-      url: path,
+      url: canonical,
       locale: OPEN_GRAPH_LOCALES[asLocale(locale)],
       alternateLocale: LOCALES.filter((l) => l !== asLocale(locale)).map((l) => OPEN_GRAPH_LOCALES[l]),
       images: [DEFAULT_OG_IMAGE],

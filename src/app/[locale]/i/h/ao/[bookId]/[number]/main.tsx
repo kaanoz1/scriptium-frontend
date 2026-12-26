@@ -80,12 +80,14 @@ const Main: React.FC<{ hadith: HadithComplete }> = ({ hadith }) => {
               {t("Hadith.PageInBook", { page: h.page.toLocaleString(locale) })}
             </span>
           </div>
-          <LoadingLink href={`${base}/${h.book.id}`} dir="rtl" className="flex items-baseline gap-3 hover:underline">
-            <span className={cn(Amiri.className, "text-2xl md:text-3xl")}>{h.book.name}</span>
-            <span className="rounded-full border border-border/60 bg-background/60 px-3 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
-              {h.number}
-            </span>
-          </LoadingLink>
+          <h1 dir="rtl" lang="ar">
+            <LoadingLink href={`${base}/${h.book.id}`} className="flex items-baseline gap-3 hover:underline">
+              <span className={cn(Amiri.className, "text-2xl md:text-3xl")}>{h.book.name}</span>
+              <span className="rounded-full border border-border/60 bg-background/60 px-3 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
+                {h.number}
+              </span>
+            </LoadingLink>
+          </h1>
         </header>
         <div className="px-6 py-8 md:px-10 md:py-12">
           <HadithText hadith={hadith} />

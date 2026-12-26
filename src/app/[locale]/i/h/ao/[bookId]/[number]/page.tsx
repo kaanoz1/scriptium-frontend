@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: truncate(matn),
     path: `/${locale}/i/h/ao/${h.book.id}/${h.number}`,
     locale,
+    arabicOnly: true,
     type: "article",
   });
 }

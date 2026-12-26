@@ -28,6 +28,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     }),
     path: `/${locale}/i/jt/ao/scholar/${s.id}`,
     locale,
+    arabicOnly: true,
     noindex: Boolean(sp.page),
   });
 }

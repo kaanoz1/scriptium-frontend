@@ -33,6 +33,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     }),
     path: `/${locale}/i/jt/ao/narrator/${n.id}`,
     locale,
+    arabicOnly: true,
     noindex: n.isStub || Boolean(sp.page || sp.book || sp.grade),
   });
 }

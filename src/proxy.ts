@@ -6,6 +6,7 @@ import { DEFAULT_LOCALE, LOCALES } from "@/locale/config";
 const intlMiddleware = createMiddleware({
   locales: LOCALES,
   defaultLocale: DEFAULT_LOCALE,
+  alternateLinks: false,
 });
 
 const isTestRoute = (pathname: string) =>

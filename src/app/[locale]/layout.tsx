@@ -16,7 +16,7 @@ import {
   PREFERENCES_COOKIE,
 } from "@/configuration/UserPreferences/PreferencesSnapshot";
 import Footer from "@/components/Footer/Footer";
-import { localeAlternates, metadataMessages } from "@/lib/seo";
+import { metadataMessages } from "@/lib/seo";
 import {
   DEFAULT_LOCALE,
   HREFLANGS,
@@ -47,11 +47,6 @@ export async function generateMetadata({
     authors: [{ name: SITE_NAME }],
     creator: SITE_NAME,
     publisher: SITE_NAME,
-
-    alternates: {
-      canonical: `/${locale}`,
-      languages: localeAlternates(`/${locale}`, locale),
-    },
 
     openGraph: {
       type: "website",
