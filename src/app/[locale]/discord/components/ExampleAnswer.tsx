@@ -1,9 +1,10 @@
 import React from "react";
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { FaDiscord } from "react-icons/fa";
 import { ArabicName, ArabicVerse } from "@/app/[locale]/discord/components/ArabicText";
 import LoadingLink from "@/components/LoadingLink";
 import { Locale } from "@/locale/config";
+import { AssetManager } from "@/util/AssetManager";
 import { CHAPTER_MEANINGS } from "@/util/Islam/Quran/Chapter/chapterNames";
 
 const CHAPTER = 94;
@@ -29,9 +30,13 @@ const ExampleAnswer: React.FC = async () => {
       </div>
 
       <div className="flex gap-3 md:gap-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#5865F2] text-white">
-          <FaDiscord size={20} aria-hidden />
-        </span>
+        <Image
+          src={AssetManager.ScriptiumIconLightPadded}
+          alt=""
+          width={40}
+          height={40}
+          className="size-10 shrink-0 rounded-full border border-border/60"
+        />
         <div className="flex min-w-0 max-w-xl flex-1 flex-col gap-3 rounded-lg border border-border/60 border-l-4 border-l-[#5865F2] bg-background/80 p-4">
           <LoadingLink
             href={`/${locale}/i/q/${CHAPTER}/${VERSE}`}
