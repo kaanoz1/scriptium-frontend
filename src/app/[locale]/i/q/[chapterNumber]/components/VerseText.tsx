@@ -2,26 +2,24 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { VersePlain } from "@/classes/Islam/Quran/Verse/Plain";
 import {
-  QuranTextVariationPreferences,
   QuranTextVariations,
 } from "@/configuration/UserPreferences/Islam/Quran/QuranTextVariationPreferences";
-import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
-import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 
 type Props = {
   verse: VersePlain;
 };
 
 const VerseText: React.FC<Props> = observer(({ verse }) => {
-  const variationPreferences = QuranTextVariationPreferences.getInstance();
-  const viewPreferences = QuranViewPreferences.getInstance();
+  const variationPreferences = usePreferences().quranTextVariations;
+  const viewPreferences = usePreferences().quranView;
 
   const preferences = variationPreferences.preferredVariations;
   const length = preferences.length;
 
-  const selectedFont = ArabicFontPreferences.getInstance().font;
+  const selectedFont = usePreferences().arabicFont.font;
   const fontSize = viewPreferences.fontSize;
 
   return (

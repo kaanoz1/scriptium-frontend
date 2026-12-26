@@ -8,7 +8,13 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar/Navbar";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
+import { getTranslationsOrEmpty } from "@/tool/Fetchers/quranRequests";
+import {
+  parsePreferencesSnapshot,
+  PREFERENCES_COOKIE,
+} from "@/configuration/UserPreferences/PreferencesSnapshot";
 import Footer from "@/components/Footer/Footer";
 import { localeAlternates, metadataMessages } from "@/lib/seo";
 import {
@@ -132,8 +138,15 @@ export default async function RootLayout({
 
   if (!isLocale(locale)) notFound();
 
-  const messages = await getMessages({ locale });
+  const [messages, cookieStore, translations] = await Promise.all([
+    getMessages({ locale }),
+    cookies(),
+    getTranslationsOrEmpty(),
+  ]);
   const clientMessages = { ...messages, Metadata: undefined };
+  const preferences = parsePreferencesSnapshot(
+    cookieStore.get(PREFERENCES_COOKIE)?.value,
+  );
 
   return (
     <html
@@ -151,7 +164,7 @@ export default async function RootLayout({
         suppressHydrationWarning={EnvGuard.isDevelopment}
       >
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
-          <Providers>
+          <Providers preferences={preferences} translations={translations}>
             <Navbar />
             {children}
             <Footer />

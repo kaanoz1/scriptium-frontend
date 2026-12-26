@@ -2,16 +2,16 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useTranslations } from "next-intl";
 import { IoBookOutline } from "react-icons/io5";
-import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 
 const TranslationIndicator: React.FC = observer(() => {
   const t = useTranslations(
     "Pages.Islam.Quran.Chapter.Components.TranslationIndicator",
   );
   const preferences =
-    QuranTranslationPreferences.getInstance().preferredTranslations;
+    usePreferences().quranTranslations.preferredTranslations;
   const length = preferences.length;
 
   let text;

@@ -2,6 +2,7 @@
 
 import React, { useId } from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import { IoSettingsOutline } from "react-icons/io5";
 import { LuCheck, LuX } from "react-icons/lu";
@@ -20,9 +21,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
-import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import {
-  QuranTextVariationPreferences,
   QuranTextVariations,
 } from "@/configuration/UserPreferences/Islam/Quran/QuranTextVariationPreferences";
 import { ARABIC_FONT_INSTANCES } from "@/fonts/Arabic/_index";
@@ -89,9 +88,9 @@ const ToggleRow: React.FC<ToggleRowProps> = ({
 
 /** Reading settings dialog, shared by the chapter, verse and root pages. */
 const QuranConfigurationButton: React.FC = observer(() => {
-  const viewSettings = QuranViewPreferences.getInstance();
-  const fontSettings = ArabicFontPreferences.getInstance();
-  const variationSettings = QuranTextVariationPreferences.getInstance();
+  const viewSettings = usePreferences().quranView;
+  const fontSettings = usePreferences().arabicFont;
+  const variationSettings = usePreferences().quranTextVariations;
   const t = useTranslations(
     "Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.QuranConfigurationButton",
   );

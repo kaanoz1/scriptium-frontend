@@ -2,8 +2,8 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { VerseBoth } from "@/classes/Islam/Quran/Verse/Both";
-import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
 import VerseText from "@/app/[locale]/i/q/[chapterNumber]/components/VerseText";
 import VerseTranslation from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseTranslation";
 import VerseReadingColumn from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseReadingColumn";
@@ -16,7 +16,7 @@ type Props = {
 };
 
 const VerseReadingGrid: React.FC<Props> = observer(({ verse }) => {
-  const preferences = QuranViewPreferences.getInstance();
+  const preferences = usePreferences().quranView;
   const isVerseTextShown = preferences.shouldVerseTextShown;
   const isTranslationShown = preferences.shouldTranslationShown;
   const isSideBySide = isVerseTextShown && isTranslationShown;

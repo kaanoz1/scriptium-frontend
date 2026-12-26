@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import { BookOpenText, Languages, Lock } from "lucide-react";
 import { LuScrollText } from "react-icons/lu";
@@ -13,7 +14,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { VerseTranslationComplete } from "@/classes/Islam/Quran/VerseTranslation/Complete";
-import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 import VerseHadithTab from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/VerseHadithTab";
 import { useVerseHadiths } from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/logic/useVerseHadiths";
 import { groupTranslationsByLanguage } from "@/app/[locale]/i/q/logic/groupTranslationsByLanguage";
@@ -43,7 +43,7 @@ const VerseTranslationTable: React.FC<Props> = observer(
       "Pages.Islam.Quran.Chapter.Verse.Components.VerseTranslationTable",
     );
     const locale = useLocale();
-    const preferences = QuranTranslationPreferences.getInstance();
+    const preferences = usePreferences().quranTranslations;
     const hadiths = useVerseHadiths(chapter, verse);
 
     const [isSticky, setIsSticky] = useState(true);

@@ -2,10 +2,10 @@
 
 import React from "react";
 import {observer} from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import {useLocale} from "next-intl";
 import {VerseBoth} from "@/classes/Islam/Quran/Verse/Both";
 import {ClientUtils} from "@/util/ClientUtils";
-import {QuranTranslationPreferences} from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 
 import AudioPlayButton
     from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/UtilToolButtons/AudioPlayButton";
@@ -25,7 +25,7 @@ type Props = {
 const UtilToolButtons: React.FC<Props> = observer(({verse}) => {
     const locale = useLocale();
     const chapter = verse.chapter;
-    const preferredTranslations = QuranTranslationPreferences.getInstance().preferredTranslations;
+    const preferredTranslations = usePreferences().quranTranslations.preferredTranslations;
 
     const shareText = ClientUtils.Islam.Quran.Verse.createVerseShareText(
         chapter,

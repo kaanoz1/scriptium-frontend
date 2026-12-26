@@ -2,12 +2,11 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import LoadingLink from "@/components/LoadingLink";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { HadithComplete, HadithSegment } from "@/classes/Islam/Hadith/ArabicOnly/HadithComplete";
-import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
-import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import { hijri, rankInfo, TONE_STROKE } from "@/util/Islam/Hadith/Codes";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +18,7 @@ type Props = { hadith: HadithComplete };
  * link to the verse.
  */
 const HadithText: React.FC<Props> = observer(({ hadith }) => {
-  const prefs = HadithViewPreferences.getInstance();
+  const prefs = usePreferences().hadithView;
   const segments = hadith.segments();
   const visible = prefs.showIsnad || !hadith.hasMatnSpan ? segments : segments.filter((s) => s.inMatn);
 
@@ -27,7 +26,7 @@ const HadithText: React.FC<Props> = observer(({ hadith }) => {
     <p
       dir="rtl"
       lang="ar"
-      className={cn(ArabicFontPreferences.getInstance().font.className, "text-pretty leading-[2.1] tracking-normal")}
+      className={cn(usePreferences().arabicFont.font.className, "text-pretty leading-[2.1] tracking-normal")}
       style={{ fontSize: prefs.fontSize }}
     >
       {visible.map((s) => (
@@ -38,7 +37,7 @@ const HadithText: React.FC<Props> = observer(({ hadith }) => {
 });
 
 const Segment: React.FC<{ segment: HadithSegment }> = observer(({ segment: s }) => {
-  const prefs = HadithViewPreferences.getInstance();
+  const prefs = usePreferences().hadithView;
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");
   const tone = s.inMatn ? "text-foreground" : "text-muted-foreground";

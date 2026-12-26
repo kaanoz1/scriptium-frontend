@@ -2,10 +2,10 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useTranslations } from "next-intl";
 import { TIsnadGraph } from "@/dto/Islam/Hadith/ArabicOnly";
 import { TSerializedResponse } from "@/util/types/SerializedResponse";
-import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Hadith/HadithViewPreferences";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import IsnadGraph from "@/app/[locale]/i/h/ao/components/IsnadGraph";
@@ -26,7 +26,7 @@ type Props = {
  */
 const IsnadTree: React.FC<Props> = observer(({ title, description, graph: initial = null, load }) => {
   const t = useTranslations("Pages.Islam.Hadith.Isnad");
-  const prefs = HadithViewPreferences.getInstance();
+  const prefs = usePreferences().hadithView;
   const [graph, setGraph] = useState<TIsnadGraph | null>(initial);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   const [attempt, setAttempt] = useState(0);

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
-import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import { motion, Reorder, useDragControls } from "framer-motion";
 import { ChevronDown, ChevronUp, GripVertical, Search, X } from "lucide-react";
@@ -32,7 +32,7 @@ type PreferredRowProps = {
 const PreferredRow: React.FC<PreferredRowProps> = observer(
   ({ translation, position, count, languageLabel, onMove }) => {
     const t = useTranslations(NAMESPACE);
-    const preferences = QuranTranslationPreferences.getInstance();
+    const preferences = usePreferences().quranTranslations;
     const dragControls = useDragControls();
     const name = translation.name;
     const translators = translatorNames(translation);
@@ -117,7 +117,7 @@ type Props = {
 const QuranTranslationPicker: React.FC<Props> = observer(({ query, onQueryChange }) => {
   const t = useTranslations(NAMESPACE);
   const locale = useLocale();
-  const preferences = QuranTranslationPreferences.getInstance();
+  const preferences = usePreferences().quranTranslations;
   const preferred = preferences.preferredTranslations;
   const [announcement, setAnnouncement] = useState("");
 

@@ -2,15 +2,14 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import { LuExternalLink } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
 import { VerseComplete } from "@/classes/Islam/Quran/Verse/Complete";
-import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
 import VerseText from "@/app/[locale]/i/q/[chapterNumber]/components/VerseText";
 import VerseBoxTranslation from "@/app/[locale]/i/q/[chapterNumber]/components/VerseBoxTranslation";
 import ShareButton from "@/app/[locale]/i/q/[chapterNumber]/components/UtilToolButtons/ShareButton";
-import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 import { ChapterComplete } from "@/classes/Islam/Quran/Chapter/Complete";
 import { ClientUtils } from "@/util/ClientUtils";
 import LoadingLink from "@/components/LoadingLink";
@@ -23,7 +22,7 @@ type Props = {
 };
 
 const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
-  const preferences = QuranViewPreferences.getInstance();
+  const preferences = usePreferences().quranView;
 
   const locale = useLocale();
 
@@ -38,7 +37,7 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
   );
 
   const preferredTranslations =
-    QuranTranslationPreferences.getInstance().preferredTranslations;
+    usePreferences().quranTranslations.preferredTranslations;
 
   const getShareText = () =>
     ClientUtils.Islam.Quran.Verse.createVerseShareText(

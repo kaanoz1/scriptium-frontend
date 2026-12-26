@@ -1,81 +1,51 @@
 import { makeAutoObservable } from "mobx";
+import { PreferenceStore } from "@/configuration/UserPreferences/PreferenceStore";
 
-const STORAGE_KEY = "hadith_view_prefs";
+export class HadithViewPreferences implements PreferenceStore {
+  public static readonly MIN_FONT_SIZE = 16;
+  public static readonly MAX_FONT_SIZE = 56;
 
-/**
- * Reading preferences for hadith texts (persisted in localStorage).
- * The font itself is shared with the Qur'an: see ArabicFontPreferences.
- */
-export class HadithViewPreferences {
-  private static _instance: HadithViewPreferences | null = null;
-
-  public static MIN_FONT_SIZE = 16;
-  public static MAX_FONT_SIZE = 56;
+  public readonly storageKey = "hadith_view_prefs";
+  public readonly savesDefaults = false;
 
   private _fontSize = 26;
   private _showIsnad = true;
   private _showIsnadTree = true;
   private _highlightNarrators = true;
   private _highlightQuran = true;
-  private _hydrated = false;
 
-  public static getInstance(): HadithViewPreferences {
-    if (this._instance === null) this._instance = new HadithViewPreferences();
-    return this._instance;
+  public constructor() {
+    makeAutoObservable(this, { storageKey: false, savesDefaults: false });
   }
 
-  private constructor() {
-    makeAutoObservable(this);
+  public restore(saved: unknown) {
+    if (typeof saved !== "object" || saved === null) return;
+    const values = saved as Record<string, unknown>;
+    if (typeof values.fontSize === "number") this.fontSize = values.fontSize;
+    if (typeof values.showIsnad === "boolean") this._showIsnad = values.showIsnad;
+    if (typeof values.showIsnadTree === "boolean")
+      this._showIsnadTree = values.showIsnadTree;
+    if (typeof values.highlightNarrators === "boolean")
+      this._highlightNarrators = values.highlightNarrators;
+    if (typeof values.highlightQuran === "boolean")
+      this._highlightQuran = values.highlightQuran;
   }
 
-  public hydrate() {
-    if (this._hydrated || typeof window === "undefined") return;
-    this._hydrated = true;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      // Assign the fields, not the setters: a setter persists, and would write
-      // the defaults of the fields not read yet back to storage.
-      if (typeof parsed.fontSize === "number") this._fontSize = HadithViewPreferences.clampSize(parsed.fontSize);
-      if (typeof parsed.showIsnad === "boolean") this._showIsnad = parsed.showIsnad;
-      if (typeof parsed.showIsnadTree === "boolean") this._showIsnadTree = parsed.showIsnadTree;
-      if (typeof parsed.highlightNarrators === "boolean")
-        this._highlightNarrators = parsed.highlightNarrators;
-      if (typeof parsed.highlightQuran === "boolean") this._highlightQuran = parsed.highlightQuran;
-    } catch {
-      // Corrupt or blocked storage: keep defaults.
-    }
-  }
-
-  private persist() {
-    if (typeof window === "undefined") return;
-    try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({
-          fontSize: this._fontSize,
-          showIsnad: this._showIsnad,
-          showIsnadTree: this._showIsnadTree,
-          highlightNarrators: this._highlightNarrators,
-          highlightQuran: this._highlightQuran,
-        }),
-      );
-    } catch {
-      // Storage unavailable (private mode): preferences last for this visit.
-    }
+  public snapshot() {
+    return {
+      fontSize: this._fontSize,
+      showIsnad: this._showIsnad,
+      showIsnadTree: this._showIsnadTree,
+      highlightNarrators: this._highlightNarrators,
+      highlightQuran: this._highlightQuran,
+    };
   }
 
   get fontSize() {
     return this._fontSize;
   }
   set fontSize(value: number) {
-    this._fontSize = HadithViewPreferences.clampSize(value);
-    this.persist();
-  }
-
-  private static clampSize(value: number) {
-    return Math.min(
+    this._fontSize = Math.min(
       HadithViewPreferences.MAX_FONT_SIZE,
       Math.max(HadithViewPreferences.MIN_FONT_SIZE, Math.round(value)),
     );
@@ -86,16 +56,13 @@ export class HadithViewPreferences {
   }
   set showIsnad(value: boolean) {
     this._showIsnad = value;
-    this.persist();
   }
 
-  /** Draw the merged isnad tree on hadith and meaning-group pages. */
   get showIsnadTree() {
     return this._showIsnadTree;
   }
   set showIsnadTree(value: boolean) {
     this._showIsnadTree = value;
-    this.persist();
   }
 
   get highlightNarrators() {
@@ -103,7 +70,6 @@ export class HadithViewPreferences {
   }
   set highlightNarrators(value: boolean) {
     this._highlightNarrators = value;
-    this.persist();
   }
 
   get highlightQuran() {
@@ -111,6 +77,5 @@ export class HadithViewPreferences {
   }
   set highlightQuran(value: boolean) {
     this._highlightQuran = value;
-    this.persist();
   }
 }

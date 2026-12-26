@@ -2,11 +2,11 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale } from "next-intl";
 import { ChevronRight } from "lucide-react";
 import { WordUpToQuran } from "@/classes/Islam/Quran/Word/UpToQuran";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import VerseBox from "@/app/[locale]/i/q/[chapterNumber]/components/VerseBox";
 import { Badge } from "@/components/ui/badge";
 
@@ -17,7 +17,7 @@ type Props = {
 
 const RootRow: React.FC<Props> = observer(({ word, accordionValue: value }) => {
     const locale = useLocale();
-    const arabicFont = ArabicFontPreferences.getInstance().font;
+    const arabicFont = usePreferences().arabicFont.font;
 
     const wordText = word.text;
     const wordNumber = word.sequence;

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
 import { BookOpen } from "lucide-react";
 import { WordDown } from "@/classes/Islam/Quran/Word/Down";
@@ -20,7 +21,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import LoadingLink from "@/components/LoadingLink";
 
 export type Props = {
@@ -36,7 +36,7 @@ const VerseWordTable: React.FC<Props> = observer(({ words }) => {
 
   const [isSticky, setIsSticky] = useState(true);
 
-  const arabicFont = ArabicFontPreferences.getInstance().font;
+  const arabicFont = usePreferences().arabicFont.font;
 
   return (
     <div

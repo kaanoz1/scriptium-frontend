@@ -2,6 +2,7 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { useRouter } from "next/navigation";
 import { useLocale } from "use-intl";
 import { useTranslations } from "next-intl";
@@ -19,7 +20,6 @@ import { VerseTranslationWithVerse } from "@/classes/Islam/Quran/VerseTranslatio
 import { RootPlain } from "@/classes/Islam/Quran/Root/Plain";
 import { ChapterComplete } from "@/classes/Islam/Quran/Chapter/Complete";
 import { TranslationSearchAlgorithm } from "@/components/Navbar/classes/TranslationSearchAlgorithm";
-import { ArabicFontPreferences } from "@/configuration/UserPreferences/Islam/ArabicFontPreferences";
 import { useStartLoading } from "@/context/LoadingContext";
 
 type Props = {
@@ -55,7 +55,7 @@ const SearchResultsList: React.FC<Props> = observer(({ state, onNavigate }) => {
   const result = state.result;
 
   const arabicFontClassName =
-    ArabicFontPreferences.getInstance().font.className;
+    usePreferences().arabicFont.font.className;
 
   const goTo = (path: string) => {
     state.query = "";

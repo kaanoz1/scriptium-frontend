@@ -2,8 +2,8 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 import { VerseComplete } from "@/classes/Islam/Quran/Verse/Complete";
-import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 import { useTranslations } from "next-intl";
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
 
 const VerseBoxTranslation: React.FC<Props> = observer(({ verse }) => {
   const preferredTranslations =
-    QuranTranslationPreferences.getInstance().preferredTranslations;
+    usePreferences().quranTranslations.preferredTranslations;
   const length = preferredTranslations.length;
   const isSingleTranslation = length === 1;
 

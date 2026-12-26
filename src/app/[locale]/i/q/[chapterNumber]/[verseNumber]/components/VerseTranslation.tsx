@@ -1,9 +1,9 @@
 import React from "react";
 import { VerseBoth } from "@/classes/Islam/Quran/Verse/Both";
-import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 import { TranslationComplete } from "@/classes/Islam/Quran/Translation/Complete";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
+import { usePreferences } from "@/context/PreferencesContext";
 
 type Props = {
   verse: VerseBoth;
@@ -11,7 +11,7 @@ type Props = {
 
 const VerseTranslation: React.FC<Props> = observer(({ verse }) => {
   const preferredTranslations =
-    QuranTranslationPreferences.getInstance().preferredTranslations;
+    usePreferences().quranTranslations.preferredTranslations;
 
   const t = useTranslations("Pages.Islam.Quran.Chapter.Verse.VerseTranslation");
 
