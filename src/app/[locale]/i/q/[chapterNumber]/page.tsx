@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
-import { BackendApi } from "@/tool/Fetchers/BackendApi";
+import { getChapter } from "@/tool/Fetchers/quranRequests";
 import Client from "@/app/[locale]/i/q/[chapterNumber]/client";
 import {
   breadcrumbJsonLd,
@@ -18,9 +18,7 @@ type Props = {
   params: Promise<{ chapterNumber: string; locale: string }>;
 };
 
-const getChapterData = cache(async (num: number) =>
-  BackendApi.ChapterController.get(num),
-);
+const getChapterData = cache(getChapter);
 
 const parseChapter = (raw: string): number | null => {
   const n = Number.parseInt(raw, 10);
