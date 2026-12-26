@@ -8,7 +8,7 @@ export enum Theme {
 }
 
 export const useTheme = () => {
-    const {theme: themeNatural, setTheme: setThemeNatural} = useThemeNatural();
+    const {resolvedTheme: themeNatural, setTheme: setThemeNatural} = useThemeNatural();
 
     const theme = themeNatural === "dark" ? Theme.DARK : Theme.LIGHT;
 
