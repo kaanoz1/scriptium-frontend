@@ -8,12 +8,11 @@ const findFont = (name: unknown): ArabicFont | undefined =>
 
 export class ArabicFontPreferences implements PreferenceStore {
   public readonly storageKey = "arabic_font_pref";
-  public readonly savesDefaults = false;
 
   private _font: ArabicFont = ARABIC_FONT_INSTANCES.Amiri;
 
   public constructor() {
-    makeAutoObservable(this, { storageKey: false, savesDefaults: false });
+    makeAutoObservable(this, { storageKey: false });
   }
 
   public restore(saved: unknown): boolean {

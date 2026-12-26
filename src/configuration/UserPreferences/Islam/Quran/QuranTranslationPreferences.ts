@@ -12,14 +12,14 @@ const DEFAULT_TRANSLATION_ID = 1;
 
 export class QuranTranslationPreferences implements PreferenceStore {
   public readonly storageKey = "quran_translation_prefs";
-  public readonly savesDefaults = true;
 
   private _allTranslations: Array<TranslationComplete> = [];
   private _preferredTranslations: Array<TranslationComplete> = [];
   private _savedIds: number[] | null = null;
+  private _isDefault = true;
 
   public constructor(private readonly locale: string) {
-    makeAutoObservable(this, { storageKey: false, savesDefaults: false });
+    makeAutoObservable(this, { storageKey: false });
   }
 
   public get isLoaded(): boolean {
@@ -45,14 +45,15 @@ export class QuranTranslationPreferences implements PreferenceStore {
 
   public restore(saved: unknown) {
     if (!Array.isArray(saved)) return;
-    this._savedIds = saved.filter((id): id is number => typeof id === "number");
+    this._savedIds = [
+      ...new Set(saved.filter((id): id is number => typeof id === "number")),
+    ];
     if (this.isLoaded) this.applySavedIds();
   }
 
   public snapshot(): number[] | null {
-    return this.isLoaded
-      ? this._preferredTranslations.map((t) => t.id)
-      : (this._savedIds?.slice() ?? null);
+    if (!this.isLoaded) return this._savedIds?.slice() ?? null;
+    return this._isDefault ? null : this._preferredTranslations.map((t) => t.id);
   }
 
   private applySavedIds() {
@@ -65,6 +66,7 @@ export class QuranTranslationPreferences implements PreferenceStore {
       this._allTranslations.find((t) => t.language.code === this.locale) ??
       this._allTranslations.find((t) => t.id === DEFAULT_TRANSLATION_ID);
 
+    this._isDefault = restored.length === 0;
     this._preferredTranslations =
       restored.length > 0 ? restored : fallback ? [fallback] : [];
   }
@@ -75,11 +77,12 @@ export class QuranTranslationPreferences implements PreferenceStore {
 
   public set preferredTranslations(value: Array<TranslationComplete>) {
     this._preferredTranslations = value;
+    this._isDefault = false;
   }
 
   public addPreferredTranslation(translation: TranslationComplete): void {
-    if (!this.preferredTranslations.some((t) => t.id === translation.id))
-      this.preferredTranslations.push(translation);
+    if (!this.isPreferred(translation))
+      this.preferredTranslations = [...this._preferredTranslations, translation];
   }
 
   public get allTranslations(): Array<TranslationComplete> {
@@ -105,7 +108,7 @@ export class QuranTranslationPreferences implements PreferenceStore {
 
   public removePreferred(translation: TranslationComplete): void {
     if (!this.canRemove) return;
-    this._preferredTranslations = this._preferredTranslations.filter(
+    this.preferredTranslations = this._preferredTranslations.filter(
       (t) => t.id !== translation.id,
     );
   }
@@ -116,7 +119,7 @@ export class QuranTranslationPreferences implements PreferenceStore {
       .map((id) => byId.get(id))
       .filter((t): t is TranslationComplete => t !== undefined);
     const rest = this._preferredTranslations.filter((t) => !ids.includes(t.id));
-    this._preferredTranslations = [...reordered, ...rest];
+    this.preferredTranslations = [...reordered, ...rest];
   }
 
   public move(translation: TranslationComplete, offset: number): void {
@@ -126,7 +129,7 @@ export class QuranTranslationPreferences implements PreferenceStore {
     if (to === from) return;
     const next = [...this._preferredTranslations];
     next.splice(to, 0, ...next.splice(from, 1));
-    this._preferredTranslations = next;
+    this.preferredTranslations = next;
   }
 
   public order<T extends HasTranslationId>(data: T[]): T[] {

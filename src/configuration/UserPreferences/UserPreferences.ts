@@ -64,14 +64,13 @@ export class UserPreferences {
   public connectToBrowser(): () => void {
     this.restoreFromStorage();
 
-    const disposers = this.stores.map((store) =>
+    const disposers: Array<() => void> = this.stores.map((store) =>
       reaction(
         () => store.snapshot(),
         (value) => {
           if (value !== null) writeStorage(store.storageKey, value);
         },
         {
-          fireImmediately: store.savesDefaults,
           equals: (a, b) => JSON.stringify(a) === JSON.stringify(b),
         },
       ),
@@ -85,6 +84,13 @@ export class UserPreferences {
         ),
       ),
     );
+
+    const onStorage = (event: StorageEvent) => {
+      const store = this.stores.find((s) => s.storageKey === event.key);
+      if (store) store.restore(readStorage(store.storageKey));
+    };
+    window.addEventListener("storage", onStorage);
+    disposers.push(() => window.removeEventListener("storage", onStorage));
 
     return () => disposers.forEach((dispose) => dispose());
   }

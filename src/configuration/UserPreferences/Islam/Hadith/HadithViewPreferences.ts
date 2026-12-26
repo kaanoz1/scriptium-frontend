@@ -6,7 +6,6 @@ export class HadithViewPreferences implements PreferenceStore {
   public static readonly MAX_FONT_SIZE = 56;
 
   public readonly storageKey = "hadith_view_prefs";
-  public readonly savesDefaults = false;
 
   private _fontSize = 26;
   private _showIsnad = true;
@@ -15,7 +14,7 @@ export class HadithViewPreferences implements PreferenceStore {
   private _highlightQuran = true;
 
   public constructor() {
-    makeAutoObservable(this, { storageKey: false, savesDefaults: false });
+    makeAutoObservable(this, { storageKey: false });
   }
 
   public restore(saved: unknown) {

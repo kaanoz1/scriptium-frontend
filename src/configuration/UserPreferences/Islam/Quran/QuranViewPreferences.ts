@@ -6,7 +6,6 @@ export class QuranViewPreferences implements PreferenceStore {
   public static readonly MIN_FONT_SIZE = 8;
 
   public readonly storageKey = "quran_view_prefs";
-  public readonly savesDefaults = false;
 
   private _fontSize = 32;
   private _shouldTranslationShown = true;
@@ -14,7 +13,7 @@ export class QuranViewPreferences implements PreferenceStore {
   private _shouldVerseTextShown = true;
 
   public constructor() {
-    makeAutoObservable(this, { storageKey: false, savesDefaults: false });
+    makeAutoObservable(this, { storageKey: false });
   }
 
   public restore(saved: unknown) {

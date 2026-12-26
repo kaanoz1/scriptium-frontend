@@ -16,14 +16,13 @@ const KNOWN_VARIATIONS: ReadonlySet<unknown> = new Set(
 
 export class QuranTextVariationPreferences implements PreferenceStore {
   public readonly storageKey = "quran_variation_prefs";
-  public readonly savesDefaults = false;
 
   private _preferredVariations: Array<QuranTextVariations> = [
     QuranTextVariations.Simple,
   ];
 
   public constructor() {
-    makeAutoObservable(this, { storageKey: false, savesDefaults: false });
+    makeAutoObservable(this, { storageKey: false });
   }
 
   public restore(saved: unknown) {
