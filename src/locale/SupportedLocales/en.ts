@@ -49,6 +49,7 @@ export const en: SystemLanguage = {
         Errors: {
           InvalidReference: "There is no such chapter or verse",
           InvalidQuery: "This text cannot be searched",
+          TooManyRequests: "You are searching too fast. Wait a few seconds and try again.",
           Failure: "The search failed. Please try again later.",
         },
       },

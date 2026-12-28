@@ -52,6 +52,7 @@ export const tr: SystemLanguage = {
         Errors: {
           InvalidReference: "Böyle bir sure veya ayet yok",
           InvalidQuery: "Bu metin aranamıyor",
+          TooManyRequests: "Çok hızlı arama yapıyorsunuz. Birkaç saniye bekleyip tekrar deneyin.",
           Failure: "Arama başarısız oldu. Lütfen daha sonra tekrar deneyin.",
         },
       },

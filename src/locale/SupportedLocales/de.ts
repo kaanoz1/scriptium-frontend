@@ -49,6 +49,7 @@ export const de: SystemLanguage = {
         Errors: {
           InvalidReference: "Diese Sure oder diesen Vers gibt es nicht",
           InvalidQuery: "Nach diesem Text kann nicht gesucht werden",
+          TooManyRequests: "Sie suchen zu schnell. Warten Sie ein paar Sekunden und versuchen Sie es erneut.",
           Failure: "Die Suche ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
         },
       },

@@ -48,6 +48,7 @@ export const zh: SystemLanguage = {
         Errors: {
           InvalidReference: "没有这一章或这一节",
           InvalidQuery: "无法搜索此文本",
+          TooManyRequests: "搜索过于频繁，请等几秒再试。",
           Failure: "搜索失败，请稍后再试。",
         },
       },

@@ -51,6 +51,7 @@ export type SystemLanguage = {
         Errors: {
           InvalidReference: string;
           InvalidQuery: string;
+          TooManyRequests: string;
           Failure: string;
         };
       };
