@@ -7,6 +7,7 @@ import { intInRange, positiveInt, SearchParams } from "@/app/[locale]/i/h/ao/com
 import { ensurePage } from "@/app/[locale]/i/h/ao/components/ensurePage";
 import { statusView } from "@/util/components/Error/statusView";
 import { breadcrumbJsonLd, buildMetadata, crumbs, errorMetadata, jarhTadilCrumbs, JsonLd } from "@/lib/seo";
+import { shortName } from "@/util/Islam/Hadith/names";
 
 type Props = { params: Promise<{ locale: string; id: string }>; searchParams: SearchParams };
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const subject = n.deathYear ? t("Narrator.WithDeath", { subject: named, year: n.deathYear }) : named;
   const sp = await searchParams;
   return buildMetadata({
-    title: t("Narrator.Title", { name: n.nickname || n.name }),
+    title: t("Narrator.Title", { name: shortName(n) }),
     description: t("Narrator.Description", {
       subject,
       hadiths: n.hadithCount,
@@ -64,7 +65,7 @@ const Page: NextPage<Props> = async ({ params, searchParams }) => {
           breadcrumbJsonLd([
             ...jarhTadilCrumbs(locale),
             crumbs.narrators(locale),
-            { name: n.nickname || n.name, path: `/${locale}/i/jt/ao/narrator/${n.id}` },
+            { name: shortName(n), path: `/${locale}/i/jt/ao/narrator/${n.id}` },
           ]),
           {
             "@context": "https://schema.org",
@@ -75,7 +76,7 @@ const Page: NextPage<Props> = async ({ params, searchParams }) => {
           },
         ]}
       />
-      <Client narrator={n} hadiths={hadiths.data} activeBook={book} />
+      <Client narrator={n} hadiths={hadiths.data} />
     </>
   );
 };
