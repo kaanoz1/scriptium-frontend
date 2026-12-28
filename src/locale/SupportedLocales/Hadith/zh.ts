@@ -104,6 +104,92 @@ export const zhHadith: HadithMessages = {
     Suspected: "涉嫌说谎",
     AttributedWithLying: "被指说谎",
   },
+  Books: {
+    Collections: {
+      SixBooks: {
+        Name: "六大圣训集",
+        Description: "最受倚重的六部圣训集：布哈里、穆斯林、提尔米济、艾布·达乌德、奈萨仪和伊本·马哲。",
+      },
+      NineBooks: {
+        Name: "九大圣训集",
+        Description: "六大圣训集加上达里米的《圣训集》、马立克的《穆宛塔》和艾哈迈德·本·罕百里的《穆斯奈德》。",
+      },
+    },
+    Genres: {
+      SahihAndMustakhraj: {
+        Name: "健全圣训集与增补传述集",
+        Description: "健全圣训集只收录编者认为健全的圣训；增补传述集则以其他传述系统重新传述前人著作中的圣训。",
+      },
+      SunanAndMuwatta: {
+        Name: "圣训律例集与穆宛塔",
+        Description: "按教法章节编排的著作；《穆宛塔》还收录圣门弟子和再传弟子的见解。",
+      },
+      Musnad: {
+        Name: "穆斯奈德",
+        Description: "按传述圣训的圣门弟子编排的著作。",
+      },
+      MusannafAndJami: {
+        Name: "分类汇编与综合集",
+        Description: "早期按主题编排的著作；分类汇编中还有大量圣门弟子和再传弟子的言论。",
+      },
+      MujamAndMashyakha: {
+        Name: "名录集与师承录",
+        Description: "按老师或圣门弟子的名字编排的著作，通常依字母顺序。",
+      },
+      JuzAndFawaid: {
+        Name: "单篇与精选集",
+        Description: "围绕单一主题或单个传述人的短篇著作，以及精选传述。",
+      },
+      Amali: {
+        Name: "听写集",
+        Description: "学者在讲学时口授、由学生记录的圣训。",
+      },
+      HadithSciences: {
+        Name: "圣训学",
+        Description: "关于圣训方法、生僻词语、传述人以及传述系统隐蔽缺陷的著作。",
+      },
+      Aqidah: {
+        Name: "信仰学",
+        Description: "以传述阐明信仰问题的著作。",
+      },
+      Fiqh: {
+        Name: "教法学",
+        Description: "讨论教法判断及其所依据传述的著作。",
+      },
+      Tafsir: {
+        Name: "古兰经注",
+        Description: "以传述解释古兰经经文的著作。",
+      },
+      QuranSciences: {
+        Name: "古兰经学",
+        Description: "关于诵读法、降示背景、停止经文和古兰经汇编的著作。",
+      },
+      SirahAndShamail: {
+        Name: "先知传记与品貌",
+        Description: "关于先知的生平、品德及其圣品迹象的著作。",
+      },
+      BiographyAndHistory: {
+        Name: "传记与历史",
+        Description: "关于传述人和学者生平以及城市历史的著作。",
+      },
+      Manaqib: {
+        Name: "圣门弟子的美德",
+        Description: "收集有关圣门弟子美德之传述的著作。",
+      },
+      ZuhdAndRaqaiq: {
+        Name: "淡泊与虔诚",
+        Description: "关于淡泊今世、祈祷、求知和柔化心灵的著作。",
+      },
+      Akhlaq: {
+        Name: "道德",
+        Description: "关于良好与恶劣品性以及礼仪的著作。",
+      },
+      Mawduat: {
+        Name: "伪造传述",
+        Description: "告诫人们提防伪造传述及其散布者的著作。",
+      },
+    },
+  },
   Corpus: {
     Eyebrow: "仅阿拉伯文",
     Title: "圣训库",

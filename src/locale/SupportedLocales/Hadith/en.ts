@@ -106,6 +106,92 @@ export const enHadith = {
     Suspected: "Suspected of lying",
     AttributedWithLying: "Attributed with lying",
   },
+  Books: {
+    Collections: {
+      SixBooks: {
+        Name: "The Six Books",
+        Description: "The six most relied-upon hadith collections: al-Bukhari, Muslim, al-Tirmidhi, Abu Dawud, al-Nasa'i and Ibn Majah.",
+      },
+      NineBooks: {
+        Name: "The Nine Books",
+        Description: "The Six Books together with the Sunan of al-Darimi, the Muwatta of Malik and the Musnad of Ahmad ibn Hanbal.",
+      },
+    },
+    Genres: {
+      SahihAndMustakhraj: {
+        Name: "Sahihs and mustakhrajs",
+        Description: "Sahihs gather only hadiths their authors judged sound; mustakhrajs narrate the hadiths of an earlier book again through other chains.",
+      },
+      SunanAndMuwatta: {
+        Name: "Sunan and Muwattas",
+        Description: "Works arranged by the chapters of law; the Muwatta also records the views of the companions and successors.",
+      },
+      Musnad: {
+        Name: "Musnads",
+        Description: "Works that arrange hadiths by the companion who narrated them.",
+      },
+      MusannafAndJami: {
+        Name: "Musannafs and jamis",
+        Description: "Early works arranged by subject; the musannafs also hold many sayings of the companions and successors.",
+      },
+      MujamAndMashyakha: {
+        Name: "Mu'jams and mashyakhas",
+        Description: "Works arranged by the names of teachers or companions, usually in alphabetical order.",
+      },
+      JuzAndFawaid: {
+        Name: "Juz' and fawa'id works",
+        Description: "Short works on a single subject or narrator, and selections of notable narrations.",
+      },
+      Amali: {
+        Name: "Amali",
+        Description: "Hadiths written down as a scholar dictated them in teaching sessions.",
+      },
+      HadithSciences: {
+        Name: "Hadith sciences",
+        Description: "Works on the method of hadith, its rare words, its narrators and hidden defects in its chains.",
+      },
+      Aqidah: {
+        Name: "Creed",
+        Description: "Works that set out matters of belief through narrations.",
+      },
+      Fiqh: {
+        Name: "Law",
+        Description: "Works that discuss legal rulings and the narrations they rest on.",
+      },
+      Tafsir: {
+        Name: "Qur'an commentary",
+        Description: "Works that explain the verses of the Qur'an through narrations.",
+      },
+      QuranSciences: {
+        Name: "Qur'anic sciences",
+        Description: "Works on the readings, the occasions of revelation, abrogation and the compilation of the Qur'an.",
+      },
+      SirahAndShamail: {
+        Name: "Sira and shama'il",
+        Description: "Works on the life of the Prophet, his character and the signs of his prophethood.",
+      },
+      BiographyAndHistory: {
+        Name: "Biographies and histories",
+        Description: "Works on the lives of narrators and scholars and on the history of cities.",
+      },
+      Manaqib: {
+        Name: "Virtues of the companions",
+        Description: "Works that gather the narrations on the merits of the companions.",
+      },
+      ZuhdAndRaqaiq: {
+        Name: "Asceticism and piety",
+        Description: "Works on detachment from the world, supplication, knowledge and softening the heart.",
+      },
+      Akhlaq: {
+        Name: "Ethics",
+        Description: "Works on good and bad character and on manners.",
+      },
+      Mawduat: {
+        Name: "Fabricated reports",
+        Description: "Works that warn against invented reports and those who spread them.",
+      },
+    },
+  },
   Corpus: {
     Eyebrow: "Arabic only",
     Title: "Hadith Corpus",

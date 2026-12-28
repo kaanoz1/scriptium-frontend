@@ -105,6 +105,92 @@ export const trHadith: HadithMessages = {
     Suspected: "Müttehem (yalan şüphesi)",
     AttributedWithLying: "Yalancılıkla itham edilmiş",
   },
+  Books: {
+    Collections: {
+      SixBooks: {
+        Name: "Kütüb-i Sitte",
+        Description: "En çok itibar edilen altı hadis kitabı: Buhari, Müslim, Tirmizi, Ebu Davud, Nesai ve İbn Mace.",
+      },
+      NineBooks: {
+        Name: "Kütüb-i Tis'a",
+        Description: "Kütüb-i Sitte'ye Darimi'nin Sünen'i, Malik'in Muvatta'ı ve Ahmed b. Hanbel'in Müsned'i eklenerek oluşan dokuz kitap.",
+      },
+    },
+    Genres: {
+      SahihAndMustakhraj: {
+        Name: "Sahihler ve müstahrecler",
+        Description: "Sahihler, müellifinin yalnızca sahih saydığı hadisleri toplar; müstahrecler, önceki bir kitabın hadislerini başka senedlerle yeniden rivayet eder.",
+      },
+      SunanAndMuwatta: {
+        Name: "Sünenler ve muvattalar",
+        Description: "Hadisleri fıkıh konularına göre sıralayan eserler; Muvatta, sahabe ve tâbiîn görüşlerine de yer verir.",
+      },
+      Musnad: {
+        Name: "Müsnedler",
+        Description: "Hadisleri, onları rivayet eden sahabiye göre sıralayan eserler.",
+      },
+      MusannafAndJami: {
+        Name: "Musannefler ve câmiler",
+        Description: "Konulara göre düzenlenmiş erken dönem eserleri; musanneflerde sahabe ve tâbiîn sözleri de çoktur.",
+      },
+      MujamAndMashyakha: {
+        Name: "Mu'cemler ve meşyehalar",
+        Description: "Hocaların veya sahabilerin adına göre, çoğunlukla alfabetik sıralanan eserler.",
+      },
+      JuzAndFawaid: {
+        Name: "Cüzler ve fevâid",
+        Description: "Tek bir konuya veya raviye ayrılmış kısa eserler ile seçme rivayetler.",
+      },
+      Amali: {
+        Name: "Emâlî",
+        Description: "Bir âlimin ders meclislerinde yazdırdığı hadisler.",
+      },
+      HadithSciences: {
+        Name: "Hadis ilimleri",
+        Description: "Hadis usulü, hadislerdeki nadir kelimeler, raviler ve senedlerdeki gizli kusurlar üzerine eserler.",
+      },
+      Aqidah: {
+        Name: "Akaid",
+        Description: "İnanç konularını rivayetlerle ele alan eserler.",
+      },
+      Fiqh: {
+        Name: "Fıkıh",
+        Description: "Fıkhî hükümleri ve dayandıkları rivayetleri inceleyen eserler.",
+      },
+      Tafsir: {
+        Name: "Tefsir",
+        Description: "Kur'an ayetlerini rivayetlerle açıklayan eserler.",
+      },
+      QuranSciences: {
+        Name: "Kur'an ilimleri",
+        Description: "Kıraat, nüzul sebepleri, nesih ve mushafın derlenmesi üzerine eserler.",
+      },
+      SirahAndShamail: {
+        Name: "Siyer ve şemâil",
+        Description: "Peygamber'in hayatı, ahlakı ve nübüvvetinin delilleri üzerine eserler.",
+      },
+      BiographyAndHistory: {
+        Name: "Biyografi ve tarih",
+        Description: "Ravilerin ve âlimlerin hayatları ile şehirlerin tarihi üzerine eserler.",
+      },
+      Manaqib: {
+        Name: "Sahabenin faziletleri",
+        Description: "Sahabilerin faziletlerine dair rivayetleri toplayan eserler.",
+      },
+      ZuhdAndRaqaiq: {
+        Name: "Zühd ve rekaik",
+        Description: "Dünyaya bağlanmamak, dua, ilim ve kalbi yumuşatan konular üzerine eserler.",
+      },
+      Akhlaq: {
+        Name: "Ahlak",
+        Description: "Güzel ve kötü huylar ile edep üzerine eserler.",
+      },
+      Mawduat: {
+        Name: "Uydurma rivayetler",
+        Description: "Uydurma rivayetlere ve onları yayanlara karşı uyaran eserler.",
+      },
+    },
+  },
   Corpus: {
     Eyebrow: "Yalnızca Arapça",
     Title: "Hadis Külliyatı",

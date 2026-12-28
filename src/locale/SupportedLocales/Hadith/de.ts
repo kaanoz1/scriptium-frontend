@@ -106,6 +106,92 @@ export const deHadith: HadithMessages = {
     Suspected: "Der Lüge verdächtigt",
     AttributedWithLying: "Der Lüge bezichtigt",
   },
+  Books: {
+    Collections: {
+      SixBooks: {
+        Name: "Die sechs Bücher",
+        Description: "Die sechs angesehensten Hadith-Sammlungen: al-Bukhari, Muslim, at-Tirmidhi, Abu Dawud, an-Nasa'i und Ibn Madscha.",
+      },
+      NineBooks: {
+        Name: "Die neun Bücher",
+        Description: "Die sechs Bücher zusammen mit den Sunan von ad-Darimi, dem Muwatta von Malik und dem Musnad von Ahmad ibn Hanbal.",
+      },
+    },
+    Genres: {
+      SahihAndMustakhraj: {
+        Name: "Sahih-Werke und Mustachradsch",
+        Description: "Sahih-Werke enthalten nur Hadithe, die ihr Verfasser für authentisch hielt; Mustachradsch-Werke überliefern die Hadithe eines früheren Buches über andere Ketten.",
+      },
+      SunanAndMuwatta: {
+        Name: "Sunan und Muwatta",
+        Description: "Nach den Kapiteln des Rechts geordnete Werke; der Muwatta enthält auch die Ansichten der Gefährten und Nachfolger.",
+      },
+      Musnad: {
+        Name: "Musnad-Werke",
+        Description: "Werke, die Hadithe nach dem überliefernden Gefährten ordnen.",
+      },
+      MusannafAndJami: {
+        Name: "Musannaf- und Dschami-Werke",
+        Description: "Frühe, nach Themen geordnete Werke; die Musannaf-Werke enthalten auch viele Aussprüche der Gefährten und Nachfolger.",
+      },
+      MujamAndMashyakha: {
+        Name: "Mu'dscham und Maschyacha",
+        Description: "Nach den Namen der Lehrer oder Gefährten geordnete Werke, meist alphabetisch.",
+      },
+      JuzAndFawaid: {
+        Name: "Dschuz' und Fawa'id",
+        Description: "Kurze Werke zu einem einzelnen Thema oder Überlieferer sowie ausgewählte Überlieferungen.",
+      },
+      Amali: {
+        Name: "Amali",
+        Description: "Hadithe, die ein Gelehrter in Lehrsitzungen diktierte.",
+      },
+      HadithSciences: {
+        Name: "Hadithwissenschaften",
+        Description: "Werke zur Methodik, zu seltenen Wörtern, zu Überlieferern und verborgenen Mängeln der Ketten.",
+      },
+      Aqidah: {
+        Name: "Glaubenslehre",
+        Description: "Werke, die Glaubensfragen anhand von Überlieferungen darlegen.",
+      },
+      Fiqh: {
+        Name: "Recht",
+        Description: "Werke über Rechtsurteile und die Überlieferungen, auf denen sie beruhen.",
+      },
+      Tafsir: {
+        Name: "Koranauslegung",
+        Description: "Werke, die die Verse des Korans durch Überlieferungen erklären.",
+      },
+      QuranSciences: {
+        Name: "Koranwissenschaften",
+        Description: "Werke zu Lesarten, Offenbarungsanlässen, Abrogation und Zusammenstellung des Korans.",
+      },
+      SirahAndShamail: {
+        Name: "Sira und Schama'il",
+        Description: "Werke über das Leben des Propheten, seinen Charakter und die Zeichen seines Prophetentums.",
+      },
+      BiographyAndHistory: {
+        Name: "Biografien und Geschichte",
+        Description: "Werke über das Leben der Überlieferer und Gelehrten und die Geschichte von Städten.",
+      },
+      Manaqib: {
+        Name: "Vorzüge der Gefährten",
+        Description: "Werke, die Überlieferungen über die Verdienste der Gefährten sammeln.",
+      },
+      ZuhdAndRaqaiq: {
+        Name: "Askese und Frömmigkeit",
+        Description: "Werke über Weltentsagung, Bittgebet, Wissen und das Erweichen des Herzens.",
+      },
+      Akhlaq: {
+        Name: "Ethik",
+        Description: "Werke über gute und schlechte Eigenschaften und über gutes Benehmen.",
+      },
+      Mawduat: {
+        Name: "Erfundene Berichte",
+        Description: "Werke, die vor erfundenen Berichten und ihren Verbreitern warnen.",
+      },
+    },
+  },
   Corpus: {
     Eyebrow: "Nur Arabisch",
     Title: "Hadith-Korpus",
