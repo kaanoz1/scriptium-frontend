@@ -44,6 +44,7 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
 
   const preferredTranslations =
     usePreferences().quranTranslations.preferredTranslations;
+  const variations = usePreferences().quranTextVariations.preferredVariations;
 
   const getShareText = () =>
     ClientUtils.Islam.Quran.Verse.createVerseShareText(
@@ -52,6 +53,7 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
       preferredTranslations,
       locale,
       qt("this"),
+      variations,
     );
 
   return (
@@ -71,8 +73,9 @@ const VerseBox: React.FC<Props> = observer(({ chapter, verse }) => {
         <div className="flex gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
           <ShareButton
             getShareText={getShareText}
-              shareUrl={`${SITE_URL}/${locale}/i/q/${chapterNumber}/${verseNumber}`}
-            />
+            arabicLines={variations.map((variation) => verse[variation])}
+            shareUrl={`${SITE_URL}/${locale}/i/q/${chapterNumber}/${verseNumber}`}
+          />
 
           <Button variant="ghost" size="icon" asChild>
             <LoadingLink

@@ -1,7 +1,10 @@
 "use client";
 
 import React, {useRef, useState} from "react";
+import {observer} from "mobx-react-lite";
 import {useTranslations} from "next-intl";
+import {usePreferences} from "@/context/PreferencesContext";
+import {cn} from "@/lib/utils";
 import {LuCopy} from "react-icons/lu";
 import {FaLink, FaThreads, FaWhatsapp, FaXTwitter} from "react-icons/fa6";
 import {Button} from "@/components/ui/button";
@@ -12,11 +15,12 @@ import {
 import {GoShareAndroid} from "react-icons/go";
 import {toast} from "sonner";
 
-type Props = { getShareText: () => string; shareUrl: string; }
+type Props = { getShareText: () => string; shareUrl: string; arabicLines?: string[]; }
 
-type ContentProps = { shareText: string; shareUrl: string; }
+type ContentProps = { shareText: string; shareUrl: string; arabicLines: string[]; }
 
-const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
+const ShareDialogBody: React.FC<ContentProps> = observer(({shareText, shareUrl, arabicLines}) => {
+    const arabicFont = usePreferences().arabicFont.font;
     const t = useTranslations("Pages.Islam.Quran.Chapter.Components.VerseContainer.VerseContainerHeader.UtilToolButtons.ShareButton");
 
     const copy = async (content: string, successMessage: string) => {
@@ -37,7 +41,14 @@ const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
 
                 <div className="min-w-0 space-y-4 py-4">
                     <p className="whitespace-pre-wrap wrap-anywhere rounded-lg border border-input bg-muted/50 px-3 py-2.5 leading-relaxed [unicode-bidi:plaintext]">
-                        {shareText}
+                        {shareText.split("\n").map((line, i) => (
+                            <React.Fragment key={i}>
+                                {i > 0 && "\n"}
+                                {arabicLines.includes(line) ? (
+                                    <span lang="ar" className={cn("text-2xl leading-loose", arabicFont.className)}>{line}</span>
+                                ) : line}
+                            </React.Fragment>
+                        ))}
                     </p>
 
                     <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
@@ -86,9 +97,9 @@ const ShareDialogBody: React.FC<ContentProps> = ({shareText, shareUrl}) => {
                 </DialogFooter>
         </>
     );
-}
+});
 
-const ShareButton: React.FC<Props> = ({getShareText, shareUrl}) => {
+const ShareButton: React.FC<Props> = ({getShareText, shareUrl, arabicLines = []}) => {
     const lt = useTranslations("Terms.Labels");
     const triggerRef = useRef<HTMLButtonElement>(null);
     const [shareText, setShareText] = useState<string | null>(null);
@@ -121,7 +132,7 @@ const ShareButton: React.FC<Props> = ({getShareText, shareUrl}) => {
                             triggerRef.current?.focus();
                         }}
                     >
-                        <ShareDialogBody shareText={shareText} shareUrl={shareUrl}/>
+                        <ShareDialogBody shareText={shareText} shareUrl={shareUrl} arabicLines={arabicLines}/>
                     </DialogContent>
                 </Dialog>
             )}

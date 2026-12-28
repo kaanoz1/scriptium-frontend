@@ -28,6 +28,7 @@ const UtilToolButtons: React.FC<Props> = observer(({verse}) => {
     const t = useTranslations("Terms.Islam.Quran");
     const chapter = verse.chapter;
     const preferredTranslations = usePreferences().quranTranslations.preferredTranslations;
+    const variations = usePreferences().quranTextVariations.preferredVariations;
 
     const getShareText = () => ClientUtils.Islam.Quran.Verse.createVerseShareText(
         chapter,
@@ -35,6 +36,7 @@ const UtilToolButtons: React.FC<Props> = observer(({verse}) => {
         preferredTranslations,
         locale,
         t("this"),
+        variations,
     );
 
     return (
@@ -43,6 +45,7 @@ const UtilToolButtons: React.FC<Props> = observer(({verse}) => {
             <AudioPlayButton/>
             <ShareButton
                 getShareText={getShareText}
+                arabicLines={variations.map((variation) => verse[variation])}
                 shareUrl={`${SITE_URL}/${locale}/i/q/${chapter.sequence}/${verse.sequence}`}
             />
 
