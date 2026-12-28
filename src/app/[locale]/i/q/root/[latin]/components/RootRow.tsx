@@ -34,7 +34,7 @@ const RootRow: React.FC<Props> = observer(({ word, accordionValue: value }) => {
             value={value}
             className="mb-2 rounded-2xl border border-border/60 bg-card/90 px-3 transition-colors last:border-b data-[state=open]:border-emerald-500/40 data-[state=open]:bg-card sm:px-5"
         >
-            <AccordionTrigger className="hover:no-underline py-4">
+            <AccordionTrigger className="hover:no-underline items-center py-3">
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-left w-full pr-4">
 
                     <Badge variant="outline" className="shrink-0 rounded-full border-border/60 bg-background/60 font-mono text-[11px] tabular-nums text-muted-foreground">
@@ -51,7 +51,7 @@ const RootRow: React.FC<Props> = observer(({ word, accordionValue: value }) => {
                     </div>
 
                     <div className="ml-auto shrink-0 pl-2">
-                        <span className={`text-3xl font-medium text-foreground ${arabicFont.className}`} dir="rtl">
+                        <span className={`block py-1 text-3xl leading-[1.7] font-medium text-foreground ${arabicFont.className}`} dir="rtl">
                             {wordText}
                         </span>
                     </div>
