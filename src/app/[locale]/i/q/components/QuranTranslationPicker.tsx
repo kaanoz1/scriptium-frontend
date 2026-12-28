@@ -47,8 +47,8 @@ const PreferredRow: React.FC<PreferredRowProps> = observer(
         value={translation.id}
         dragListener={false}
         dragControls={dragControls}
-        className="relative flex items-center gap-2 rounded-md border border-primary/40 bg-background p-2 pr-1"
-        whileDrag={{ scale: 1.02, boxShadow: "0 8px 24px rgb(0 0 0 / 0.15)", zIndex: 1 }}
+        className="relative flex items-center gap-2 rounded-md border border-border bg-muted/50 p-2 pr-1"
+        whileDrag={{ scale: 1.02, backgroundColor: "var(--muted)", boxShadow: "0 8px 24px rgb(0 0 0 / 0.15)", zIndex: 1 }}
       >
         <button
           type="button"
@@ -214,7 +214,7 @@ const QuranTranslationPicker: React.FC<Props> = observer(({ query, onQueryChange
               <div key={group.code} role="group" aria-labelledby={`translation-picker-lang-${group.code}`}>
                 <h4
                   id={`translation-picker-lang-${group.code}`}
-                  className="sticky top-0 z-10 flex items-center gap-2 bg-background/95 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground backdrop-blur"
+                  className="sticky top-0 z-10 flex items-center gap-2 bg-popover py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                 >
                   {group.label}
                   <span className="rounded-full bg-muted px-1.5 font-mono text-[10px] tabular-nums">
@@ -233,7 +233,7 @@ const QuranTranslationPicker: React.FC<Props> = observer(({ query, onQueryChange
                           className={cn(
                             "flex items-start gap-3 rounded-md border p-2.5 transition-colors",
                             locked ? "cursor-not-allowed" : "cursor-pointer",
-                            checked ? "border-primary bg-primary/5" : "border-border hover:bg-accent/50",
+                            checked ? "border-foreground/30 bg-muted/50" : "border-border hover:bg-accent/50",
                           )}
                         >
                           <Checkbox
