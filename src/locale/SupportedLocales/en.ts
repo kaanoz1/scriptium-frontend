@@ -132,13 +132,10 @@ export const en: SystemLanguage = {
     Statistics: enStatistics,
     Home: {
       HeroSubtitle: "Theology library.",
-      Eyebrow: "Open theology library",
+      Eyebrow: "Theology library",
       CollectionTitle: "Traditions",
-      CollectionDescription:
-        "Choose a tradition to explore its sacred texts and scholarship.",
-      Explore: "Explore",
+      Open: "Open",
       ComingSoon: "Coming soon",
-      QuickAccess: "Jump in",
       QuickLinks: {
         Quran: "The Noble Qur'an",
         Bible: "Bible",
@@ -146,21 +143,12 @@ export const en: SystemLanguage = {
       },
       IslamCard: {
         Title: "Islam",
-        NativeTitle: "الإسلام",
-        Description:
-          "The Qur'an and the classical Islamic sciences: tafsir, hadith, fiqh, kalam and more.",
       },
       ChristianityCard: {
         Title: "Christianity",
-        NativeTitle: "Χριστιανισμός",
-        Description:
-          "The Old and New Testaments with comparative translation analysis.",
       },
       JudaismCard: {
         Title: "Judaism",
-        NativeTitle: "יהדות",
-        Description:
-          "The Torah and the Hebrew scriptures with cross-linguistic tools.",
       },
       HinduismCard: {
         Title: "Hinduism",

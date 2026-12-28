@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { LuArrowUpRight, LuLock } from "react-icons/lu";
 import SearchBar from "@/components/Navbar/SearchBar";
 import LoadingLink from "@/components/LoadingLink";
+import HeroOrbit from "./HeroOrbit";
 import {
   Tooltip,
   TooltipContent,
@@ -23,6 +24,7 @@ type QuickLink = {
 const HeroSection = () => {
   const t = useTranslations("Pages.Home");
   const mt = useTranslations("Pages.Home.Messages");
+  const jt = useTranslations("Pages.Judaism.Index.Sciences");
   const locale = useLocale();
 
   const quickLinks: QuickLink[] = [
@@ -40,14 +42,15 @@ const HeroSection = () => {
     },
     {
       label: t("QuickLinks.Tanakh"),
-      ref: "תנ״ך",
+      ref: jt("Tanakh.NativeTitle"),
       href: `/${locale}/j`,
       isActive: false,
     },
   ];
 
   return (
-    <div className="flex w-full flex-col items-center gap-8 text-center">
+    <div className="relative flex w-full flex-col items-center gap-8 text-center">
+      <HeroOrbit />
       <div className="space-y-5">
         <h1
           className={cn(
@@ -75,9 +78,6 @@ const HeroSection = () => {
       <div
         className="flex flex-wrap items-center justify-center gap-2"
       >
-        <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/70">
-          {t("QuickAccess")}
-        </span>
         <TooltipProvider>
           {quickLinks.map((link) =>
             link.isActive ? (

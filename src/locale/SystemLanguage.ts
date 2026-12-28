@@ -139,10 +139,8 @@ export type SystemLanguage = {
       HeroSubtitle: string;
       Eyebrow: string;
       CollectionTitle: string;
-      CollectionDescription: string;
-      Explore: string;
+      Open: string;
       ComingSoon: string;
-      QuickAccess: string;
       QuickLinks: {
         Quran: string;
         Bible: string;
@@ -150,18 +148,12 @@ export type SystemLanguage = {
       };
       IslamCard: {
         Title: string;
-        NativeTitle: string;
-        Description: string;
       };
       ChristianityCard: {
         Title: string;
-        NativeTitle: string;
-        Description: string;
       };
       JudaismCard: {
         Title: string;
-        NativeTitle: string;
-        Description: string;
       };
       HinduismCard: {
         Title: string;

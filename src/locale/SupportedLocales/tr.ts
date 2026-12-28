@@ -137,13 +137,10 @@ export const tr: SystemLanguage = {
     Statistics: trStatistics,
     Home: {
       HeroSubtitle: "Evrensel teoloji kütüphanesi.",
-      Eyebrow: "Açık teoloji kütüphanesi",
-      CollectionTitle: "Gelenekler",
-      CollectionDescription:
-        "Kutsal metinlerini ve ilmi mirasını keşfetmek için bir gelenek seçin.",
-      Explore: "Keşfet",
+      Eyebrow: "Teoloji kütüphanesi",
+      CollectionTitle: "İnançlar",
+      Open: "Aç",
       ComingSoon: "Yakında",
-      QuickAccess: "Hızlı erişim",
       QuickLinks: {
         Quran: "Kur'an-ı Kerim",
         Bible: "İncil",
@@ -151,20 +148,12 @@ export const tr: SystemLanguage = {
       },
       IslamCard: {
         Title: "İslam",
-        NativeTitle: "الإسلام",
-        Description:
-          "Kur'an-ı Kerim ve klasik İslami ilimler: tefsir, hadis, fıkıh, kelam ve dahası.",
       },
       ChristianityCard: {
         Title: "Hristiyanlık",
-        NativeTitle: "Χριστιανισμός",
-        Description: "Eski ve Yeni Ahit, karşılaştırmalı çeviri analiziyle.",
       },
       JudaismCard: {
         Title: "Yahudilik",
-        NativeTitle: "יהדות",
-        Description:
-          "Tevrat ve İbranice kutsal metinler, dillerarası araçlarla.",
       },
       HinduismCard: {
         Title: "Hinduizm",

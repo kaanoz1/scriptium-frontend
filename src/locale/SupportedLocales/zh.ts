@@ -130,12 +130,10 @@ export const zh: SystemLanguage = {
     Statistics: zhStatistics,
     Home: {
       HeroSubtitle: "神学图书馆。",
-      Eyebrow: "开放的神学图书馆",
+      Eyebrow: "神学图书馆",
       CollectionTitle: "宗教传统",
-      CollectionDescription: "选择一个宗教传统，探索它的经典与学术。",
-      Explore: "探索",
+      Open: "打开",
       ComingSoon: "即将推出",
-      QuickAccess: "快速入口",
       QuickLinks: {
         Quran: "尊贵的古兰经",
         Bible: "圣经",
@@ -143,18 +141,12 @@ export const zh: SystemLanguage = {
       },
       IslamCard: {
         Title: "伊斯兰教",
-        NativeTitle: "الإسلام",
-        Description: "古兰经与古典伊斯兰学科：经注学、圣训学、教法学、认主学等。",
       },
       ChristianityCard: {
         Title: "基督教",
-        NativeTitle: "Χριστιανισμός",
-        Description: "旧约与新约，附译本比较分析。",
       },
       JudaismCard: {
         Title: "犹太教",
-        NativeTitle: "יהדות",
-        Description: "妥拉与希伯来经卷，附跨语言研究工具。",
       },
       HinduismCard: {
         Title: "印度教",

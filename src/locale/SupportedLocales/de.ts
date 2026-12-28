@@ -131,13 +131,10 @@ export const de: SystemLanguage = {
     Statistics: deStatistics,
     Home: {
       HeroSubtitle: "Theologische Bibliothek.",
-      Eyebrow: "Offene theologische Bibliothek",
+      Eyebrow: "Theologische Bibliothek",
       CollectionTitle: "Traditionen",
-      CollectionDescription:
-        "Wählen Sie eine Tradition, um ihre heiligen Schriften und ihre Gelehrsamkeit zu entdecken.",
-      Explore: "Entdecken",
+      Open: "Öffnen",
       ComingSoon: "Demnächst",
-      QuickAccess: "Direkt einsteigen",
       QuickLinks: {
         Quran: "Der edle Koran",
         Bible: "Bibel",
@@ -145,19 +142,12 @@ export const de: SystemLanguage = {
       },
       IslamCard: {
         Title: "Islam",
-        NativeTitle: "الإسلام",
-        Description:
-          "Der Koran und die klassischen islamischen Wissenschaften: Tafsir, Hadith, Fiqh, Kalam und mehr.",
       },
       ChristianityCard: {
         Title: "Christentum",
-        NativeTitle: "Χριστιανισμός",
-        Description: "Altes und Neues Testament mit vergleichender Analyse der Übersetzungen.",
       },
       JudaismCard: {
         Title: "Judentum",
-        NativeTitle: "יהדות",
-        Description: "Die Tora und die hebräischen Schriften mit sprachübergreifenden Werkzeugen.",
       },
       HinduismCard: {
         Title: "Hinduismus",
