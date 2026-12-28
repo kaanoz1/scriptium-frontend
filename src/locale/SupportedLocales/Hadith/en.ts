@@ -58,12 +58,13 @@ export const enHadith = {
     Copied: "Link copied",
     GradeTooltip:
       "Grades come from the source database and reflect its assessment of the chains; scholars may differ.",
-    GradeExplanation:
-      "The grade (hukm) is the verdict on a narration's authenticity, mostly decided by its chain: sahih (sound) and hasan (good) are acceptable, da'if (weak) and below are not, mawdu' is fabricated. Mawquf and maqtu' mark reports that stop at a companion or a successor. Grades are the source's; scholars may differ.",
+    GradeNote: "Grades are taken from the <source>database</source>. They are not Scriptium's own judgement.",
+    RankNote: "Narrator grades are taken from the <source>database</source>. They are not Scriptium's own judgement.",
+    NarratorNote: "The narrator's grade and the grades of the hadiths are taken from the <source>database</source>. They are not Scriptium's own judgement.",
     RankTooltip:
       "Narrator grade on the source's twelve-step scale, with the verbal judgement shown in Arabic.",
     SourceNote:
-      "Texts, chains, grades and narrator data come from an Arabic hadith database (2017 snapshot) and are shown as published there. Grades are the source's assessment, not a ruling by Scriptium; consult the specialists for religious questions.",
+      "Texts, chains, grades and narrator data come from an <source>Arabic hadith database</source> (2017 snapshot) and are shown as published there. Grades are the source's assessment, not a ruling by Scriptium; consult the specialists for religious questions.",
   },
   Grades: {
     NoChain: "No chain",

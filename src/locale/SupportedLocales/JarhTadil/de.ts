@@ -34,8 +34,6 @@ export const deJarhTadil: JarhTadilMessages = {
     Critics: "Kritiker",
     Links: "Lehrer-Schüler-Verbindungen",
     RankDistribution: "Überlieferer nach Rang",
-    RankDistributionDescription:
-      "Die Ränge fassen die Urteile der Kritiker zusammen, wie die Quelle sie verzeichnet. Sie geben wieder, was die Kritiker sagten, und sind kein eigenes Urteil der Website über irgendjemanden.",
     TopNarrators: "Überlieferer mit den meisten Hadithen",
     TopScholars: "Kritiker mit den meisten Urteilen",
     Explore: {

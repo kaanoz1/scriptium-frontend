@@ -33,8 +33,6 @@ export const enJarhTadil = {
     Critics: "Critics",
     Links: "Teacher–student links",
     RankDistribution: "Narrators by grade",
-    RankDistributionDescription:
-      "Grades summarise the critics' verdicts as recorded by the source. They report what the critics said, not the site's own judgement of anyone.",
     TopNarrators: "Narrators with the most hadiths",
     TopScholars: "Critics with the most statements",
     Explore: {

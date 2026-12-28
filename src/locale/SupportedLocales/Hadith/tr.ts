@@ -59,11 +59,12 @@ export const trHadith: HadithMessages = {
     Copied: "Bağlantı kopyalandı",
     GradeTooltip:
       "Hükümler kaynak veritabanına aittir ve onun senedlere dair değerlendirmesini yansıtır; âlimler farklı görüşte olabilir.",
-    GradeExplanation:
-      "Hüküm, bir rivayetin sıhhati hakkındaki değerlendirmedir ve çoğunlukla senedine göre verilir: sahih ve hasen makbul, zayıf ve altı makbul değildir; mevzu uydurma demektir. Mevkuf ve maktu, sahabi veya tâbiîde kalan rivayetleri gösterir. Hükümler kaynağa aittir; âlimler farklı görüşte olabilir.",
+    GradeNote: "Hükümler <source>veri tabanından</source> alınmıştır, Scriptium'un kararı değildir.",
+    RankNote: "Ravilerin mertebeleri <source>veri tabanından</source> alınmıştır, Scriptium'un kararı değildir.",
+    NarratorNote: "Ravinin mertebesi ve hadislerin hükümleri <source>veri tabanından</source> alınmıştır, Scriptium'un kararı değildir.",
     RankTooltip: "Ravinin, kaynağın on iki basamaklı ölçeğindeki mertebesi; Arapça ifade yanında gösterilir.",
     SourceNote:
-      "Metinler, senedler, hükümler ve ravi bilgileri bir Arapça hadis veritabanından (2017 sürümü) alınmış ve orada yayımlandığı gibi gösterilmektedir. Hükümler kaynağın değerlendirmesidir, Scriptium'un hükmü değildir; dinî konularda ehline danışınız.",
+      "Metinler, senedler, hükümler ve ravi bilgileri bir <source>Arapça hadis veri tabanından</source> (2017 sürümü) alınmış ve orada yayımlandığı gibi gösterilmektedir. Hükümler kaynağın değerlendirmesidir, Scriptium'un hükmü değildir; dinî konularda ehline danışınız.",
   },
   Grades: {
     NoChain: "Senedsiz",

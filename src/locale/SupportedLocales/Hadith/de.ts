@@ -59,12 +59,13 @@ export const deHadith: HadithMessages = {
     Copied: "Link kopiert",
     GradeTooltip:
       "Die Bewertungen stammen aus der Quelldatenbank und geben deren Einschätzung der Ketten wieder; Gelehrte können anders urteilen.",
-    GradeExplanation:
-      "Die Bewertung (ḥukm) ist das Urteil über die Echtheit einer Überlieferung und hängt vor allem von ihrer Kette ab: ṣaḥīḥ (gesund) und ḥasan (gut) gelten als annehmbar, ḍaʿīf (schwach) und darunter nicht, mauḍūʿ ist erfunden. Mauqūf und maqṭūʿ kennzeichnen Berichte, die bei einem Gefährten bzw. einem Nachfolger enden. Die Bewertungen sind die der Quelle; Gelehrte können anders urteilen.",
+    GradeNote: "Die Bewertungen stammen aus der <source>Datenbank</source> und sind kein Urteil von Scriptium.",
+    RankNote: "Die Ränge der Überlieferer stammen aus der <source>Datenbank</source> und sind kein Urteil von Scriptium.",
+    NarratorNote: "Der Rang des Überlieferers und die Bewertungen der Hadithe stammen aus der <source>Datenbank</source> und sind kein Urteil von Scriptium.",
     RankTooltip:
       "Rang des Überlieferers auf der zwölfstufigen Skala der Quelle, mit dem Urteil im arabischen Wortlaut.",
     SourceNote:
-      "Texte, Ketten, Bewertungen und Angaben zu den Überlieferern stammen aus einer arabischen Hadith-Datenbank (Stand 2017) und werden so wiedergegeben, wie sie dort veröffentlicht sind. Die Bewertungen sind die Einschätzung der Quelle, kein Urteil von Scriptium; wenden Sie sich mit religiösen Fragen an Fachgelehrte.",
+      "Texte, Ketten, Bewertungen und Angaben zu den Überlieferern stammen aus einer <source>arabischen Hadith-Datenbank</source> (Stand 2017) und werden so wiedergegeben, wie sie dort veröffentlicht sind. Die Bewertungen sind die Einschätzung der Quelle, kein Urteil von Scriptium; wenden Sie sich mit religiösen Fragen an Fachgelehrte.",
   },
   Grades: {
     NoChain: "Ohne Kette",

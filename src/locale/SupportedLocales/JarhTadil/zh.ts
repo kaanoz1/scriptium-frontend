@@ -31,8 +31,6 @@ export const zhJarhTadil: JarhTadilMessages = {
     Critics: "评判学者",
     Links: "师生关系",
     RankDistribution: "按品级分布的传述人",
-    RankDistributionDescription:
-      "品级是对源数据库所载评判学者评语的归纳，转述的是评判学者的说法，而不是本站对任何人的判断。",
     TopNarrators: "传述圣训最多的传述人",
     TopScholars: "评语最多的评判学者",
     Explore: {

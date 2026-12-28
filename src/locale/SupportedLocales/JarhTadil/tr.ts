@@ -34,8 +34,6 @@ export const trJarhTadil: JarhTadilMessages = {
     Critics: "Münekkitler",
     Links: "Hoca–talebe bağlantısı",
     RankDistribution: "Mertebelerine göre raviler",
-    RankDistributionDescription:
-      "Mertebeler, kaynağın kaydettiği münekkit hükümlerinin özetidir. Münekkitlerin ne dediğini aktarır; sitenin kimse hakkındaki kendi hükmü değildir.",
     TopNarrators: "En çok rivayeti olan raviler",
     TopScholars: "En çok sözü olan münekkitler",
     Explore: {

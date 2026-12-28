@@ -58,11 +58,12 @@ export const zhHadith: HadithMessages = {
     Share: "分享",
     Copied: "链接已复制",
     GradeTooltip: "等级来自源数据库，反映其对传述系统的判断；学者之间可能有不同意见。",
-    GradeExplanation:
-      "等级（hukm）是对一条传述真实性的判定，主要取决于其传述系统：健全（sahih）和良好（hasan）可以采纳，软弱（da'if）及以下不予采纳，伪造（mawdu'）则是捏造的。“止于圣门弟子”（mawquf）和“止于再传弟子”（maqtu'）表示传述止于圣门弟子或再传弟子。等级为源数据库所定，学者之间可能有不同意见。",
+    GradeNote: "等级取自<source>数据库</source>，并非 Scriptium 的裁定。",
+    RankNote: "传述人的品级取自<source>数据库</source>，并非 Scriptium 的裁定。",
+    NarratorNote: "传述人的品级与圣训的等级均取自<source>数据库</source>，并非 Scriptium 的裁定。",
     RankTooltip: "传述人在源数据库十二级评定中的品级，并附阿拉伯文原评语。",
     SourceNote:
-      "文本、传述系统、等级和传述人资料均来自一个阿拉伯文圣训数据库（2017 年版本），按其原貌呈现。等级是该数据库的判断，而非 Scriptium 的裁定；宗教问题请向专业学者请教。",
+      "文本、传述系统、等级和传述人资料均来自一个<source>阿拉伯文圣训数据库</source>（2017 年版本），按其原貌呈现。等级是该数据库的判断，而非 Scriptium 的裁定；宗教问题请向专业学者请教。",
   },
   Grades: {
     NoChain: "无传述系统",
