@@ -5,6 +5,7 @@ import { HadithViewPreferences } from "@/configuration/UserPreferences/Islam/Had
 import { QuranTextVariationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTextVariationPreferences";
 import { QuranTranslationPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranTranslationPreferences";
 import { QuranViewPreferences } from "@/configuration/UserPreferences/Islam/Quran/QuranViewPreferences";
+import { SearchPreferences } from "@/configuration/UserPreferences/Search/SearchPreferences";
 import { PreferenceStore } from "@/configuration/UserPreferences/PreferenceStore";
 import {
   PREFERENCES_COOKIE,
@@ -39,6 +40,7 @@ export class UserPreferences {
   public readonly hadithView = new HadithViewPreferences();
   public readonly quranView = new QuranViewPreferences();
   public readonly quranTextVariations = new QuranTextVariationPreferences();
+  public readonly search = new SearchPreferences();
   public readonly quranTranslations: QuranTranslationPreferences;
 
   private readonly stores: ReadonlyArray<PreferenceStore>;
@@ -54,6 +56,7 @@ export class UserPreferences {
       this.hadithView,
       this.quranView,
       this.quranTextVariations,
+      this.search,
       this.quranTranslations,
     ];
 
