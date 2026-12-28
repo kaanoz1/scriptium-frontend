@@ -1,24 +1,38 @@
-import { makeAutoObservable, runInAction } from "mobx";
+import { makeAutoObservable, observable } from "mobx";
+import { SearchScope } from "@/configuration/UserPreferences/Search/SearchPreferences";
 import { QuickNavigationResult } from "@/components/Navbar/classes/QuickNavigationResult";
 import { ErrorResult } from "@/components/Navbar/classes/ErrorResult";
-import { VerseTranslationWithVerse } from "@/classes/Islam/Quran/VerseTranslation/WithVerse";
-import { RootPlain } from "@/classes/Islam/Quran/Root/Plain";
-import { SearchAlgorithm } from "@/components/Navbar/classes/SearchAlgorithm";
-import {
-  TranslationSearchAlgorithm,
-  TranslationSearchMethodology,
-} from "@/components/Navbar/classes/TranslationSearchAlgorithm";
-import { BackendApi } from "@/tool/Fetchers/BackendApi";
-import { ResponseCodes } from "@/util/types/ResponseCodes";
+import { SearchRequest } from "@/components/Navbar/classes/groups/SearchGroup";
+import { VerseSearchGroup } from "@/components/Navbar/classes/groups/VerseSearchGroup";
+import { RootSearchGroup } from "@/components/Navbar/classes/groups/RootSearchGroup";
+import { HadithSearchGroup } from "@/components/Navbar/classes/groups/HadithSearchGroup";
+import { NarratorSearchGroup } from "@/components/Navbar/classes/groups/NarratorSearchGroup";
+import { CriticSearchGroup } from "@/components/Navbar/classes/groups/CriticSearchGroup";
+
+export type AnySearchGroup =
+  | VerseSearchGroup
+  | RootSearchGroup
+  | HadithSearchGroup
+  | NarratorSearchGroup
+  | CriticSearchGroup;
+
+const MIN_QUERY_LENGTH = 2;
+const HAS_DIGIT = /\p{Nd}/u;
 
 export class SearchBarState {
-  private _query: string = "";
-  private _result: Result | null = null;
+  private _query = "";
+  private _isPending = false;
+  private _navigation: QuickNavigationResult | ErrorResult | null = null;
   private _chapters: QuickNavigationResult[] = [];
-  private _latestSearch: number = 0;
-  private _isLoading: boolean = false;
-  private _searchAlgorithm: SearchAlgorithm =
-    TranslationSearchAlgorithm.getInstance();
+  private _groups: AnySearchGroup[] = [];
+
+  private readonly allGroups: readonly AnySearchGroup[] = [
+    new VerseSearchGroup(),
+    new RootSearchGroup(),
+    new HadithSearchGroup(),
+    new NarratorSearchGroup(),
+    new CriticSearchGroup(),
+  ];
 
   private static _instance: SearchBarState | null = null;
 
@@ -29,15 +43,10 @@ export class SearchBarState {
   }
 
   private constructor() {
-    makeAutoObservable(this);
-  }
-
-  get algorithm() {
-    return this._searchAlgorithm;
-  }
-
-  set algorithm(value: SearchAlgorithm) {
-    this._searchAlgorithm = value;
+    makeAutoObservable<SearchBarState, "allGroups" | "_groups">(this, {
+      allGroups: false,
+      _groups: observable.ref,
+    });
   }
 
   get query(): string {
@@ -45,64 +54,52 @@ export class SearchBarState {
   }
 
   set query(value: string) {
-    this._latestSearch++;
-    this._result = null;
-    this._chapters = [];
     this._query = value;
-    this._isLoading = !!value.trim();
+    this._isPending = !!value.trim();
+    this._navigation = null;
+    this._chapters = [];
+    this._groups = [];
+    for (const group of this.allGroups) group.reset();
+  }
+
+  get isPending(): boolean {
+    return this._isPending;
+  }
+
+  get navigation() {
+    return this._navigation;
   }
 
   get chapters(): QuickNavigationResult[] {
     return this._chapters;
   }
 
-  get result() {
-    return this._result;
+  get groups(): AnySearchGroup[] {
+    return this._groups;
   }
 
-  get isLoading() {
-    return this._isLoading;
+  public search(options: Omit<SearchRequest, "query">, scopes: readonly SearchScope[]): void {
+    const query = this._query.trim();
+
+    this._isPending = false;
+    if (scopes.includes("quran")) this.navigate(query);
+
+    const isSearchable = query.length >= MIN_QUERY_LENGTH || HAS_DIGIT.test(query);
+    this._groups =
+      isSearchable && !this._navigation
+        ? this.allGroups.filter((group) => scopes.includes(group.scope))
+        : [];
+
+    const isPreview = this._groups.length > 1;
+    for (const group of this._groups) void group.search({ ...options, query }, isPreview);
   }
 
-  async search() {
-    const search = ++this._latestSearch;
-    const trimmed = this._query.trim();
+  private navigate(query: string): void {
+    const target = QuickNavigationResult.produce(query);
+    const isChapter = target instanceof QuickNavigationResult && target.verse === null;
 
-    this._result = trimmed ? QuickNavigationResult.produce(trimmed) : null;
-    this._chapters = this._result
-      ? []
-      : QuickNavigationResult.forChapterName(trimmed);
-    this._isLoading = this._result === null && trimmed.length > 1;
-    if (!this._isLoading) return;
-
-    const result = await this.fetch(trimmed);
-
-    runInAction(() => {
-      if (search !== this._latestSearch) return;
-      this._result = result;
-      this._isLoading = false;
-    });
-  }
-
-  private async fetch(query: string): Promise<ErrorResult | FetchedResult> {
-    if (!(this._searchAlgorithm instanceof TranslationSearchAlgorithm))
-      return new ErrorResult("Failure");
-
-    const controller = BackendApi.SearchController;
-    const response =
-      this._searchAlgorithm.methodology ===
-      TranslationSearchMethodology.ContextSearch
-        ? await controller.contextSearch(query)
-        : await controller.textSearch(query);
-
-    if (response.status === ResponseCodes.BAD_REQUEST)
-      return new ErrorResult("InvalidQuery");
-    if (!response.ok || !Array.isArray(response.data?.verses))
-      return new ErrorResult("Failure");
-    return response.data.verses.map(VerseTranslationWithVerse.fromJson);
+    this._navigation = isChapter ? null : target;
+    if (isChapter) this._chapters = [target];
+    else this._chapters = target ? [] : QuickNavigationResult.forChapterName(query);
   }
 }
-
-type Result = QuickNavigationResult | ErrorResult | FetchedResult;
-
-type FetchedResult = VerseTranslationWithVerse[] | RootPlain[];

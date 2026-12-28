@@ -1,4 +1,4 @@
-export type SearchErrorKind = "InvalidReference" | "InvalidQuery" | "Failure";
+export type SearchErrorKind = "InvalidReference";
 
 export class ErrorResult {
   constructor(public readonly kind: SearchErrorKind) {}

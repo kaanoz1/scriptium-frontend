@@ -43,8 +43,9 @@ export class QuickNavigationResult {
   private static to(
     chapter: number,
     verse: number | null,
-  ): QuickNavigationResult | ErrorResult {
+  ): QuickNavigationResult | ErrorResult | null {
     const verseCount = VerseCountIndicator[chapter - 1];
+    if (!verseCount && verse === null) return null;
     if (!verseCount || (verse !== null && (verse < 1 || verse > verseCount)))
       return new ErrorResult("InvalidReference");
     return new QuickNavigationResult(chapter, verse);
