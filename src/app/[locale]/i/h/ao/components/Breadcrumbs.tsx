@@ -7,9 +7,10 @@ import PageBreadcrumbs, { Crumb } from "@/components/Page/PageBreadcrumbs";
 type Props = {
   items?: Crumb[];
   collectionsOnly?: boolean;
+  className?: string;
 };
 
-const HadithBreadcrumbs: React.FC<Props> = ({ items = [], collectionsOnly = false }) => {
+const HadithBreadcrumbs: React.FC<Props> = ({ items = [], collectionsOnly = false, className }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");
   const it = useTranslations("Terms.Islam");
@@ -21,7 +22,7 @@ const HadithBreadcrumbs: React.FC<Props> = ({ items = [], collectionsOnly = fals
   if (!collectionsOnly)
     base.push({ label: t("Common.CorpusShort"), href: `/${locale}/i/h/ao` });
 
-  return <PageBreadcrumbs items={[...base, ...items]} />;
+  return <PageBreadcrumbs items={[...base, ...items]} className={className} />;
 };
 
 export default HadithBreadcrumbs;
