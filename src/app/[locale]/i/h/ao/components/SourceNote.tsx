@@ -2,15 +2,17 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { LuInfo } from "react-icons/lu";
+import SourceLink from "@/app/[locale]/i/h/ao/components/SourceLink";
+import { DatasetKey } from "@/app/[locale]/about/logic/DataSourceCatalog";
 
 const SourceNote: React.FC = () => {
   const t = useTranslations("Pages.Islam.Hadith.Common");
   return (
-    <aside className="flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-muted-foreground">
-      <LuInfo className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" size={18} />
-      <p>{t("SourceNote")}</p>
-    </aside>
+    <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
+      {t.rich("SourceNote", {
+        source: (chunks) => <SourceLink dataset={DatasetKey.HadithCorpus}>{chunks}</SourceLink>,
+      })}
+    </p>
   );
 };
 
