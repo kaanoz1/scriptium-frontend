@@ -122,6 +122,7 @@ export const trHadith: HadithMessages = {
     },
   },
   Book: {
+    About: "Eser hakkında",
     City: "Şehir",
     Publisher: "Yayınevi",
     Edition: "Baskı",
@@ -134,6 +135,7 @@ export const trHadith: HadithMessages = {
     SearchInBook: "Bu eserde ara",
   },
   Hadith: {
+    Details: "Künye ve konular",
     PageInBook: "sayfa {page}",
     Taraf: "Başlangıç (taraf)",
     QuranQuote: "Kur'an {ref}",
@@ -231,7 +233,7 @@ export const trHadith: HadithMessages = {
     TeachersDescription: "Kendilerinden rivayet ettiği raviler, ortak sened sayısına göre.",
     Students: "Talebeleri",
     StudentsDescription: "Ondan rivayet eden raviler, ortak sened sayısına göre.",
-    GradesOfHadiths: "Hükümlerine göre hadisleri",
+    GradesOfHadiths: "Rivayet ettiği hadislerin hükümleri",
     Hadiths: "Rivayet ettiği hadisler",
     HadithsDescription: "Senedinde bu ravinin bulunduğu tüm rivayetler.",
   },

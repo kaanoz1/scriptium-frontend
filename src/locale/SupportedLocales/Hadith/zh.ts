@@ -132,6 +132,7 @@ export const zhHadith: HadithMessages = {
     },
   },
   Book: {
+    About: "关于本书",
     City: "出版地",
     Publisher: "出版者",
     Edition: "版本",
@@ -144,6 +145,7 @@ export const zhHadith: HadithMessages = {
     SearchInBook: "在本书中搜索",
   },
   Hadith: {
+    Details: "出处与主题",
     PageInBook: "第 {page} 页",
     Taraf: "开头（taraf）",
     QuranQuote: "古兰经 {ref}",

@@ -135,6 +135,7 @@ export const deHadith: HadithMessages = {
     },
   },
   Book: {
+    About: "Über dieses Buch",
     City: "Ort",
     Publisher: "Verlag",
     Edition: "Ausgabe",
@@ -147,6 +148,7 @@ export const deHadith: HadithMessages = {
     SearchInBook: "In diesem Buch suchen",
   },
   Hadith: {
+    Details: "Fundstelle und Themen",
     PageInBook: "S. {page}",
     Taraf: "Anfang (Taraf)",
     QuranQuote: "Koran {ref}",
@@ -274,7 +276,7 @@ export const deHadith: HadithMessages = {
     TeachersDescription: "Überlieferer, von denen diese Person berichtet, nach Zahl der gemeinsamen Ketten.",
     Students: "Schüler",
     StudentsDescription: "Überlieferer, die von dieser Person berichten, nach Zahl der gemeinsamen Ketten.",
-    GradesOfHadiths: "Überlieferte Hadithe nach Bewertung",
+    GradesOfHadiths: "Bewertungen der überlieferten Hadithe",
     Hadiths: "Überlieferte Hadithe",
     HadithsDescription: "Jede Überlieferung, in deren Kette dieser Überlieferer steht.",
   },

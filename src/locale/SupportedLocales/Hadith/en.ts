@@ -135,6 +135,7 @@ export const enHadith = {
     },
   },
   Book: {
+    About: "About this book",
     City: "City",
     Publisher: "Publisher",
     Edition: "Edition",
@@ -147,6 +148,7 @@ export const enHadith = {
     SearchInBook: "Search in this book",
   },
   Hadith: {
+    Details: "Reference and subjects",
     PageInBook: "page {page}",
     Taraf: "Opening (taraf)",
     QuranQuote: "Qur'an {ref}",
@@ -278,7 +280,7 @@ export const enHadith = {
     Students: "Students",
     StudentsDescription:
       "Narrators who report from them, by number of shared chains.",
-    GradesOfHadiths: "Their hadiths by grade",
+    GradesOfHadiths: "Grades of the hadiths they narrated",
     Hadiths: "Hadiths they narrated",
     HadithsDescription: "Every narration whose chain includes this narrator.",
   },
