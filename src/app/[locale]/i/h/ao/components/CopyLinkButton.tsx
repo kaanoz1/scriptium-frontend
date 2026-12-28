@@ -26,9 +26,8 @@ const CopyLinkButton: React.FC<{ title: string; text?: string }> = ({ title, tex
   };
 
   return (
-    <Button variant="outline" size="lg" onClick={share} aria-label={t("Share")}>
+    <Button variant="ghost" size="icon-lg" onClick={share} aria-label={t("Share")} title={t("Share")}>
       {copied ? <LuCheck /> : <LuShare2 />}
-      <span className="hidden sm:inline">{t("Share")}</span>
     </Button>
   );
 };
