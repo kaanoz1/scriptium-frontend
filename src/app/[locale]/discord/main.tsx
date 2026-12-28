@@ -1,6 +1,5 @@
 import React from "react";
 import { getTranslations } from "next-intl/server";
-import { Languages, LucideIcon, ShieldCheck, TextCursorInput } from "lucide-react";
 import { FaDiscord } from "react-icons/fa";
 import CommandCard from "@/app/[locale]/discord/components/CommandCard";
 import ExampleAnswer from "@/app/[locale]/discord/components/ExampleAnswer";
@@ -11,12 +10,6 @@ import PageShell from "@/components/Page/PageShell";
 import { DISCORD_INVITE_URL } from "@/configuration";
 import { instrumentSerif } from "@/fonts";
 import { cn } from "@/lib/utils";
-
-const TIPS: { id: "Autocomplete" | "Language" | "Permissions"; icon: LucideIcon }[] = [
-  { id: "Autocomplete", icon: TextCursorInput },
-  { id: "Language", icon: Languages },
-  { id: "Permissions", icon: ShieldCheck },
-];
 
 const SECTION_TITLE = cn(instrumentSerif.className, "text-4xl tracking-tight");
 
@@ -75,21 +68,6 @@ const Main: React.FC = async () => {
             </ul>
           </div>
         ))}
-      </section>
-
-      <section className="flex flex-col gap-6">
-        <h2 className={SECTION_TITLE}>{t("Tips.Title")}</h2>
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {TIPS.map(({ id, icon: Icon }) => (
-            <li key={id} className="flex flex-col gap-2">
-              <Icon size={20} className="text-[#5865F2] dark:text-[#949CF7]" aria-hidden />
-              <h3 className="font-semibold">{t(`Tips.${id}.Title`)}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {t(`Tips.${id}.Description`)}
-              </p>
-            </li>
-          ))}
-        </ul>
       </section>
     </PageShell>
   );

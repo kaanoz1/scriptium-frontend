@@ -37,19 +37,4 @@ export const trDiscord: DiscordMessages = {
       Invite: "Botu bir sunucuya ekleme bağlantısını verir. Yanıtı yalnızca siz görürsünüz.",
     },
   },
-  Tips: {
-    Title: "Bilmekte fayda var",
-    Autocomplete: {
-      Title: "Yazarken öneri sunar",
-      Description: "Sure, meal ve kök alanları siz yazdıkça eşleşmeleri gösterir. Numaraları ezbere bilmeniz gerekmez.",
-    },
-    Language: {
-      Title: "Discord dilinize uyar",
-      Description: "Meal seçmezseniz Discord dilinizdeki bir meali, yoksa İngilizcesini kullanır. Botun kendi mesajları İngilizcedir.",
-    },
-    Permissions: {
-      Title: "Az izin ister",
-      Description: "Yalnızca mesaj gönderme ve bağlantı yerleştirme izni ister. Sunucunuzdaki mesajları okumaz.",
-    },
-  },
 };

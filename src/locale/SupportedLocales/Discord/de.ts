@@ -37,19 +37,4 @@ export const deDiscord: DiscordMessages = {
       Invite: "Gibt den Link aus, mit dem Sie den Bot zu einem Server hinzufügen. Nur Sie sehen die Antwort.",
     },
   },
-  Tips: {
-    Title: "Gut zu wissen",
-    Autocomplete: {
-      Title: "Vorschläge beim Tippen",
-      Description: "Die Felder für Sure, Übersetzung und Wurzel zeigen beim Tippen passende Treffer. Nummern müssen Sie nicht kennen.",
-    },
-    Language: {
-      Title: "Richtet sich nach Ihrer Discord-Sprache",
-      Description: "Ohne Auswahl nutzt der Bot eine Übersetzung in Ihrer Discord-Sprache, sonst eine englische. Seine eigenen Meldungen sind auf Englisch.",
-    },
-    Permissions: {
-      Title: "Wenige Berechtigungen",
-      Description: "Er darf nur Nachrichten senden und Links einbetten. Die Nachrichten auf Ihrem Server liest er nicht.",
-    },
-  },
 };

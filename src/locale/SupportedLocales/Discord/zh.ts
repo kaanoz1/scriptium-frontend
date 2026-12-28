@@ -36,19 +36,4 @@ export const zhDiscord: DiscordMessages = {
       Invite: "提供将机器人添加到服务器的链接。回复仅您可见。",
     },
   },
-  Tips: {
-    Title: "使用须知",
-    Autocomplete: {
-      Title: "输入时自动提示",
-      Description: "章节、译本和词根字段会在输入时显示匹配项，无需记住编号。",
-    },
-    Language: {
-      Title: "跟随您的 Discord 语言",
-      Description: "未选择译本时，机器人会使用您的 Discord 语言对应的译本；如果没有，则使用英文译本。机器人自身的消息为英文。",
-    },
-    Permissions: {
-      Title: "所需权限很少",
-      Description: "仅需要发送消息和嵌入链接的权限，不会读取服务器中的消息。",
-    },
-  },
 };

@@ -35,19 +35,4 @@ export const enDiscord = {
       Invite: "Gives the link to add the bot to a server. Only you see the answer.",
     },
   },
-  Tips: {
-    Title: "Good to know",
-    Autocomplete: {
-      Title: "Suggestions as you type",
-      Description: "Surah, translation and root fields offer matches while you type, so you don't need to know the numbers.",
-    },
-    Language: {
-      Title: "Follows your Discord language",
-      Description: "If you don't pick a translation, the bot uses one in your Discord language, or English if there is none. Its own messages are in English.",
-    },
-    Permissions: {
-      Title: "Few permissions",
-      Description: "It only asks to send messages and embed links. It does not read the messages in your server.",
-    },
-  },
 };
