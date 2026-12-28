@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
+import { chapterTitle } from "@/util/Islam/Quran/Chapter/chapterName";
 import Client from "@/app/[locale]/i/q/root/[latin]/client";
 import {
   breadcrumbJsonLd,
@@ -12,6 +13,7 @@ import {
   crumbs,
   errorMetadata,
   JsonLd,
+  listDescription,
 } from "@/lib/seo";
 
 type Props = {
@@ -56,10 +58,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     latin: root.latin,
     count: root.words.length,
   };
+  const occurrences = new Set(
+    root.words.map(({ verse }) =>
+      t("Root.Occurrence", {
+        chapter: verse.chapter.sequence,
+        name: chapterTitle(verse.chapter, locale).name,
+        verse: verse.sequence,
+      }),
+    ),
+  );
 
   return buildMetadata({
     title: t("Root.Title", values),
-    description: t("Root.Description", values),
+    description: listDescription(t("Root.Description", values), [...occurrences], locale),
     path: rootPath(locale, root.latin),
     locale,
   });
