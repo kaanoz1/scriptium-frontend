@@ -38,60 +38,62 @@ export const zhMetadata: MetadataMessages = {
     ScholarNotFound: "未找到该学者",
   },
   Home: {
-    Title: "Scriptium——宗教经典与学术的神学图书馆",
-    Description: "一座开放的神学图书馆，收集世界各大宗教的经典以及神学和哲学文献，并以现代、易用的形式呈现。",
+    Title: "Scriptium",
+    Description: "神学图书馆。",
   },
   About: {
-    Title: "关于 Scriptium——开放的宗教经典图书馆",
-    Description: "了解 Scriptium：一个从古兰经开始，收集、整理世界神学与哲学文献，并以现代、易用的形式呈现的平台。",
+    Title: "关于",
+    Description: "关于 Scriptium。数据来源、联系方式。",
   },
   Discord: {
     Title: "Discord 机器人",
-    Description: "使用 Scriptium 机器人在 Discord 上阅读古兰经：经文、章节、词根、译本以及全部命令说明。",
+    Description: "Scriptium 的 Discord 机器人、命令及回答示例。",
   },
   Developers: {
     Title: "开发者",
-    Description: "Scriptium API 与开发者文档。",
+    Description: "Scriptium API 及更多面向开发者的信息。",
   },
   Statistics: {
     Title: "统计",
-    Description: "Scriptium 图书馆中经文、译本和词根的统计数据。",
+    Description: "Scriptium 图书馆中文本与内容的统计数据。",
   },
   Christianity: {
-    Title: "基督教——圣经、教父与神学",
-    Description: "Scriptium 上的基督教经典与学术：圣经、次经、释经学、教父著作、大公会议与信经、教义学和教会法。即将推出。",
+    Title: "基督教",
+    Description: "圣经、福音书、摩西五经、次经、释经学、教父著作、大公会议与信经、教义学和教会法。即将推出。",
   },
   Judaism: {
-    Title: "犹太教——塔纳赫、塔木德与拉比文献",
-    Description: "Scriptium 上的犹太教经典与学术：塔纳赫、密释纳、塔木德、米德拉什、塔古姆、哈拉卡、答问集和卡巴拉。即将推出。",
+    Title: "犹太教",
+    Description: "犹太教。妥拉、密释纳、塔木德、米德拉什、塔古姆、哈拉卡、答问集和卡巴拉。即将推出。",
   },
   Islam: {
-    Title: "伊斯兰教——古兰经与伊斯兰学科",
-    Description: "阅读附译本和逐词分析的古兰经，探索古典伊斯兰学科：经注学、圣训学、传述人褒贬学、教法学、认主学等。",
+    Title: "伊斯兰教",
+    Description: "尊贵的古兰经及其译本与词根分析，以及经注学、圣训、传述人褒贬学、教法学、法源学、认主学、先知传记和苏菲学文献。",
   },
   Quran: {
-    Title: "古兰经——全部 114 章及译本",
-    Description: "浏览古兰经全部 114 章。每一章均可阅读阿拉伯文原文，并附译本、音译和逐词分析。",
+    Title: "古兰经章节",
+    Description: "古兰经全部 114 章。每章均有阿拉伯文原文、译本、音译和逐词词根分析。",
   },
   Chapter: {
-    Title: "古兰经第 {number} 章 {meaning}——原文与译本",
-    Description: "阅读古兰经第 {number} 章 {meaning}（{name}）：全部 {count} 节经文的阿拉伯文原文，附译本、音译和逐词分析。",
+    Title: "古兰经第 {number} 章 {surah}",
+    Description: "阅读古兰经第 {number} 章 {meaning}（{name}）：全部 {count} 节经文的阿拉伯文原文，附译本和音译。",
     Crumb: "第 {number} 章 {reading}",
   },
   Verse: {
-    Title: "古兰经 {chapter}:{verse}——{meaning}章第 {verse} 节",
-    Description: "阅读{meaning}章第 {verse} 节（古兰经 {chapter}:{verse}）的阿拉伯文原文，附译本、音译和逐词词根分析。",
+    Title: "古兰经 {chapter}:{verse}——{surah}章第 {verse} 节",
+    Description: "古兰经第 {chapter} 章 {surah}第 {verse} 节。",
+    Translation: "{name}：“{text}”",
   },
   Roots: {
-    Title: "古兰经阿拉伯文词根——完整词根索引",
+    Title: "古兰经阿拉伯文词根",
     Description: "浏览古兰经中的每一个阿拉伯文词根及其出现次数。打开一个词根，即可查看由它派生的所有词语及其所在经文。",
   },
   Root: {
-    Title: "词根 {text}（{latin}）——古兰经中的阿拉伯文词根",
+    Title: "词根 {text}（{latin}）",
     Description: "阿拉伯文词根 {text}（{latin}）在古兰经中出现 {count} 次。查看由它派生的每一个词语及其所在经文，并附译文。",
+    Occurrence: "第 {chapter} 章 {name}第 {verse} 节",
   },
   Hadith: {
-    Title: "圣训——传述及其传述系统",
+    Title: "圣训",
     Description: "以阿拉伯文原文阅读圣训集，附每一条传述系统、传述人生平、传述人褒贬学评语和主题索引。",
   },
   HadithCorpus: {
@@ -129,7 +131,7 @@ export const zhMetadata: MetadataMessages = {
     Description: "引用古兰经第 {ref} 节的圣训传述，阿拉伯文原文，附等级。",
   },
   JarhTadil: {
-    Title: "传述人褒贬学——圣训传述人及其评判学者",
+    Title: "传述人褒贬学",
     Description: "圣训传述人的生平、师长与学生，以及传述人褒贬学学者对其可靠程度的评语。",
   },
   JarhTadilCorpus: {

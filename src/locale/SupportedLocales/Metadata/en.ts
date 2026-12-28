@@ -36,70 +36,64 @@ export const enMetadata = {
     ScholarNotFound: "Scholar not found",
   },
   Home: {
-    Title: "Scriptium — Theology Library of Sacred Texts & Scholarship",
-    Description:
-      "An open theology library that collects and presents the world's sacred texts, theological and philosophical sources in a modern, accessible format.",
+    Title: "Scriptium",
+    Description: "Theology library.",
   },
   About: {
-    Title: "About Scriptium — An Open Library of Sacred Texts",
-    Description:
-      "Learn about Scriptium: a platform that collects, structures and presents the world's theological and philosophical sources, starting with the Qur'an, in a modern, accessible format.",
+    Title: "About",
+    Description: "About Scriptium. Data sources, contact details.",
   },
   Discord: {
     Title: "Discord Bot",
-    Description: "Read the Qur'an on Discord with the Scriptium bot: verses, surahs, roots, translations and every command explained.",
+    Description: "Scriptium's Discord bot, its commands and example answers.",
   },
   Developers: {
     Title: "For Developers",
-    Description: "The Scriptium API and developer documentation.",
+    Description: "The Scriptium API and more information for developers.",
   },
   Statistics: {
     Title: "Statistics",
-    Description: "Statistics about the texts, translations and roots in the Scriptium library.",
+    Description: "Statistics about the texts and content in the Scriptium library.",
   },
   Christianity: {
-    Title: "Christianity — Bible, Church Fathers & Theology",
-    Description:
-      "Christian scripture and scholarship on Scriptium: the Bible, apocrypha, exegesis, the Church Fathers, councils and creeds, dogmatics and canon law. Coming soon.",
+    Title: "Christianity",
+    Description: "The Bible, the Gospel, the Torah, apocryphal texts, exegesis, the Church Fathers, councils and creeds, dogmatics and canon law. Coming soon.",
   },
   Judaism: {
-    Title: "Judaism — Tanakh, Talmud & Rabbinic Literature",
-    Description:
-      "Jewish scripture and scholarship on Scriptium: the Tanakh, Mishnah, Talmud, Midrash, Targum, Halakha, responsa and Kabbalah. Coming soon.",
+    Title: "Judaism",
+    Description: "Judaism. The Torah, Mishnah, Talmud, Midrash, Targum, Halakha, responsa and Kabbalah. Coming soon.",
   },
   Islam: {
-    Title: "Islam — the Qur'an and the Islamic Sciences",
-    Description:
-      "Read the Qur'an with translations and word-by-word analysis, and explore the classical Islamic sciences: tafsir, hadith, jarh wa ta'dil, fiqh, kalam and more.",
+    Title: "Islam",
+    Description: "The Noble Qur'an, its translations and root analysis, and texts on tafsir, hadith, jarh wa ta'dil, fiqh, usul al-fiqh, kalam, sirah and tasawwuf.",
   },
   Quran: {
-    Title: "The Holy Qur'an — All 114 Surahs with Translations",
-    Description:
-      "Browse all 114 surahs of the Qur'an. Read each chapter in Arabic with translations, transliteration and word-by-word analysis.",
+    Title: "Surahs of the Qur'an",
+    Description: "All 114 surahs of the Qur'an. The Arabic text, translations, transliteration and word-by-word root analysis of every surah.",
   },
   Chapter: {
-    Title: "Surah {meaning} — Qur'an Chapter {number}",
-    Description:
-      "Read Surah {meaning}, chapter {number} of the Qur'an ({name}): all {count} verses in Arabic with translations, transliteration and word-by-word analysis.",
+    Title: "Surah {number}. {surah} — Qur'an",
+    Description: "Read Surah {meaning}, chapter {number} of the Qur'an ({name}): all {count} verses in Arabic with translations and transliteration.",
     Crumb: "{number}. {reading}",
   },
   Verse: {
-    Title: "Qur'an {chapter}:{verse} — Surah {meaning}, Verse {verse}",
-    Description:
-      "Read verse {verse} of Surah {meaning} (Qur'an {chapter}:{verse}) in Arabic with translations, transliteration and word-by-word root analysis.",
+    Title: "Qur'an {chapter}:{verse} — Surah {surah}, Verse {verse}",
+    Description: "Surah {chapter}. {surah}, Verse {verse}.",
+    Translation: "{name}: “{text}”",
   },
   Roots: {
-    Title: "Arabic Roots of the Qur'an — Complete Root Index",
+    Title: "Arabic Roots of the Qur'an",
     Description:
       "Browse every Arabic root in the Qur'an with its number of occurrences. Open a root to see all the words derived from it and the verses where they appear.",
   },
   Root: {
-    Title: "Root {text} ({latin}) — Arabic Root in the Qur'an",
+    Title: "Root {text} ({latin})",
     Description:
       "The Arabic root {text} ({latin}) occurs {count, plural, one {# time} other {# times}} in the Qur'an. See every word derived from it and the verses where it appears, with translations.",
+    Occurrence: "{chapter}. {name}, Verse {verse}",
   },
   Hadith: {
-    Title: "Hadith — Reports and Their Chains of Narration",
+    Title: "Hadith",
     Description:
       "Read hadith collections in the original Arabic with every chain of narration, narrator biographies, jarh wa ta'dil statements and the subject index.",
   },
@@ -140,7 +134,7 @@ export const enMetadata = {
     Description: "Hadith narrations that quote verse {ref} of the Qur'an, in Arabic with their grades.",
   },
   JarhTadil: {
-    Title: "Jarh wa Ta'dil — Hadith Narrators and Their Critics",
+    Title: "Jarh wa Ta'dil",
     Description:
       "Biographies of hadith narrators with their teachers and students, and the statements of the critics of jarh wa ta'dil on their reliability.",
   },

@@ -38,70 +38,64 @@ export const deMetadata: MetadataMessages = {
     ScholarNotFound: "Gelehrter nicht gefunden",
   },
   Home: {
-    Title: "Scriptium – Theologische Bibliothek heiliger Schriften und Gelehrsamkeit",
-    Description:
-      "Eine offene theologische Bibliothek, die die heiligen Schriften der Welt sowie theologische und philosophische Quellen sammelt und in moderner, zugänglicher Form präsentiert.",
+    Title: "Scriptium",
+    Description: "Theologische Bibliothek.",
   },
   About: {
-    Title: "Über Scriptium – eine offene Bibliothek heiliger Schriften",
-    Description:
-      "Lernen Sie Scriptium kennen: eine Plattform, die – beginnend mit dem Koran – die theologischen und philosophischen Quellen der Welt sammelt, ordnet und modern und zugänglich präsentiert.",
+    Title: "Über",
+    Description: "Über Scriptium. Datenquellen, Kontakt.",
   },
   Discord: {
     Title: "Discord-Bot",
-    Description: "Den Koran auf Discord lesen: Verse, Suren, Wurzeln und Übersetzungen mit dem Scriptium-Bot, alle Befehle erklärt.",
+    Description: "Der Discord-Bot von Scriptium, seine Befehle und Beispielantworten.",
   },
   Developers: {
     Title: "Für Entwickler",
-    Description: "Die Scriptium-API und die Dokumentation für Entwickler.",
+    Description: "Die Scriptium-API und weitere Informationen für Entwickler.",
   },
   Statistics: {
     Title: "Statistik",
-    Description: "Statistiken zu den Texten, Übersetzungen und Wurzeln der Scriptium-Bibliothek.",
+    Description: "Statistiken zu den Texten und Inhalten der Scriptium-Bibliothek.",
   },
   Christianity: {
-    Title: "Christentum – Bibel, Kirchenväter und Theologie",
-    Description:
-      "Christliche Schriften und Gelehrsamkeit auf Scriptium: Bibel, Apokryphen, Exegese, Kirchenväter, Konzilien und Bekenntnisse, Dogmatik und Kirchenrecht. Demnächst.",
+    Title: "Christentum",
+    Description: "Bibel, Evangelium, Tora, apokryphe Texte, Exegese, Kirchenväter, Konzilien und Bekenntnisse, Dogmatik und Kirchenrecht. Demnächst.",
   },
   Judaism: {
-    Title: "Judentum – Tanach, Talmud und rabbinische Literatur",
-    Description:
-      "Jüdische Schriften und Gelehrsamkeit auf Scriptium: Tanach, Mischna, Talmud, Midrasch, Targum, Halacha, Responsen und Kabbala. Demnächst.",
+    Title: "Judentum",
+    Description: "Judentum. Tora, Mischna, Talmud, Midrasch, Targum, Halacha, Responsen und Kabbala. Demnächst.",
   },
   Islam: {
-    Title: "Islam – der Koran und die islamischen Wissenschaften",
-    Description:
-      "Lesen Sie den Koran mit Übersetzungen und Wort-für-Wort-Analyse und entdecken Sie die klassischen islamischen Wissenschaften: Tafsir, Hadith, Jarh wa Ta'dil, Fiqh, Kalam und mehr.",
+    Title: "Islam",
+    Description: "Der edle Koran, seine Übersetzungen und Wurzelanalysen sowie Texte zu Tafsir, Hadith, Jarh wa Ta'dil, Fiqh, Usul al-Fiqh, Kalam, Sira und Tasawwuf.",
   },
   Quran: {
-    Title: "Der Koran – alle 114 Suren mit Übersetzungen",
-    Description:
-      "Alle 114 Suren des Korans. Lesen Sie jede Sure auf Arabisch mit Übersetzungen, Transliteration und Wort-für-Wort-Analyse.",
+    Title: "Suren des Korans",
+    Description: "Alle 114 Suren des Korans. Arabischer Text, Übersetzungen, Umschrift und Wort-für-Wort-Wurzelanalyse jeder Sure.",
   },
   Chapter: {
-    Title: "Sure {number}: {meaning} – Koran mit Übersetzung",
-    Description:
-      "Lesen Sie Sure {number} des Korans, {meaning} ({name}): alle {count} Verse auf Arabisch mit Übersetzungen, Transliteration und Wort-für-Wort-Analyse.",
+    Title: "Sure {number}. {surah} – Koran",
+    Description: "Lesen Sie Sure {number} des Korans, {meaning} ({name}): alle {count} Verse auf Arabisch mit Übersetzungen und Umschrift.",
     Crumb: "{number}. {reading}",
   },
   Verse: {
-    Title: "Koran {chapter}:{verse} – Sure {meaning}, Vers {verse}",
-    Description:
-      "Lesen Sie Vers {verse} der Sure {meaning} (Koran {chapter}:{verse}) auf Arabisch mit Übersetzungen, Transliteration und Wort-für-Wort-Wurzelanalyse.",
+    Title: "Koran {chapter}:{verse} – Sure {surah}, Vers {verse}",
+    Description: "Sure {chapter}. {surah}, Vers {verse}.",
+    Translation: "{name}: „{text}“",
   },
   Roots: {
-    Title: "Arabische Wurzeln im Koran – vollständiges Wurzelverzeichnis",
+    Title: "Arabische Wurzeln im Koran",
     Description:
       "Alle arabischen Wurzeln des Korans mit der Zahl ihrer Vorkommen. Öffnen Sie eine Wurzel, um alle davon abgeleiteten Wörter und die Verse zu sehen, in denen sie vorkommen.",
   },
   Root: {
-    Title: "Wurzel {text} ({latin}) – arabische Wurzel im Koran",
+    Title: "Wurzel {text} ({latin})",
     Description:
       "Die arabische Wurzel {text} ({latin}) kommt im Koran {count}-mal vor. Sehen Sie alle davon abgeleiteten Wörter und die Verse, in denen sie stehen, mit Übersetzungen.",
+    Occurrence: "{chapter}. {name}, Vers {verse}",
   },
   Hadith: {
-    Title: "Hadith – Berichte und ihre Überlieferungsketten",
+    Title: "Hadith",
     Description:
       "Lesen Sie Hadith-Sammlungen im arabischen Original mit allen Überlieferungsketten, Biografien der Überlieferer, Urteilen des Jarh wa Ta'dil und dem Themenverzeichnis.",
   },
@@ -143,7 +137,7 @@ export const deMetadata: MetadataMessages = {
     Description: "Hadith-Überlieferungen, die Vers {ref} des Korans zitieren, auf Arabisch mit ihren Bewertungen.",
   },
   JarhTadil: {
-    Title: "Jarh wa Ta'dil – Hadith-Überlieferer und ihre Kritiker",
+    Title: "Jarh wa Ta'dil",
     Description:
       "Biografien der Hadith-Überlieferer mit ihren Lehrern und Schülern und die Urteile der Kritiker des Jarh wa Ta'dil über ihre Zuverlässigkeit.",
   },

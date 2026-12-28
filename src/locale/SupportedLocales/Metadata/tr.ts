@@ -38,70 +38,64 @@ export const trMetadata: MetadataMessages = {
     ScholarNotFound: "Münekkit bulunamadı",
   },
   Home: {
-    Title: "Scriptium — Kutsal Metinler ve İlahiyat Kütüphanesi",
-    Description:
-      "Dünyanın kutsal metinlerini, ilahiyat ve felsefe kaynaklarını bir araya getirip modern ve erişilebilir bir biçimde sunan açık bir ilahiyat kütüphanesi.",
+    Title: "Scriptium",
+    Description: "Teoloji kütüphanesi.",
   },
   About: {
-    Title: "Scriptium Hakkında — Kutsal Metinlerin Açık Kütüphanesi",
-    Description:
-      "Scriptium'u tanıyın: Kur'an'dan başlayarak dünyanın ilahiyat ve felsefe kaynaklarını toplayan, düzenleyen ve modern, erişilebilir bir biçimde sunan bir platform.",
+    Title: "Hakkında",
+    Description: "Scriptium hakkında. Veri kaynakları, iletişim bilgileri.",
   },
   Discord: {
     Title: "Discord Botu",
-    Description: "Scriptium botuyla Discord'da Kur'an okuyun: ayetler, sureler, kökler, mealler ve bütün komutların açıklaması.",
+    Description: "Scriptium'un Discord botu, komutları ve örnek cevapları.",
   },
   Developers: {
     Title: "Geliştiriciler İçin",
-    Description: "Scriptium API'si ve geliştirici belgeleri.",
+    Description: "Scriptium API'si ve geliştiriciler için daha fazla bilgi.",
   },
   Statistics: {
     Title: "İstatistikler",
-    Description: "Scriptium kütüphanesindeki metinler, mealler ve kökler hakkında istatistikler.",
+    Description: "Scriptium kütüphanesindeki metinler ve içerik hakkında istatistikler.",
   },
   Christianity: {
-    Title: "Hristiyanlık — Kitab-ı Mukaddes, Kilise Babaları ve İlahiyat",
-    Description:
-      "Scriptium'da Hristiyan kutsal metinleri ve ilmi: Kitab-ı Mukaddes, apokrif metinler, tefsir, Kilise Babaları, konsiller ve amentüler, dogmatik ve kilise hukuku. Yakında.",
+    Title: "Hristiyanlık",
+    Description: "Kutsal Kitap, İncil, Tevrat, apokrif metinler, tefsir, Kilise Babaları, konsiller ve amentüler, dogmatik ve kilise hukuku. Yakında.",
   },
   Judaism: {
-    Title: "Yahudilik — Tanah, Talmud ve Rabbani Literatür",
-    Description:
-      "Scriptium'da Yahudi kutsal metinleri ve ilmi: Tanah, Mişna, Talmud, Midraş, Targum, Halaha, responsa ve Kabala. Yakında.",
+    Title: "Yahudilik",
+    Description: "Yahudilik. Tevrat, Mişna, Talmud, Midraş, Targum, Halaha, responsa ve Kabala. Yakında.",
   },
   Islam: {
-    Title: "İslam — Kur'an ve İslami İlimler",
-    Description:
-      "Kur'an'ı mealleri ve kelime kelime tahliliyle okuyun; tefsir, hadis, cerh ve ta'dil, fıkıh, kelam gibi klasik İslami ilimleri keşfedin.",
+    Title: "İslam",
+    Description: "Kur'an-ı Kerim, mealleri, kök analizleri, tefsir, hadis, cerh ve ta'dil, fıkıh, fıkıh usulü, kelam, siyer ve tasavvuf metinleri.",
   },
   Quran: {
-    Title: "Kur'an-ı Kerim — 114 Sure, Mealleriyle",
-    Description:
-      "Kur'an'ın 114 suresinin tamamı. Her sureyi Arapçası, mealleri, transliterasyonu ve kelime kelime tahliliyle okuyun.",
+    Title: "Kur'an Sureleri",
+    Description: "Kur'an'ın 114 suresinin tamamı. Her surenin Arapçası, mealleri, okunuşu ve kelime kelime kök analizi.",
   },
   Chapter: {
-    Title: "{meaning} Suresi — Kur'an'ın {number}. Suresi",
-    Description:
-      "Kur'an'ın {number}. suresi olan {meaning} Suresi'ni ({name}) okuyun: {count} ayetin tamamı Arapçası, mealleri, transliterasyonu ve kelime kelime tahliliyle.",
+    Title: "{number}. {surah} Suresi — Kur'an",
+    Description: "Kur'an'ın {number}. suresi olan {meaning} Suresi'ni ({name}) okuyun: {count} ayetin tamamı, Arapçası, mealleri, okunuşu.",
     Crumb: "{number}. {reading}",
   },
   Verse: {
-    Title: "Kur'an {chapter}:{verse} — {meaning} Suresi {verse}. Ayet",
-    Description:
-      "{meaning} Suresi'nin {verse}. ayetini (Kur'an {chapter}:{verse}) Arapçası, mealleri, transliterasyonu ve kelime kelime kök tahliliyle okuyun.",
+    Title: "Kur'an {chapter}:{verse} — {surah} Suresi {verse}. Ayet",
+    Description: "{chapter}. {surah} Suresi {verse}. ayet.",
+    Translation: "{name}: “{text}”",
   },
   Roots: {
-    Title: "Kur'an'daki Arapça Kökler — Tam Kök Dizini",
+    Title: "Kur'an'daki Arapça Kökler",
     Description:
       "Kur'an'daki bütün Arapça kökleri geçiş sayılarıyla inceleyin. Bir kökü açarak ondan türeyen bütün kelimeleri ve geçtikleri ayetleri görün.",
   },
   Root: {
-    Title: "{text} ({latin}) Kökü — Kur'an'da Arapça Kök",
+    Title: "{text} ({latin}) Kökü",
     Description:
       "Arapça {text} ({latin}) kökü Kur'an'da {count} kez geçer. Bu kökten türeyen bütün kelimeleri ve geçtikleri ayetleri mealleriyle görün.",
+    Occurrence: "{chapter}. {name} {verse}. Ayet",
   },
   Hadith: {
-    Title: "Hadis — Rivayetler ve Senedleri",
+    Title: "Hadis",
     Description:
       "Hadis külliyatını Arapça aslıyla, bütün senedleri, ravi biyografileri, cerh ve ta'dil sözleri ve konu dizinleriyle okuyun.",
   },
@@ -142,7 +136,7 @@ export const trMetadata: MetadataMessages = {
     Description: "Kur'an'ın {ref} ayetini zikreden hadis rivayetleri, Arapça olarak ve sıhhat dereceleriyle.",
   },
   JarhTadil: {
-    Title: "Cerh ve Ta'dil — Hadis Ravileri ve Münekkitleri",
+    Title: "Cerh ve Ta'dil",
     Description:
       "Hadis ravilerinin hocaları ve talebeleriyle biyografileri ve cerh ve ta'dil münekkitlerinin güvenilirlikleri hakkındaki sözleri.",
   },
