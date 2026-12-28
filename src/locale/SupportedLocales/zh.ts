@@ -137,7 +137,7 @@ export const zh: SystemLanguage = {
       ComingSoon: "即将推出",
       QuickAccess: "快速入口",
       QuickLinks: {
-        Quran: "古兰经",
+        Quran: "尊贵的古兰经",
         Bible: "圣经",
         Tanakh: "塔纳赫",
       },
@@ -180,7 +180,7 @@ export const zh: SystemLanguage = {
         Open: "打开",
         Sciences: {
           Quran: {
-            Title: "古兰经",
+            Title: "尊贵的古兰经",
             NativeTitle: "القرآن الكريم",
             Description: "阿拉伯文原文、译本、逐词分析与词根搜索。",
           },
@@ -636,7 +636,7 @@ export const zh: SystemLanguage = {
     Islam: {
       this: "伊斯兰教",
       Quran: {
-        this: "古兰经",
+        this: "尊贵的古兰经",
         Chapter: {
           this: "章",
           Numbered: "第 {number} 章",

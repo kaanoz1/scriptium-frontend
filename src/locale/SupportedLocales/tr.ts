@@ -145,9 +145,9 @@ export const tr: SystemLanguage = {
       ComingSoon: "Yakında",
       QuickAccess: "Hızlı erişim",
       QuickLinks: {
-        Quran: "Kur'an",
-        Bible: "Kitab-ı Mukaddes",
-        Tanakh: "Tanah",
+        Quran: "Kur'an-ı Kerim",
+        Bible: "İncil",
+        Tanakh: "Tevrat",
       },
       IslamCard: {
         Title: "İslam",
@@ -460,7 +460,7 @@ export const tr: SystemLanguage = {
         Open: "Aç",
         Sciences: {
           Bible: {
-            Title: "Kitab-ı Mukaddes",
+            Title: "İncil",
             NativeTitle: "Βίβλος",
             Description: "Asıl dillerinde Eski ve Yeni Ahit, çevirileriyle.",
           },
@@ -472,7 +472,7 @@ export const tr: SystemLanguage = {
           Exegesis: {
             Title: "Egzegez",
             NativeTitle: "Ἐξήγησις",
-            Description: "Kitab-ı Mukaddes yorumu ve hermenötik.",
+            Description: "İncil yorumu ve hermenötik.",
           },
           Patristics: {
             Title: "Patristik",
@@ -519,9 +519,9 @@ export const tr: SystemLanguage = {
         Open: "Aç",
         Sciences: {
           Tanakh: {
-            Title: "Tanah",
-            NativeTitle: "תנ״ך",
-            Description: "İbranice Kitab-ı Mukaddes: Tora, Neviim ve Ketuvim.",
+            Title: "Tevrat",
+            NativeTitle: "תורה",
+            Description: "İbranice aslıyla Yahudi kutsal kitabı: Tora, Neviim ve Ketuvim.",
           },
           Mishnah: {
             Title: "Mişna",
@@ -541,7 +541,7 @@ export const tr: SystemLanguage = {
           Targum: {
             Title: "Targum",
             NativeTitle: "תַּרְגּוּם",
-            Description: "İbranice Kitab-ı Mukaddes'in Aramice çevirileri.",
+            Description: "Tevrat'ın Aramice çevirileri.",
           },
           Halakha: {
             Title: "Halaha",
@@ -683,7 +683,7 @@ export const tr: SystemLanguage = {
     Islam: {
       this: "İslam",
       Quran: {
-        this: "Kur'an",
+        this: "Kur'an-ı Kerim",
         Chapter: {
           this: "Sure",
           Numbered: "{number}. Sure",

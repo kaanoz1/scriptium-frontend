@@ -140,7 +140,7 @@ export const en: SystemLanguage = {
       ComingSoon: "Coming soon",
       QuickAccess: "Jump in",
       QuickLinks: {
-        Quran: "Quran",
+        Quran: "The Noble Qur'an",
         Bible: "Bible",
         Tanakh: "Tanakh",
       },
@@ -190,7 +190,7 @@ export const en: SystemLanguage = {
         Open: "Open",
         Sciences: {
           Quran: {
-            Title: "Qur'an",
+            Title: "The Noble Qur'an",
             NativeTitle: "القرآن الكريم",
             Description:
               "Arabic text, translations, word-by-word analysis and root search.",
@@ -684,7 +684,7 @@ export const en: SystemLanguage = {
     Islam: {
       this: "Islam",
       Quran: {
-        this: "Qur'an",
+        this: "The Noble Qur'an",
         Chapter: {
           this: "Chapter",
           Numbered: "Chapter {number}",

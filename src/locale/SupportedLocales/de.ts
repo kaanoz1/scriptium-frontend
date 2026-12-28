@@ -139,7 +139,7 @@ export const de: SystemLanguage = {
       ComingSoon: "Demnächst",
       QuickAccess: "Direkt einsteigen",
       QuickLinks: {
-        Quran: "Koran",
+        Quran: "Der edle Koran",
         Bible: "Bibel",
         Tanakh: "Tanach",
       },
@@ -187,7 +187,7 @@ export const de: SystemLanguage = {
         Open: "Öffnen",
         Sciences: {
           Quran: {
-            Title: "Koran",
+            Title: "Der edle Koran",
             NativeTitle: "القرآن الكريم",
             Description: "Arabischer Text, Übersetzungen, Wort-für-Wort-Analyse und Wurzelsuche.",
           },
@@ -662,7 +662,7 @@ export const de: SystemLanguage = {
     Islam: {
       this: "Islam",
       Quran: {
-        this: "Koran",
+        this: "Der edle Koran",
         Chapter: {
           this: "Sure",
           Numbered: "Sure {number}",
