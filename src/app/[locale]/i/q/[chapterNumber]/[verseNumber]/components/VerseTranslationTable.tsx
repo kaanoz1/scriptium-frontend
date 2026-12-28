@@ -4,10 +4,10 @@ import React, { useState } from "react";
 import { observer } from "mobx-react-lite";
 import { usePreferences } from "@/context/PreferencesContext";
 import { useLocale, useTranslations } from "next-intl";
-import { BookOpenText, Languages, Lock, Plus } from "lucide-react";
+import { Languages, Plus } from "lucide-react";
 import { toast } from "sonner";
-import { LuScrollText } from "react-icons/lu";
 import { Tabs as TabsPrimitive } from "radix-ui";
+import HadithMark from "@/components/Icons/HadithMark";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -123,27 +123,8 @@ const VerseTranslationTable: React.FC<Props> = observer(
               <CountChip>{translationCount.toLocaleString(locale)}</CountChip>
             </TabsPrimitive.Trigger>
 
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <span tabIndex={0} className="inline-flex shrink-0 cursor-not-allowed rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
-                  <TabsPrimitive.Trigger
-                    value="tafsir"
-                    disabled
-                    className={cn(tabClassName, "pointer-events-none opacity-60")}
-                  >
-                    <BookOpenText size={15} className="hidden sm:block" />
-                    {t("Tafsir")}
-                    <Lock size={12} aria-hidden />
-                  </TabsPrimitive.Trigger>
-                </span>
-              </TooltipTrigger>
-              <TooltipContent side="top" className="max-w-[220px] text-center">
-                <p>{t("TafsirComingSoon")}</p>
-              </TooltipContent>
-            </Tooltip>
-
             <TabsPrimitive.Trigger value="hadith" className={tabClassName}>
-              <LuScrollText size={15} className="hidden text-amber-600 sm:block dark:text-amber-400" />
+              <HadithMark size={17} className="hidden text-amber-600 sm:block dark:text-amber-400" />
               {t("Hadith")}
               {hadithCount !== null && <CountChip>{hadithCount}</CountChip>}
             </TabsPrimitive.Trigger>

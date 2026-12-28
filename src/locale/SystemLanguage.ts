@@ -316,8 +316,6 @@ export type SystemLanguage = {
                 Translations: string;
                 StickyToggleInfo: string;
                 ResourceTabs: string;
-                Tafsir: string;
-                TafsirComingSoon: string;
                 Hadith: string;
                 HadithLoadError: string;
                 YourTranslations: string;

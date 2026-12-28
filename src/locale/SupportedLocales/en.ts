@@ -405,8 +405,6 @@ export const en: SystemLanguage = {
                   "Enable sticky mode to keep this table visible while scrolling the page.",
                 Translations: "Translations",
                 ResourceTabs: "Verse resources",
-                Tafsir: "Tafsir",
-                TafsirComingSoon: "Tafsir is coming soon.",
                 Hadith: "Hadith",
                 HadithLoadError: "The hadiths citing this verse could not be loaded.",
                 YourTranslations: "Your translations",

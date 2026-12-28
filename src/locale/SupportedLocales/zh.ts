@@ -377,8 +377,6 @@ export const zh: SystemLanguage = {
                 StickyToggleInfo: "开启固定模式，滚动页面时表格保持可见。",
                 Translations: "译本",
                 ResourceTabs: "经文资料",
-                Tafsir: "经注",
-                TafsirComingSoon: "经注即将推出。",
                 Hadith: "圣训",
                 HadithLoadError: "引用这节经文的圣训未能加载。",
                 YourTranslations: "已选译本",

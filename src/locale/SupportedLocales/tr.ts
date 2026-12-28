@@ -404,8 +404,6 @@ export const tr: SystemLanguage = {
                   "Sayfayı kaydırırken bu tablonun ekranda sabit kalması için bu ayarı açın.",
                 Translations: "Çeviriler",
                 ResourceTabs: "Ayet kaynakları",
-                Tafsir: "Tefsir",
-                TafsirComingSoon: "Tefsir yakında eklenecek.",
                 Hadith: "Hadis",
                 HadithLoadError: "Bu ayeti alıntılayan hadisler yüklenemedi.",
                 YourTranslations: "Seçtiğiniz çeviriler",

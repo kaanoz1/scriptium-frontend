@@ -392,8 +392,6 @@ export const de: SystemLanguage = {
                   "Fixieren, damit die Tabelle beim Scrollen der Seite sichtbar bleibt.",
                 Translations: "Übersetzungen",
                 ResourceTabs: "Quellen zum Vers",
-                Tafsir: "Tafsir",
-                TafsirComingSoon: "Tafsir folgt in Kürze.",
                 Hadith: "Hadith",
                 HadithLoadError: "Die Hadithe, die diesen Vers zitieren, konnten nicht geladen werden.",
                 YourTranslations: "Ihre Übersetzungen",
