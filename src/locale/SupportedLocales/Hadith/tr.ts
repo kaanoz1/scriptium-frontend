@@ -21,6 +21,11 @@ export const trHadith: HadithMessages = {
         NativeTitle: "الكتب المترجمة",
         Description: "Başka dillere tercümeleriyle birlikte hadis eserleri.",
       },
+      HadithCommentaries: {
+        Title: "Hadis Şerhleri",
+        NativeTitle: "شروح الحديث",
+        Description: "Hadis kitaplarının büyük şerhleri, açıkladıkları rivayetlere bağlı olarak.",
+      },
     },
   },
   Common: {

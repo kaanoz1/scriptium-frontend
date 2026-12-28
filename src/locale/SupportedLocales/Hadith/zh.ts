@@ -21,6 +21,11 @@ export const zhHadith: HadithMessages = {
         NativeTitle: "الكتب المترجمة",
         Description: "附有其他语言译文的圣训集。",
       },
+      HadithCommentaries: {
+        Title: "圣训注释",
+        NativeTitle: "شروح الحديث",
+        Description: "圣训集的重要注释，并与所解释的圣训相连。",
+      },
     },
   },
   Common: {

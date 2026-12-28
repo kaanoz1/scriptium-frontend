@@ -20,6 +20,11 @@ export const enHadith = {
         Description:
           "Hadith collections together with translations into other languages.",
       },
+      HadithCommentaries: {
+        Title: "Hadith commentaries",
+        NativeTitle: "شروح الحديث",
+        Description: "The great commentaries on the hadith books, tied to the reports they explain.",
+      },
     },
   },
   Common: {

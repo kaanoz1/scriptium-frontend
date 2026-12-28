@@ -21,6 +21,11 @@ export const deHadith: HadithMessages = {
         NativeTitle: "الكتب المترجمة",
         Description: "Hadith-Sammlungen zusammen mit Übersetzungen in andere Sprachen.",
       },
+      HadithCommentaries: {
+        Title: "Hadithkommentare",
+        NativeTitle: "شروح الحديث",
+        Description: "Die großen Kommentare zu den Hadithbüchern, verbunden mit den Berichten, die sie erklären.",
+      },
     },
   },
   Common: {

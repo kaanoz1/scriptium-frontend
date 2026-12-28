@@ -2,7 +2,11 @@
 
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Languages, ScrollText } from "lucide-react";
+import {
+  CodexGlyph,
+  MarginaliaGlyph,
+  TwoScriptsGlyph,
+} from "@/components/Icons/Islam";
 import TraditionIndex, {
   TraditionSection,
 } from "@/app/[locale]/components/TraditionIndex";
@@ -10,12 +14,13 @@ import TraditionIndex, {
 const SECTIONS: TraditionSection[] = [
   {
     key: "ArabicOnly",
-    icon: <ScrollText size={24} />,
+    icon: <CodexGlyph size={36} />,
     accent: "245 158 11",
     path: "ao",
     watermark: "الحديث",
   },
-  { key: "Translated", icon: <Languages size={20} />, accent: "59 130 246" },
+  { key: "Translated", icon: <TwoScriptsGlyph />, accent: "59 130 246" },
+  { key: "HadithCommentaries", icon: <MarginaliaGlyph />, accent: "20 184 166", watermark: "شروح" },
 ];
 
 const Client: React.FC = () => {
