@@ -1,48 +1,48 @@
 "use client";
 
 import React, { useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { LuSearch } from "react-icons/lu";
 import { TNarratorPlain, TPaged } from "@/dto/Islam/Hadith/ArabicOnly";
 import PageShell from "@/components/Page/PageShell";
 import PageHeader from "@/components/Page/PageHeader";
-import LoadingLink from "@/components/LoadingLink";
-import { Button } from "@/components/ui/button";
+import ArabicInput from "@/components/ArabicInput";
 import { useLoadingRouter } from "@/context/LoadingContext";
 import JarhTadilBreadcrumbs from "@/app/[locale]/i/jt/ao/components/Breadcrumbs";
+import FilterMenu from "@/app/[locale]/i/h/ao/components/FilterMenu";
+import VerdictNote from "@/app/[locale]/i/h/ao/components/VerdictNote";
 import Pagination from "@/app/[locale]/i/h/ao/components/Pagination";
-import { RankBadge } from "@/app/[locale]/i/h/ao/components/Badges";
-import { cn } from "@/lib/utils";
-import { hijri, NARRATOR_RANKS, rankInfo, TONE_BADGE, TONE_STROKE } from "@/util/Islam/Hadith/Codes";
+import PersonRow from "@/app/[locale]/i/h/ao/components/PersonRow";
+import SearchButton from "@/app/[locale]/i/h/ao/components/SearchButton";
+import { useQueryHref } from "@/app/[locale]/i/h/ao/components/useQueryHref";
+import { RankBadge, ToneLabel } from "@/app/[locale]/i/h/ao/components/Badges";
+import { hijri, NARRATOR_RANKS } from "@/util/Islam/Hadith/Codes";
+import { fullNameIfDifferent, shortName } from "@/util/Islam/Hadith/names";
 
 type Props = { page: TPaged<TNarratorPlain>; query: string; rank: number | null };
 
 const Main: React.FC<Props> = ({ page, query, rank }) => {
   const locale = useLocale();
   const router = useLoadingRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const t = useTranslations("Pages.Islam.Hadith");
-  const [q, setQ] = useState(query);
-
-  const withParams = (edit: (p: URLSearchParams) => void) => {
-    const p = new URLSearchParams(searchParams.toString());
-    p.delete("page");
-    edit(p);
-    const qs = p.toString();
-    return `${pathname}${qs ? `?${qs}` : ""}`;
-  };
+  const hrefWith = useQueryHref();
+  const [input, setInput] = useState(query);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push(withParams((p) => (q.trim() ? p.set("q", q.trim()) : p.delete("q"))));
+    router.push(hrefWith({ q: input.trim() || null }));
   };
 
-  const chip = "rounded-full border px-3 py-1 text-xs transition-colors";
+  const ranks = Object.entries(NARRATOR_RANKS)
+    .filter(([code]) => code !== "0")
+    .map(([code, info]) => ({
+      key: code,
+      label: <ToneLabel tone={info.tone} label={t(`Ranks.${info.key}`)} />,
+      href: hrefWith({ rank: code }),
+      active: rank === Number(code),
+    }));
 
   return (
-    <PageShell size="xl">
+    <PageShell size="md">
       <JarhTadilBreadcrumbs items={[{ label: t("Common.Narrators") }]} />
       <PageHeader
         eyebrow={t("Narrators.Eyebrow")}
@@ -52,78 +52,55 @@ const Main: React.FC<Props> = ({ page, query, rank }) => {
         description={t("Narrators.Description")}
       />
 
-      <form onSubmit={submit} className="flex items-center gap-2 rounded-2xl border border-border/60 bg-background/80 p-1.5 shadow-sm">
-        <input
-          type="search"
-          dir="rtl"
-          lang="ar"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={t("Narrators.SearchPlaceholder")}
-          aria-label={t("Narrators.SearchPlaceholder")}
-          className="min-w-0 flex-1 bg-transparent px-3 py-2 font-arabic text-lg outline-none"
-          maxLength={100}
-        />
-        <Button type="submit" size="lg" className="rounded-xl">
-          <LuSearch />
-          <span className="hidden sm:inline">{t("Search.Submit")}</span>
-        </Button>
-      </form>
+      <div className="flex flex-col">
+        <form onSubmit={submit} className="mb-4" role="search">
+          <ArabicInput value={input} onChange={setInput} placeholder={t("Narrators.SearchPlaceholder")}>
+            <SearchButton />
+          </ArabicInput>
+        </form>
 
-      <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-xs text-muted-foreground">{t("Common.Rank")}:</span>
-        <LoadingLink href={withParams((p) => p.delete("rank"))} className={cn(chip, rank === null ? "border-foreground/30 bg-foreground text-background" : "border-border/60 hover:bg-muted")}>
-          {t("Common.All")}
-        </LoadingLink>
-        {Object.entries(NARRATOR_RANKS)
-          .filter(([code]) => code !== "0")
-          .map(([code, info]) => (
-            <LoadingLink
-              key={code}
-              href={withParams((p) => p.set("rank", code))}
-              className={cn(chip, rank === Number(code) ? TONE_BADGE[info.tone] + " ring-1 ring-current" : "border-border/60 hover:bg-muted")}
-            >
-              {t(`Ranks.${info.key}`)}
-            </LoadingLink>
-          ))}
-      </div>
-
-      <p className="text-sm text-muted-foreground tabular-nums">
-        {t("Narrators.Found", { count: page.totalCount.toLocaleString(locale) })}
-      </p>
-
-      {page.items.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border/60 p-10 text-center text-muted-foreground">{t("Common.NoResults")}</p>
-      ) : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {page.items.map((n) => {
-            const info = rankInfo(n.rankNo);
-            const died = hijri(n.deathYear, t("Common.AH"));
-            return (
-              <LoadingLink
-                key={n.id}
-                href={`/${locale}/i/jt/ao/narrator/${n.id}`}
-                className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-card/60 p-4 transition-colors hover:bg-card"
-                style={{ borderInlineEndWidth: 4, borderInlineEndColor: TONE_STROKE[info.tone] }}
-              >
-                <div dir="rtl" className="flex flex-col">
-                  <span className="font-arabic text-xl">{n.nickname || n.name}</span>
-                  <span className="font-arabic line-clamp-1 text-sm text-muted-foreground">{n.name}</span>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <RankBadge rankNo={n.rankNo} rank={n.rank} />
-                  <span className="text-xs tabular-nums text-muted-foreground">
-                    {died && `${t("Common.DiedIn", { year: died })} · `}
-                    {t("Narrators.HadithCount", { count: n.hadithCount.toLocaleString(locale) })}
-                  </span>
-                </div>
-              </LoadingLink>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-4">
+          <FilterMenu
+            label={t("Common.Rank")}
+            allLabel={t("Common.All")}
+            allHref={hrefWith({ rank: null })}
+            options={ranks}
+          />
+          <span className="text-sm tabular-nums text-muted-foreground">
+            {t("Narrators.Found", { count: page.totalCount })}
+          </span>
         </div>
-      )}
 
-      <Pagination page={page.page} pageSize={page.pageSize} totalCount={page.totalCount} />
+        <div className="pt-4">
+          <VerdictNote kind="rank" />
+        </div>
+
+        {page.items.length === 0 ? (
+          <p className="py-16 text-center text-muted-foreground">{t("Common.NoResults")}</p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-border/60">
+            {page.items.map((narrator) => {
+              const died = hijri(narrator.deathYear, t("Common.AH"));
+              return (
+                <li key={narrator.id}>
+                  <PersonRow
+                    href={`/${locale}/i/jt/ao/narrator/${narrator.id}`}
+                    name={shortName(narrator)}
+                    fullName={fullNameIfDifferent(narrator)}
+                    facts={[
+                      died && t("Common.DiedIn", { year: died }),
+                      t("Narrators.HadithCount", { count: narrator.hadithCount }),
+                    ]}
+                    badge={<RankBadge rankNo={narrator.rankNo} rank={narrator.rank} />}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <Pagination page={page.page} pageSize={page.pageSize} totalCount={page.totalCount} className="pt-8" />
+      </div>
     </PageShell>
   );
 };
