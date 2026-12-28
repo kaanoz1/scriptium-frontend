@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: grade
       ? t("HadithEntry.TitleWithGrade", { book: h.book.name, number: h.number, grade })
       : t("HadithEntry.Title", { book: h.book.name, number: h.number }),
-    description: truncate(matn),
+    description: truncate(matn, 143),
     path: `/${locale}/i/h/ao/${h.book.id}/${h.number}`,
     locale,
     arabicOnly: true,
