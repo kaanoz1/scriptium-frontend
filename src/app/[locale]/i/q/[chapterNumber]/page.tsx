@@ -5,7 +5,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
 import { getChapter } from "@/tool/Fetchers/quranRequests";
-import { chapterName, chapterReading } from "@/util/Islam/Quran/Chapter/chapterName";
+import { chapterFullName, chapterName, chapterReading } from "@/util/Islam/Quran/Chapter/chapterName";
+import { defaultTranslation } from "@/util/Islam/Quran/Translation/defaultTranslation";
 import Client from "@/app/[locale]/i/q/[chapterNumber]/client";
 import {
   breadcrumbJsonLd,
@@ -13,6 +14,7 @@ import {
   crumbs,
   errorMetadata,
   JsonLd,
+  longDescription,
 } from "@/lib/seo";
 
 type Props = {
@@ -38,15 +40,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const chapter = response.data;
   const values = {
+    surah: chapterFullName(chapter, locale),
     meaning: chapterName(chapter, locale),
     number: num,
     name: chapter.name,
     count: chapter.verses.length,
   };
+  const translationId = defaultTranslation(chapter.translations, locale)?.id;
+  const verses = chapter.verses.flatMap(
+    (verse) => verse.translations.find((v) => v.translationId === translationId)?.text ?? [],
+  );
 
   return buildMetadata({
     title: t("Chapter.Title", values),
-    description: t("Chapter.Description", values),
+    description: longDescription(t("Chapter.Description", values), verses),
     path: `/${locale}/i/q/${num}`,
     locale,
   });

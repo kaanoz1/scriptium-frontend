@@ -5,7 +5,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ResponseCodes } from "@/util/types/ResponseCodes";
 import { errorView } from "@/util/components/Error/statusView";
 import { BackendApi } from "@/tool/Fetchers/BackendApi";
-import { chapterName, chapterReading } from "@/util/Islam/Quran/Chapter/chapterName";
+import { chapterFullName, chapterReading } from "@/util/Islam/Quran/Chapter/chapterName";
+import { defaultTranslation } from "@/util/Islam/Quran/Translation/defaultTranslation";
 import Client from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/client";
 import { VerseCountIndicator } from "@/util/Islam/Quran/Chapter/VerseCountIndicator";
 import { TVerseBoth } from "@/dto/Islam/Quran/Verse/Both";
@@ -15,7 +16,7 @@ import {
   crumbs,
   errorMetadata,
   JsonLd,
-  truncate,
+  longDescription,
 } from "@/lib/seo";
 
 type Props = {
@@ -25,8 +26,6 @@ type Props = {
     locale: string;
   }>;
 };
-
-const DEFAULT_TRANSLATION_ID = 1;
 
 const getVerseData = cache(async (chapter: number, verse: number) =>
   BackendApi.VerseController.get(chapter, verse),
@@ -44,14 +43,13 @@ const parseReference = (
   return [c, v];
 };
 
-const pickTranslation = (verse: TVerseBoth, locale: string) =>
-  verse.translations.find(
-    (t) => t.translation.language?.code === locale && t.text,
-  ) ??
-  verse.translations.find(
-    (t) => t.translation.id === DEFAULT_TRANSLATION_ID && t.text,
-  ) ??
-  verse.translations.find((t) => t.text);
+const translationsFor = (verse: TVerseBoth, locale: string) => {
+  const available = verse.translations.filter((t) => t.text);
+  const local = available.filter((t) => t.translation.language?.code === locale);
+  if (local.length > 0) return local;
+  const fallback = defaultTranslation(available.map((t) => t.translation), locale);
+  return available.filter((t) => t.translation.id === fallback?.id);
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chapterNumber, verseNumber, locale } = await params;
@@ -64,17 +62,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (response.status !== ResponseCodes.OK || !response.data)
     return errorMetadata(t("Errors.Error"));
 
-  const meaning = chapterName(response.data.chapter, locale);
-  const translation = pickTranslation(response.data, locale);
-  const values = { chapter: c, verse: v, meaning };
-
-  const description = translation
-    ? truncate(`${c}:${v} — ${translation.text}`)
-    : t("Verse.Description", values);
+  const surah = chapterFullName(response.data.chapter, locale);
+  const values = { chapter: c, verse: v, surah };
+  const translations = translationsFor(response.data, locale).map(({ translation, text }) =>
+    t("Verse.Translation", { name: translation.name, text }),
+  );
 
   return buildMetadata({
     title: t("Verse.Title", values),
-    description,
+    description: longDescription(t("Verse.Description", values), translations),
     path: `/${locale}/i/q/${c}/${v}`,
     locale,
     type: "article",
