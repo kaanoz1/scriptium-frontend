@@ -185,11 +185,7 @@ export const tr: SystemLanguage = {
     },
     Islam: {
       Index: {
-        Eyebrow: "İslami ilimler",
         Title: "İslam",
-        Description:
-          "Kur'an-ı Kerim ve onun etrafında gelişen klasik ilimler: tefsirden hadis tenkidine, fıkıhtan kelama.",
-        Available: "Erişilebilir",
         ComingSoon: "Yakında",
         Open: "Aç",
         Sciences: {
@@ -451,11 +447,7 @@ export const tr: SystemLanguage = {
     },
     Christianity: {
       Index: {
-        Eyebrow: "Hristiyan ilahiyatı",
         Title: "Hristiyanlık",
-        Description:
-          "Kutsal metin ve onun etrafında gelişen teolojik gelenekler: Kilise Babalarından konsillere.",
-        Available: "Erişilebilir",
         ComingSoon: "Yakında",
         Open: "Aç",
         Sciences: {
@@ -510,11 +502,7 @@ export const tr: SystemLanguage = {
     },
     Judaism: {
       Index: {
-        Eyebrow: "Yahudi ilmi mirası",
         Title: "Yahudilik",
-        Description:
-          "İbranice Kitab-ı Mukaddes ve onu yorumlayan rabbani literatür: Mişna'dan responsa'ya.",
-        Available: "Erişilebilir",
         ComingSoon: "Yakında",
         Open: "Aç",
         Sciences: {

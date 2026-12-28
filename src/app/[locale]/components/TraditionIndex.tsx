@@ -10,6 +10,7 @@ import ScriptureCard from "@/app/[locale]/components/ScriptureCard";
 export type TraditionSection = {
   key: string;
   icon: React.ReactNode;
+  animatedIcon?: React.ComponentType<{ isPlaying: boolean }>;
   accent: string;
   path?: string;
   watermark?: string;
@@ -38,36 +39,16 @@ const TraditionIndex: React.FC<Props> = ({
   const t = useTranslations(namespace);
   const mt = useTranslations("Pages.Home.Messages");
 
-  const availableCount = sections.filter((s) => s.path).length;
-
   return (
     <PageShell size="lg">
       <PageBreadcrumbs items={[...parentCrumbs, { label: t("Title") }]} />
 
       <PageHeader
-        eyebrow={t("Eyebrow")}
+        eyebrow={t.has("Eyebrow") ? t("Eyebrow") : undefined}
         title={t("Title")}
         native={native}
         nativeClassName={nativeClassName}
-        description={t("Description")}
-        actions={
-          <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-background/70 px-4 py-3 backdrop-blur">
-            <span className="relative flex h-2.5 w-2.5">
-              {availableCount > 0 && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              )}
-              <span
-                className={`relative inline-flex h-2.5 w-2.5 rounded-full ${availableCount > 0 ? "bg-emerald-500" : "bg-muted-foreground/40"}`}
-              />
-            </span>
-            <span className="text-sm text-muted-foreground">
-              <span className="font-semibold tabular-nums text-foreground">
-                {availableCount}/{sections.length}
-              </span>{" "}
-              {t("Available")}
-            </span>
-          </div>
-        }
+        description={t.has("Description") ? t("Description") : undefined}
       />
 
       <div
@@ -82,9 +63,9 @@ const TraditionIndex: React.FC<Props> = ({
               featured={featured}
               className={featured ? "sm:col-span-2 lg:row-span-2" : undefined}
               title={t(`Sciences.${section.key}.Title`)}
-              nativeTitle={nativeTitle}
               description={t(`Sciences.${section.key}.Description`)}
               icon={section.icon}
+              animatedIcon={section.animatedIcon}
               watermark={
                 section.watermark ?? nativeTitle.split(" ").pop() ?? ""
               }

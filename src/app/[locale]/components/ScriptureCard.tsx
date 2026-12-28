@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { LuArrowRight, LuClock, LuLock } from "react-icons/lu";
 import LoadingLink from "@/components/LoadingLink";
+import { useCardPlayback } from "@/components/AnimatedIcons/useCardPlayback";
 import {
   Tooltip,
   TooltipContent,
@@ -11,13 +12,11 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-const ARABIC_SCRIPT = /\p{Script=Arabic}/u;
-
 type Props = {
   title: string;
-  nativeTitle: string;
-  description: string;
+  description?: string;
   icon: React.ReactNode;
+  animatedIcon?: React.ComponentType<{ isPlaying: boolean }>;
   watermark: string;
   watermarkClassName?: string;
   accent: string;
@@ -34,9 +33,9 @@ type Props = {
 
 const ScriptureCard: React.FC<Props> = ({
   title,
-  nativeTitle,
   description,
   icon,
+  animatedIcon: AnimatedIcon,
   watermark,
   watermarkClassName,
   accent,
@@ -52,6 +51,7 @@ const ScriptureCard: React.FC<Props> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const enabled = !!href;
+  const isPlaying = useCardPlayback(ref, !!AnimatedIcon);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = ref.current;
@@ -96,16 +96,20 @@ const ScriptureCard: React.FC<Props> = ({
       </span>
 
       <div className="flex items-start justify-between">
-        <div
-          className={cn(
-            "rounded-xl p-2.5 transition-colors",
-            enabled
-              ? "bg-[rgb(var(--accent)/0.12)] text-[rgb(var(--accent))] group-hover/card:bg-[rgb(var(--accent))] group-hover/card:text-white"
-              : "bg-muted text-muted-foreground",
-          )}
-        >
-          {icon}
-        </div>
+        {AnimatedIcon ? (
+          <AnimatedIcon isPlaying={isPlaying} />
+        ) : (
+          <div
+            className={cn(
+              "rounded-xl p-2.5 transition-colors",
+              enabled
+                ? "bg-[rgb(var(--accent)/0.12)] text-[rgb(var(--accent))] group-hover/card:bg-[rgb(var(--accent))] group-hover/card:text-white"
+                : "bg-muted text-muted-foreground",
+            )}
+          >
+            {icon}
+          </div>
+        )}
 
         {!enabled && (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -123,14 +127,6 @@ const ScriptureCard: React.FC<Props> = ({
       </div>
 
       <div className={cn("mt-auto space-y-2 pt-10", !enabled && "opacity-70")}>
-        <p
-          className={cn(
-            "text-sm font-medium text-muted-foreground",
-            ARABIC_SCRIPT.test(nativeTitle) && "font-arabic",
-          )}
-        >
-          {nativeTitle}
-        </p>
         <h3
           className={cn(
             "font-bold tracking-tight",
@@ -139,14 +135,16 @@ const ScriptureCard: React.FC<Props> = ({
         >
           {title}
         </h3>
-        <p
-          className={cn(
-            "text-sm leading-relaxed text-muted-foreground",
-            featured ? "max-w-md md:text-base" : "max-w-xs",
-          )}
-        >
-          {description}
-        </p>
+        {description && (
+          <p
+            className={cn(
+              "text-sm leading-relaxed text-muted-foreground",
+              featured ? "max-w-md md:text-base" : "max-w-xs",
+            )}
+          >
+            {description}
+          </p>
+        )}
 
         {tags && tags.length > 0 && (
           <ul className="flex max-w-lg flex-wrap gap-1.5 pt-3">

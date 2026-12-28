@@ -6,7 +6,6 @@ export const deJarhTadil: JarhTadilMessages = {
     Title: "Jarh wa Ta'dil",
     Description:
       "Die Wissenschaft von der Beurteilung der Hadith-Überlieferer: wer sie waren, von wem sie hörten und was die Kritiker über ihre Zuverlässigkeit sagten.",
-    Available: "Verfügbar",
     ComingSoon: "Demnächst",
     Open: "Öffnen",
     Sciences: {

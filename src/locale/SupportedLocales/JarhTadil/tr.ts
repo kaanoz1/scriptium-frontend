@@ -6,7 +6,6 @@ export const trJarhTadil: JarhTadilMessages = {
     Title: "Cerh ve Ta'dil",
     Description:
       "Hadis ravilerini değerlendiren ilim: kim oldukları, kimlerden rivayet ettikleri ve münekkitlerin güvenilirlikleri hakkında ne söyledikleri.",
-    Available: "Mevcut",
     ComingSoon: "Yakında",
     Open: "Aç",
     Sciences: {

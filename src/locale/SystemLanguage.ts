@@ -180,10 +180,7 @@ export type SystemLanguage = {
     };
     Islam: {
       Index: {
-        Eyebrow: string;
         Title: string;
-        Description: string;
-        Available: string;
         ComingSoon: string;
         Open: string;
         Sciences: {
@@ -397,10 +394,7 @@ export type SystemLanguage = {
     };
     Christianity: {
       Index: {
-        Eyebrow: string;
         Title: string;
-        Description: string;
-        Available: string;
         ComingSoon: string;
         Open: string;
         Sciences: {
@@ -430,10 +424,7 @@ export type SystemLanguage = {
     };
     Judaism: {
       Index: {
-        Eyebrow: string;
         Title: string;
-        Description: string;
-        Available: string;
         ComingSoon: string;
         Open: string;
         Sciences: {

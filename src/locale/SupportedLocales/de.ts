@@ -178,11 +178,7 @@ export const de: SystemLanguage = {
     },
     Islam: {
       Index: {
-        Eyebrow: "Islamische Wissenschaften",
         Title: "Islam",
-        Description:
-          "Der Koran und die klassischen Disziplinen, die um ihn entstanden sind – von Exegese und Hadithkritik bis zu Recht und Theologie.",
-        Available: "Verfügbar",
         ComingSoon: "Demnächst",
         Open: "Öffnen",
         Sciences: {
@@ -438,11 +434,7 @@ export const de: SystemLanguage = {
     },
     Christianity: {
       Index: {
-        Eyebrow: "Christliche Gelehrsamkeit",
         Title: "Christentum",
-        Description:
-          "Die Heilige Schrift und die theologischen Traditionen, die um sie entstanden sind – von den Kirchenvätern bis zu den Konzilien.",
-        Available: "Verfügbar",
         ComingSoon: "Demnächst",
         Open: "Öffnen",
         Sciences: {
@@ -496,11 +488,7 @@ export const de: SystemLanguage = {
     },
     Judaism: {
       Index: {
-        Eyebrow: "Jüdische Gelehrsamkeit",
         Title: "Judentum",
-        Description:
-          "Die Hebräische Bibel und die rabbinische Literatur, die sie auslegt – von der Mischna bis zu den Responsen.",
-        Available: "Verfügbar",
         ComingSoon: "Demnächst",
         Open: "Öffnen",
         Sciences: {

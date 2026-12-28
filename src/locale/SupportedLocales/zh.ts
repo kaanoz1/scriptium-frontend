@@ -172,10 +172,7 @@ export const zh: SystemLanguage = {
     },
     Islam: {
       Index: {
-        Eyebrow: "伊斯兰学科",
         Title: "伊斯兰教",
-        Description: "古兰经以及围绕它形成的古典学科，从经注、圣训评判到教法与认主学。",
-        Available: "已开放",
         ComingSoon: "即将推出",
         Open: "打开",
         Sciences: {
@@ -420,10 +417,7 @@ export const zh: SystemLanguage = {
     },
     Christianity: {
       Index: {
-        Eyebrow: "基督教学术",
         Title: "基督教",
-        Description: "圣经以及围绕它形成的神学传统，从教父到历次大公会议。",
-        Available: "已开放",
         ComingSoon: "即将推出",
         Open: "打开",
         Sciences: {
@@ -477,10 +471,7 @@ export const zh: SystemLanguage = {
     },
     Judaism: {
       Index: {
-        Eyebrow: "犹太学术",
         Title: "犹太教",
-        Description: "希伯来圣经以及诠释它的拉比文献，从密释纳到答问集。",
-        Available: "已开放",
         ComingSoon: "即将推出",
         Open: "打开",
         Sciences: {

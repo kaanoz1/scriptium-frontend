@@ -4,7 +4,6 @@ export const enJarhTadil = {
     Title: "Jarh wa Ta'dil",
     Description:
       "The science of assessing hadith transmitters: who they were, whom they heard from, and what the critics said about their reliability.",
-    Available: "Available",
     ComingSoon: "Coming soon",
     Open: "Open",
     Sciences: {

@@ -181,11 +181,7 @@ export const en: SystemLanguage = {
     },
     Islam: {
       Index: {
-        Eyebrow: "Islamic sciences",
         Title: "Islam",
-        Description:
-          "The Qur'an and the classical disciplines built around it, from exegesis and hadith criticism to law and theology.",
-        Available: "Available",
         ComingSoon: "Coming soon",
         Open: "Open",
         Sciences: {
@@ -453,11 +449,7 @@ export const en: SystemLanguage = {
     },
     Christianity: {
       Index: {
-        Eyebrow: "Christian scholarship",
         Title: "Christianity",
-        Description:
-          "Scripture and the theological traditions built around it, from the Church Fathers to the councils.",
-        Available: "Available",
         ComingSoon: "Coming soon",
         Open: "Open",
         Sciences: {
@@ -512,11 +504,7 @@ export const en: SystemLanguage = {
     },
     Judaism: {
       Index: {
-        Eyebrow: "Jewish scholarship",
         Title: "Judaism",
-        Description:
-          "The Hebrew Bible and the rabbinic literature that interprets it, from the Mishnah to the responsa.",
-        Available: "Available",
         ComingSoon: "Coming soon",
         Open: "Open",
         Sciences: {

@@ -5,7 +5,6 @@ export const zhJarhTadil: JarhTadilMessages = {
     Eyebrow: "传述人评判",
     Title: "传述人褒贬学",
     Description: "评判圣训传述人的学问：他们是谁、从谁那里听闻，以及评判学者如何评价他们的可靠程度。",
-    Available: "已开放",
     ComingSoon: "即将推出",
     Open: "打开",
     Sciences: {
