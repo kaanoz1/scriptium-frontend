@@ -417,9 +417,16 @@ export const en: SystemLanguage = {
           Components: {
             Header: {
               Occurrences: "Occurrences",
-              SearchPlaceholder: "Search roots…",
+              SearchPlaceholder: "Search roots, e.g. كتب or ktb",
               Header: "Roots of Qur'an",
               Description: "",
+            },
+            Letters: {
+              Title: "Arabic letters",
+              Hint: "Tap the letters in order. The small sign is what you would type on a keyboard.",
+              Delete: "Delete last letter",
+              Clear: "Clear",
+              Close: "Close",
             },
             Sort: {
               Label: "Sort by",

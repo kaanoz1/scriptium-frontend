@@ -404,9 +404,16 @@ export const de: SystemLanguage = {
           Components: {
             Header: {
               Occurrences: "Vorkommen",
-              SearchPlaceholder: "Wurzeln suchen …",
+              SearchPlaceholder: "Wurzel suchen: كتب oder ktb",
               Header: "Die Wurzeln des Korans",
               Description: "",
+            },
+            Letters: {
+              Title: "Arabische Buchstaben",
+              Hint: "Tippen Sie die Buchstaben der Reihe nach an. Das kleine Zeichen ist die Eingabe auf der Tastatur.",
+              Delete: "Letzten Buchstaben löschen",
+              Clear: "Leeren",
+              Close: "Schließen",
             },
             Sort: {
               Label: "Sortieren nach",

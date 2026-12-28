@@ -370,6 +370,13 @@ export type SystemLanguage = {
               Occurrences: string;
               SearchPlaceholder: string;
             };
+            Letters: {
+              Title: string;
+              Hint: string;
+              Delete: string;
+              Clear: string;
+              Close: string;
+            };
             Sort: {
               Label: string;
               Occurrences: string;

@@ -416,9 +416,16 @@ export const tr: SystemLanguage = {
           Components: {
             Header: {
               Occurrences: "Tekrar",
-              SearchPlaceholder: "Kök ara…",
+              SearchPlaceholder: "Kök ara: كتب veya ktb",
               Header: "Kökler",
               Description: "",
+            },
+            Letters: {
+              Title: "Arapça harfler",
+              Hint: "Harflere sırayla dokunun. Küçük işaret, o harfin klavyedeki karşılığıdır.",
+              Delete: "Son harfi sil",
+              Clear: "Temizle",
+              Close: "Kapat",
             },
             Sort: {
               Label: "Sırala",

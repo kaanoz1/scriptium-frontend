@@ -389,9 +389,16 @@ export const zh: SystemLanguage = {
           Components: {
             Header: {
               Occurrences: "出现次数",
-              SearchPlaceholder: "搜索词根…",
+              SearchPlaceholder: "搜索词根：كتب 或 ktb",
               Header: "古兰经词根",
               Description: "",
+            },
+            Letters: {
+              Title: "阿拉伯字母",
+              Hint: "依次点按字母。小符号是键盘上对应的输入。",
+              Delete: "删除最后一个字母",
+              Clear: "清空",
+              Close: "关闭",
             },
             Sort: {
               Label: "排序方式",
