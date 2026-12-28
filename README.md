@@ -1,6 +1,6 @@
 # Scriptium Frontend
 
-[Scriptium](github.com/scriptium-project) is a platform designed to collect and present theological and philosophical sources.
+[Scriptium](https://github.com/scriptium) is a platform designed to collect and present theological and philosophical sources.
 
 ## Quick Start
 
