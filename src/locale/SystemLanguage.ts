@@ -160,12 +160,10 @@ export type SystemLanguage = {
       HinduismCard: {
         Title: string;
         Description: string;
-        SanskritTitle: string;
       };
       BuddhismCard: {
         Title: string;
         Description: string;
-        PaliTitle: string;
       };
 
       Messages: {
@@ -481,10 +479,7 @@ export type SystemLanguage = {
         SeeCommands: string;
       };
       Support: {
-        DisabledStatus: string;
         NotActiveYet: string;
-        Title: string;
-        Description: string;
       };
       Technologies: {
         Title: string;

@@ -51,7 +51,6 @@ export const deStatistics: StatisticsMessages = {
       Verses: "Verse",
       WordCount: "{count} Wörter",
       VerseCount: "{count} Verse",
-      Chapter: "Sure",
     },
     TopRoots: {
       Title: "Häufigste Wurzeln",

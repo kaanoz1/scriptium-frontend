@@ -157,13 +157,11 @@ export const en: SystemLanguage = {
       },
       HinduismCard: {
         Title: "Hinduism",
-        SanskritTitle: "Sanatana Dharma",
         Description:
           "Vedic texts, Upanishads, and philosophical analysis of ancient Sanskrit scriptures.",
       },
       BuddhismCard: {
         Title: "Buddhism",
-        PaliTitle: "Buddhadharma",
         Description:
           "Analysis of Pali Canon, Sutras, and the core teachings of the enlightened path.",
       },
@@ -629,11 +627,7 @@ export const en: SystemLanguage = {
         SeeCommands: "See the commands",
       },
       Support: {
-        DisabledStatus: "Not Active Yet.",
         NotActiveYet: "Not Active Yet.",
-        Title: "Support the Project",
-        Description:
-          "Funding options are currently disabled, but we appreciate your willingness to support us!",
       },
       Technologies: {
         Title: "Technologies Used",

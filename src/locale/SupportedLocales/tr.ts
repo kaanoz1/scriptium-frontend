@@ -160,13 +160,11 @@ export const tr: SystemLanguage = {
       },
       HinduismCard: {
         Title: "Hinduizm",
-        SanskritTitle: "Sanatana Dharma",
         Description:
           "Vedik metinler, Upanişadlar ve antik Sanskrit kaynaklarının felsefi analizi.",
       },
       BuddhismCard: {
         Title: "Budizm",
-        PaliTitle: "Buddhadharma",
         Description:
           "Pali Külliyatı, Sutralar ve aydınlanma yolunun temel öğretilerinin incelenmesi.",
       },
@@ -627,11 +625,7 @@ export const tr: SystemLanguage = {
         SeeCommands: "Komutları gör",
       },
       Support: {
-        DisabledStatus: "Devre Dışı",
         NotActiveYet: "Aktif değil.",
-        Title: "Projeyi Destekle",
-        Description:
-          "Bağış ve destek seçenekleri şu anda devre dışıdır, ancak bizi destekleme isteğinizi takdir ediyoruz!",
       },
       Technologies: {
         Title: "Kullanılan Teknolojiler",

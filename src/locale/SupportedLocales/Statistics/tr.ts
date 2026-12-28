@@ -50,7 +50,6 @@ export const trStatistics: StatisticsMessages = {
       Verses: "Ayet",
       WordCount: "{count} kelime",
       VerseCount: "{count} ayet",
-      Chapter: "Sure",
     },
     TopRoots: {
       Title: "En sık geçen kökler",

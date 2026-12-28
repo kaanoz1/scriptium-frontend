@@ -156,12 +156,10 @@ export const zh: SystemLanguage = {
       },
       HinduismCard: {
         Title: "印度教",
-        SanskritTitle: "Sanatana Dharma",
         Description: "吠陀、奥义书，以及对古代梵文经典的哲学分析。",
       },
       BuddhismCard: {
         Title: "佛教",
-        PaliTitle: "Buddhadharma",
         Description: "巴利三藏、佛经，以及觉悟之道的核心教义。",
       },
       Messages: {
@@ -590,10 +588,7 @@ export const zh: SystemLanguage = {
         SeeCommands: "查看命令",
       },
       Support: {
-        DisabledStatus: "尚未开放。",
         NotActiveYet: "尚未开放。",
-        Title: "支持本项目",
-        Description: "资助渠道目前尚未开放，但非常感谢您愿意支持我们！",
       },
       Technologies: {
         Title: "所用技术",

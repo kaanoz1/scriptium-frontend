@@ -48,7 +48,6 @@ export const enStatistics = {
       Verses: "Verses",
       WordCount: "{count} words",
       VerseCount: "{count} verses",
-      Chapter: "Chapter",
     },
     TopRoots: {
       Title: "Most frequent roots",

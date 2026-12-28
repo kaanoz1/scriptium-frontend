@@ -49,7 +49,6 @@ export const zhStatistics: StatisticsMessages = {
       Verses: "节数",
       WordCount: "{count} 词",
       VerseCount: "{count} 节",
-      Chapter: "章",
     },
     TopRoots: {
       Title: "最常见的词根",
