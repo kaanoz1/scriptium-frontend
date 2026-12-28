@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { LuScrollText } from "react-icons/lu";
+import HadithMark from "@/components/Icons/HadithMark";
 import HadithListRow from "@/app/[locale]/i/h/ao/components/HadithListRow";
 import ArabicOnlyBadge from "@/app/[locale]/i/q/[chapterNumber]/[verseNumber]/components/ArabicOnlyBadge";
 import LoadingLink from "@/components/LoadingLink";
@@ -41,7 +41,7 @@ const VerseHadithTab: React.FC<Props> = ({ chapter, verse, hadiths }) => {
   if (hadiths.items.length === 0)
     return (
       <div className="flex flex-col items-center gap-3 p-10 text-center text-sm text-muted-foreground">
-        <LuScrollText size={24} />
+        <HadithMark size={28} />
         <p>{tQuran("None")}</p>
       </div>
     );
@@ -60,9 +60,11 @@ const VerseHadithTab: React.FC<Props> = ({ chapter, verse, hadiths }) => {
         </LoadingLink>
       </div>
 
-      {hadiths.items.map((item) => (
-        <HadithListRow key={item.id} item={item} />
-      ))}
+      <div className="flex flex-col divide-y divide-border/60">
+        {hadiths.items.map((item) => (
+          <HadithListRow key={item.id} item={item} />
+        ))}
+      </div>
 
       {hadiths.hasMore && (
         <Button
