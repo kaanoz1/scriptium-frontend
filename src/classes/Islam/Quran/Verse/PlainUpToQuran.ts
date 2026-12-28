@@ -1,8 +1,8 @@
 import {ChapterUpToQuran} from "@/classes/Islam/Quran/Chapter/UpToQuran";
-import {ChapterPlain} from "@/classes/Islam/Quran/Chapter/Plain";
+import {VersePlain} from "@/classes/Islam/Quran/Verse/Plain";
 import {TVersePlainUpToQuran} from "@/dto/Islam/Quran/Verse/PlainUpToQuran";
 
-export class VersePlainUpToQuran extends ChapterPlain {
+export class VersePlainUpToQuran extends VersePlain {
     private readonly _chapter: ChapterUpToQuran;
 
     constructor(data: TVersePlainUpToQuran) {
