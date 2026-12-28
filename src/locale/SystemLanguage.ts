@@ -463,6 +463,7 @@ export type SystemLanguage = {
           QuranTransliteration: { Title: string; Description: string };
           QuranWordsAndRoots: { Title: string; Description: string };
           ChapterMeanings: { Title: string; Description: string };
+          QuranEmblem: { Title: string; Description: string };
           HadithCorpus: { Title: string; Description: string };
           JarhTadil: { Title: string; Description: string };
         };

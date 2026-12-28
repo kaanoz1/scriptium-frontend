@@ -592,7 +592,12 @@ export const tr: SystemLanguage = {
           ChapterMeanings: {
             Title: "Sure adları ve anlamları",
             Description:
-              "Scriptium tarafından derlenen sure adlarının okunuşları ve anlamları. Çinceleri Ma Jian mealine dayanır.",
+              "Sure adlarının okunuşları ve anlamları. Türkçe anlamlar AçıkKuran'dan, İngilizce anlamlar Quran.so'dan alınmıştır; kalanını Scriptium derlemiştir, Çinceleri Ma Jian mealine dayanır.",
+          },
+          QuranEmblem: {
+            Title: "Kur'an amblemi",
+            Description:
+              "Kur'an kartındaki hat. Kef harfini incelttik, rengini değiştirdik ve çember ekledik; bu hali de aynı lisansla paylaşılır.",
           },
           HadithCorpus: {
             Title: "Hadis külliyatı",

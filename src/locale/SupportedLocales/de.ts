@@ -574,7 +574,12 @@ export const de: SystemLanguage = {
           },
           ChapterMeanings: {
             Title: "Namen und Bedeutungen der Suren",
-            Description: "Lesung und Bedeutung der Surennamen, zusammengestellt von Scriptium. Die chinesischen folgen Ma Jian.",
+            Description: "Lesung und Bedeutung der Surennamen. Die türkischen Bedeutungen stammen von AçıkKuran, die englischen von Quran.so; der Rest ist von Scriptium zusammengestellt, die chinesischen folgen Ma Jian.",
+          },
+          QuranEmblem: {
+            Title: "Koran-Emblem",
+            Description:
+              "Die Kalligrafie auf der Koran-Karte. Wir haben den Buchstaben Kaf verschlankt, die Farbe geändert und einen Ring ergänzt; unsere Fassung steht unter derselben Lizenz.",
           },
           HadithCorpus: {
             Title: "Hadith-Korpus",

@@ -556,7 +556,12 @@ export const zh: SystemLanguage = {
           },
           ChapterMeanings: {
             Title: "章名及其含义",
-            Description: "各章名称的读音及含义，由 Scriptium 整理。中文名称依据马坚译本。",
+            Description: "各章名称的读音及含义。土耳其文含义取自 AçıkKuran，英文含义取自 Quran.so，其余由 Scriptium 整理，中文名称依据马坚译本。",
+          },
+          QuranEmblem: {
+            Title: "古兰经徽标",
+            Description:
+              "古兰经卡片上的书法。我们将字母 kaf 改细、更改了颜色并添加了圆环；修改后的版本以相同许可共享。",
           },
           HadithCorpus: {
             Title: "圣训库",

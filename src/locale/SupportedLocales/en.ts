@@ -593,7 +593,12 @@ export const en: SystemLanguage = {
           ChapterMeanings: {
             Title: "Chapter names and meanings",
             Description:
-              "Readings and meanings of the surah names, compiled by Scriptium. The Chinese ones follow Ma Jian.",
+              "Readings and meanings of the surah names. The Turkish meanings come from AçıkKuran and the English ones from Quran.so; the rest is compiled by Scriptium, with the Chinese following Ma Jian.",
+          },
+          QuranEmblem: {
+            Title: "Qur'an emblem",
+            Description:
+              "The calligraphy on the Qur'an card. We thinned the letter kaf, changed the colour and added a ring; our version is shared under the same licence.",
           },
           HadithCorpus: {
             Title: "Hadith corpus",
