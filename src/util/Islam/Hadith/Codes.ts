@@ -86,22 +86,6 @@ export const gradeInfo = (code: number) => HADITH_GRADES[code] ?? HADITH_GRADES[
 export const typeInfo = (code: number) => HADITH_TYPES[code] ?? HADITH_TYPES[1];
 export const rankInfo = (code: number) => NARRATOR_RANKS[code] ?? NARRATOR_RANKS[0];
 
-export const TONE_BADGE: Record<Tone, string> = {
-  emerald: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  green: "border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-300",
-  teal: "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300",
-  sky: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  cyan: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-  amber: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  orange: "border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300",
-  rose: "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300",
-  red: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
-  violet: "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300",
-  indigo: "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
-  slate: "border-slate-500/30 bg-slate-500/10 text-slate-700 dark:text-slate-300",
-  gold: "border-yellow-500/40 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300",
-};
-
 export const TONE_FILL: Record<Tone, string> = {
   emerald: "bg-emerald-500",
   green: "bg-green-500",
@@ -136,5 +120,3 @@ export const TONE_STROKE: Record<Tone, string> = {
 
 export const hijri = (year: number | null | undefined, suffix: string) =>
   year && year > 0 ? `${year} ${suffix}` : null;
-
-export const fmt = (n: number, locale: string) => n.toLocaleString(locale);
