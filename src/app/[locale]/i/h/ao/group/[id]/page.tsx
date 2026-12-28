@@ -56,7 +56,7 @@ const Page: NextPage<Props> = async ({ params, searchParams }) => {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([...hadithCrumbs(locale), { name: truncate(group.data.group.text, 60), path: `/${locale}/i/h/ao/group/${gid}` }])} />
-      <Client group={group.data} hadiths={hadiths.data} isnad={isnad.ok ? isnad.data : null} activeBook={book} />
+      <Client group={group.data} hadiths={hadiths.data} isnad={isnad.ok ? isnad.data : null} />
     </>
   );
 };

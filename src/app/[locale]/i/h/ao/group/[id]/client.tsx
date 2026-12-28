@@ -8,7 +8,6 @@ type Props = {
   group: TMeaningGroupComplete;
   hadiths: TPaged<THadithListItem>;
   isnad: TIsnadGraph | null;
-  activeBook: number | null;
 };
 
 const Client: React.FC<Props> = (props) => {
