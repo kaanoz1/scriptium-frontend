@@ -225,9 +225,8 @@ export const de: SystemLanguage = {
       Quran: {
         Components: {
           Header: {
-            FilterPlaceholder: "Nach Name, Bedeutung oder Nummer filtern …",
+            FilterPlaceholder: "Suchen …",
             Header: "Die Suren des Korans",
-            Description: "Wählen Sie unten eine Sure zum Lesen.",
           },
           ChapterCard: {
             Verses: "Verse",

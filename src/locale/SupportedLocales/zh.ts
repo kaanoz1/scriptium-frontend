@@ -220,9 +220,8 @@ export const zh: SystemLanguage = {
       Quran: {
         Components: {
           Header: {
-            FilterPlaceholder: "按名称、含义或编号筛选…",
+            FilterPlaceholder: "搜索…",
             Header: "古兰经各章",
-            Description: "在下方选择一章开始阅读。",
           },
           ChapterCard: {
             Verses: "节",

@@ -9,11 +9,10 @@ const Header = () => {
 
   return (
     <PageHeader
-      eyebrow={it("this")}
+      eyebrow={it("Quran.this")}
       title={t("Header")}
       native="القرآن الكريم"
       nativeClassName="font-arabic"
-      description={t("Description")}
     />
   );
 };

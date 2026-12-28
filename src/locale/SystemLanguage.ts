@@ -198,7 +198,6 @@ export type SystemLanguage = {
           Header: {
             Header: string;
             FilterPlaceholder: string;
-            Description: string;
           };
           ChapterCard: {
             Verses: string;

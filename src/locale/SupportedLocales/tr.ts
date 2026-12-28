@@ -232,9 +232,8 @@ export const tr: SystemLanguage = {
       Quran: {
         Components: {
           Header: {
-            FilterPlaceholder: "İsim, anlam veya numaraya göre filtrele…",
+            FilterPlaceholder: "Arayın...",
             Header: "Sureler",
-            Description: "Bir sure seçin.",
           },
           ChapterCard: {
             Verses: "Ayet",
