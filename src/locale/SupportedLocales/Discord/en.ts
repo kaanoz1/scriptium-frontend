@@ -10,6 +10,7 @@ export const enDiscord = {
   Example: {
     Title: "Sample answer",
     Caption: "What the bot replies to this command:",
+    Chapter: "Surah {name}",
     Translation: "Indeed, with hardship [will be] ease.",
     Source: "Saheeh International",
   },

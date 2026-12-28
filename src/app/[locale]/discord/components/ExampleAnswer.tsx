@@ -5,7 +5,7 @@ import { ArabicName, ArabicVerse } from "@/app/[locale]/discord/components/Arabi
 import LoadingLink from "@/components/LoadingLink";
 import { Locale } from "@/locale/config";
 import { AssetManager } from "@/util/AssetManager";
-import { CHAPTER_MEANINGS } from "@/util/Islam/Quran/Chapter/chapterNames";
+import { knownChapterTitle } from "@/util/Islam/Quran/Chapter/chapterName";
 
 const CHAPTER = 94;
 const VERSE = 6;
@@ -15,7 +15,7 @@ const VERSE_TEXT = "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا";
 const ExampleAnswer: React.FC = async () => {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("Pages.Discord.Example");
-  const meaning = CHAPTER_MEANINGS[locale][CHAPTER - 1];
+  const chapter = t("Chapter", { name: knownChapterTitle(CHAPTER, locale).name });
 
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-border/60 bg-card/50 p-5 md:p-8">
@@ -42,7 +42,7 @@ const ExampleAnswer: React.FC = async () => {
             href={`/${locale}/i/q/${CHAPTER}/${VERSE}`}
             className="font-semibold text-[#5865F2] hover:underline dark:text-[#949CF7]"
           >
-            {meaning} (<ArabicName>{CHAPTER_NAME}</ArabicName>) · {CHAPTER}:{VERSE}
+            {chapter} (<ArabicName>{CHAPTER_NAME}</ArabicName>) · {CHAPTER}:{VERSE}
           </LoadingLink>
           <ArabicVerse>{VERSE_TEXT}</ArabicVerse>
           <p className="text-sm leading-relaxed">{t("Translation")}</p>

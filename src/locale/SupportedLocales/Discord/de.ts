@@ -12,6 +12,7 @@ export const deDiscord: DiscordMessages = {
   Example: {
     Title: "Beispielantwort",
     Caption: "So antwortet der Bot auf diesen Befehl:",
+    Chapter: "Sure {name}",
     Translation: "gewiß, mit der Erschwernis ist Erleichterung.",
     Source: "Bubenheim & Elyas",
   },

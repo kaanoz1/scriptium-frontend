@@ -11,6 +11,7 @@ export const zhDiscord: DiscordMessages = {
   Example: {
     Title: "回复示例",
     Caption: "机器人对这条命令的回复：",
+    Chapter: "{name}章",
     Translation: "与艰难相伴的，确是容易，",
     Source: "Ma Jian",
   },

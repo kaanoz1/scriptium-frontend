@@ -12,6 +12,7 @@ export const trDiscord: DiscordMessages = {
   Example: {
     Title: "Örnek yanıt",
     Caption: "Bot bu komuta şöyle yanıt verir:",
+    Chapter: "{name} Suresi",
     Translation: "Gerçekten, güçlükle beraber bir kolaylık vardır.",
     Source: "Diyanet İşleri",
   },
