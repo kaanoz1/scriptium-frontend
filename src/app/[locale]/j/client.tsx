@@ -2,39 +2,40 @@
 
 import React from "react";
 import {
-  BookOpen,
-  Brain,
-  Languages,
-  Layers,
-  MessageSquareQuote,
-  NotebookPen,
-  Scale,
-  ScrollText,
-  Sparkles,
-} from "lucide-react";
+  DafGlyph,
+  OilLampGlyph,
+  PomegranateGlyph,
+  ResponsaGlyph,
+  SefirotGlyph,
+  SixOrdersGlyph,
+  TabletsGlyph,
+  TargumGlyph,
+  TorahScrollGlyph,
+} from "@/components/Icons/Judaism";
 import TraditionIndex, {
   TraditionSection,
 } from "@/app/[locale]/components/TraditionIndex";
+import { hebrewSerif } from "@/fonts/Watermark";
 
 const SECTIONS: TraditionSection[] = [
   {
     key: "Tanakh",
-    icon: <BookOpen size={24} />,
+    icon: <TorahScrollGlyph size={36} />,
     accent: "245 158 11",
     watermark: "תורה",
   },
-  { key: "Mishnah", icon: <ScrollText size={20} />, accent: "20 184 166" },
-  { key: "Talmud", icon: <Layers size={20} />, accent: "59 130 246" },
-  { key: "Midrash", icon: <NotebookPen size={20} />, accent: "168 85 247" },
-  { key: "Targum", icon: <Languages size={20} />, accent: "16 185 129" },
-  { key: "Halakha", icon: <Scale size={20} />, accent: "239 68 68" },
+  { key: "Mishnah", icon: <SixOrdersGlyph />, accent: "20 184 166" },
+  { key: "Talmud", icon: <DafGlyph />, accent: "59 130 246" },
+  { key: "Midrash", icon: <PomegranateGlyph />, accent: "168 85 247" },
+  { key: "Targum", icon: <TargumGlyph />, accent: "16 185 129" },
+  { key: "Halakha", icon: <TabletsGlyph />, accent: "239 68 68" },
   {
     key: "Responsa",
-    icon: <MessageSquareQuote size={20} />,
+    icon: <ResponsaGlyph />,
     accent: "234 88 12",
   },
-  { key: "Philosophy", icon: <Brain size={20} />, accent: "99 102 241" },
-  { key: "Kabbalah", icon: <Sparkles size={20} />, accent: "236 72 153" },
+  { key: "Philosophy", icon: <OilLampGlyph />, accent: "99 102 241" },
+  { key: "Kabbalah", icon: <SefirotGlyph />, accent: "236 72 153" },
 ];
 
 const Client: React.FC = () => (
@@ -42,6 +43,8 @@ const Client: React.FC = () => (
     namespace="Pages.Judaism.Index"
     basePath="j"
     native="יהדות"
+    nativeClassName={hebrewSerif.className}
+    watermarkClassName={hebrewSerif.className}
     sections={SECTIONS}
   />
 );
