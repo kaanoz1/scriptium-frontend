@@ -2,16 +2,19 @@
 
 import React from "react";
 import {
-  BookOpen,
-  Compass,
-  Lightbulb,
-  NotebookPen,
-  Route,
-  Scale,
-  ScrollText,
-  Sparkles,
-  UserCheck,
-} from "lucide-react";
+  HijraGlyph,
+  IsnadGlyph,
+  KalamGlyph,
+  MarginaliaGlyph,
+  MizanGlyph,
+  MushafGlyph,
+  NarratorGlyph,
+  RootsGlyph,
+  SemaGlyph,
+} from "@/components/Icons/Islam";
+import HadithEmblem from "@/components/AnimatedIcons/HadithEmblem";
+import JarhTadilEmblem from "@/components/AnimatedIcons/JarhTadilEmblem";
+import QuranEmblem from "@/components/AnimatedIcons/QuranEmblem";
 import TraditionIndex, {
   TraditionSection,
 } from "@/app/[locale]/components/TraditionIndex";
@@ -19,25 +22,34 @@ import TraditionIndex, {
 const SECTIONS: TraditionSection[] = [
   {
     key: "Quran",
-    icon: <BookOpen size={24} />,
+    icon: <MushafGlyph size={36} />,
+    animatedIcon: QuranEmblem,
     accent: "16 185 129",
     path: "q",
     watermark: "القرآن",
   },
-  { key: "Tafsir", icon: <NotebookPen size={20} />, accent: "20 184 166" },
-  { key: "Hadith", icon: <ScrollText size={20} />, accent: "245 158 11", path: "h", watermark: "الحديث" },
+  { key: "Tafsir", icon: <MarginaliaGlyph />, accent: "20 184 166" },
+  {
+    key: "Hadith",
+    icon: <IsnadGlyph />,
+    animatedIcon: HadithEmblem,
+    accent: "245 158 11",
+    path: "h",
+    watermark: "الحديث",
+  },
   {
     key: "JarhTadil",
-    icon: <UserCheck size={20} />,
+    icon: <NarratorGlyph />,
+    animatedIcon: JarhTadilEmblem,
     accent: "239 68 68",
     path: "jt",
     watermark: "الرجال",
   },
-  { key: "Fiqh", icon: <Scale size={20} />, accent: "59 130 246" },
-  { key: "Usul", icon: <Compass size={20} />, accent: "99 102 241" },
-  { key: "Kalam", icon: <Lightbulb size={20} />, accent: "168 85 247" },
-  { key: "Sirah", icon: <Route size={20} />, accent: "234 88 12" },
-  { key: "Tasawwuf", icon: <Sparkles size={20} />, accent: "236 72 153" },
+  { key: "Fiqh", icon: <MizanGlyph />, accent: "59 130 246" },
+  { key: "Usul", icon: <RootsGlyph />, accent: "99 102 241" },
+  { key: "Kalam", icon: <KalamGlyph />, accent: "168 85 247" },
+  { key: "Sirah", icon: <HijraGlyph />, accent: "234 88 12" },
+  { key: "Tasawwuf", icon: <SemaGlyph />, accent: "236 72 153" },
 ];
 
 const Client: React.FC = () => (
