@@ -6,50 +6,57 @@ import { TPaged, TScholarComplete, TStatementWithNarrator } from "@/dto/Islam/Ha
 import PageShell from "@/components/Page/PageShell";
 import LoadingLink from "@/components/LoadingLink";
 import JarhTadilBreadcrumbs from "@/app/[locale]/i/jt/ao/components/Breadcrumbs";
-import Section, { Stat } from "@/app/[locale]/i/h/ao/components/Section";
+import ArabicText from "@/app/[locale]/i/h/ao/components/ArabicText";
+import EntityHeader from "@/app/[locale]/i/h/ao/components/EntityHeader";
+import Section from "@/app/[locale]/i/h/ao/components/Section";
+import StatLine from "@/app/[locale]/i/h/ao/components/StatLine";
 import Pagination from "@/app/[locale]/i/h/ao/components/Pagination";
 import { RankBadge } from "@/app/[locale]/i/h/ao/components/Badges";
 import { hijri } from "@/util/Islam/Hadith/Codes";
+import { shortName } from "@/util/Islam/Hadith/names";
 
 type Props = { scholar: TScholarComplete; statements: TPaged<TStatementWithNarrator> };
 
 const Main: React.FC<Props> = ({ scholar: s, statements }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");
-  const AH = t("Common.AH");
+  const died = hijri(s.deathYear, t("Common.AH"));
+  const notes = [s.nickname, s.title, s.notes]
+    .filter((text) => text && text !== s.knownAs && text !== s.name)
+    .join(" · ");
+  const facts = [
+    { label: t("Common.Statements"), value: s.statementCount.toLocaleString(locale) },
+    ...(died ? [{ label: t("Narrator.Died"), value: died }] : []),
+    ...(s.generation > 0 ? [{ label: t("Narrator.Generation"), value: s.generation }] : []),
+  ];
 
   return (
-    <PageShell size="lg">
+    <PageShell size="md">
       <JarhTadilBreadcrumbs
         items={[
           { label: t("Common.Scholars"), href: `/${locale}/i/jt/ao/scholar` },
-          { label: <span dir="rtl" className="font-arabic">{s.knownAs}</span> },
+          { label: <ArabicText>{s.knownAs}</ArabicText> },
         ]}
       />
-      <header dir="rtl" className="flex flex-col items-start gap-2 rounded-3xl border border-border/60 bg-card/60 p-6 backdrop-blur-sm md:p-8">
-        {s.rankNo > 0 && <RankBadge rankNo={s.rankNo} rank={s.rank} size="md" />}
-        <h1 className="font-arabic text-4xl md:text-5xl">{s.knownAs}</h1>
-        <p className="font-arabic text-xl text-muted-foreground">{s.name}</p>
-        {(s.title || s.nickname) && (
-          <p className="font-arabic text-lg text-muted-foreground">{[s.nickname, s.title].filter(Boolean).join(" · ")}</p>
-        )}
-        {s.notes && <p className="font-arabic text-base text-muted-foreground">{s.notes}</p>}
-      </header>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        <Stat label={t("Common.Statements")} value={s.statementCount.toLocaleString(locale)} />
-        <Stat label={t("Narrator.Died")} value={hijri(s.deathYear, AH) ?? "—"} />
-        <Stat label={t("Narrator.Generation")} value={s.generation > 0 ? s.generation : "—"} />
-      </div>
-      <Section id="statements" title={t("Scholar.Statements")} description={t("Scholar.StatementsDescription")}>
-        <ul className="flex flex-col divide-y divide-border/50 rounded-2xl border border-border/60 bg-card/60">
+      <EntityHeader
+        eyebrow={s.rankNo > 0 && <RankBadge rankNo={s.rankNo} rank={s.rank} size="md" />}
+        title={s.knownAs}
+        subtitle={s.name}
+      >
+        <StatLine items={facts} />
+        {notes && <p dir="rtl" className="font-arabic text-lg text-muted-foreground">{notes}</p>}
+      </EntityHeader>
+      <Section id="statements" title={t("Scholar.Statements")}>
+        <ul dir="rtl" className="flex flex-col divide-y divide-border/60 border-t border-border/60">
           {statements.items.map((st) => (
-            <li key={st.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-              <span dir="rtl" className="font-arabic text-lg">{st.text}</span>
-              <LoadingLink href={`/${locale}/i/jt/ao/narrator/${st.narrator.id}`} className="flex items-center gap-2 hover:underline">
+            <li key={st.id} className="flex flex-col gap-1.5 py-5">
+              <span className="font-arabic text-xl leading-relaxed">{st.text}</span>
+              <LoadingLink
+                href={`/${locale}/i/jt/ao/narrator/${st.narrator.id}`}
+                className="flex w-fit flex-wrap items-baseline gap-x-4 text-muted-foreground hover:text-foreground"
+              >
+                <span className="font-arabic text-base">{shortName(st.narrator)}</span>
                 <RankBadge rankNo={st.narrator.rankNo} />
-                <span dir="rtl" className="font-arabic text-base text-muted-foreground">
-                  {st.narrator.nickname || st.narrator.name}
-                </span>
               </LoadingLink>
             </li>
           ))}
