@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft } from "lucide-react";
 import { LuSearch, LuSettings2, LuX } from "react-icons/lu";
@@ -11,7 +11,11 @@ import { Command, CommandList } from "@/components/ui/command";
 import { SearchBarState } from "@/components/Navbar/classes/SearchBarState";
 import MobileSearchBarSettingsModal from "@/components/Navbar/MobileSearchBarSettingsModal";
 import SearchResultsList from "@/components/Navbar/SearchResultsList";
-import { TranslationSearchAlgorithm } from "@/components/Navbar/classes/TranslationSearchAlgorithm";
+import SearchScopeFilter from "@/components/Navbar/SearchScopeFilter";
+import ArabicKeyboard from "@/components/ArabicInput/ArabicKeyboard";
+import KeyboardToggle from "@/components/ArabicInput/KeyboardToggle";
+import { useArabicTyping } from "@/components/ArabicInput/useArabicTyping";
+import { useSearch } from "@/components/Navbar/useSearch";
 
 type Props = {
   onClose: () => void;
@@ -24,6 +28,8 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
 
   const t = useTranslations("Navbar.QuickNavigation.MobileSearchModal");
   const ct = useTranslations("Navbar.Configuration");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const typing = useArabicTyping(inputRef, state.query, (value) => (state.query = value));
 
   useEffect(() => {
     const originalStyle = window.getComputedStyle(document.body).overflow;
@@ -34,20 +40,7 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
     };
   }, []);
 
-  const methodology =
-    state.algorithm instanceof TranslationSearchAlgorithm
-      ? state.algorithm.methodology
-      : null;
-
-  useEffect(() => {
-    if (!state.query.trim()) return;
-
-    const timeoutId = setTimeout(async () => {
-      await state.search();
-    }, 250);
-
-    return () => clearTimeout(timeoutId);
-  }, [state, state.query, state.algorithm, methodology]);
+  useSearch(state, true);
 
   const hasQuery = !!state.query.trim();
 
@@ -74,7 +67,10 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
               className="pointer-events-none absolute left-3.5 text-muted-foreground"
             />
             <input
+              ref={inputRef}
               autoFocus
+              dir="auto"
+              inputMode={typing.isOpen ? "none" : undefined}
               value={state.query}
               onChange={(e) => (state.query = e.target.value)}
               type="search"
@@ -95,6 +91,13 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
             )}
           </label>
 
+          <KeyboardToggle
+            isOpen={typing.isOpen}
+            keyboardId={typing.keyboardId}
+            onToggle={typing.toggle}
+            className="px-1.5"
+          />
+
           <Button
             variant="ghost"
             size="icon"
@@ -106,10 +109,18 @@ const MobileSearchModal: React.FC<Props> = observer(({ onClose }) => {
           </Button>
         </header>
 
+        {typing.isOpen && (
+          <div className="shrink-0 border-b border-border/60 p-2">
+            <ArabicKeyboard {...typing.keyboardProps} />
+          </div>
+        )}
+
+        <SearchScopeFilter />
+
         <section className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
           <CommandList className="h-full max-h-full px-2 py-3">
             {hasQuery ? (
-              <SearchResultsList state={state} onNavigate={onClose} />
+              <SearchResultsList state={state} onNavigate={onClose} onOpenKeyboard={typing.open} />
             ) : (
               <div className="flex flex-col items-center justify-center gap-3 px-6 py-20 text-center">
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border/60 bg-muted/40 text-muted-foreground">
