@@ -34,12 +34,8 @@ export const zh: SystemLanguage = {
       MobileSearchModal: {
         SearchInputPlaceholder: "搜索…",
         PressEnterToNavigateDirectly: "点击直接前往",
-        IfThisPersistContactUs: "如果问题持续，请联系我们",
         NoResultsFound: "未找到结果",
         TryAdjustingYourSearch: "请尝试换个关键词",
-        Translations: "译本",
-        Roots: "词根",
-        Local: "您的语言",
         Back: "返回",
         Clear: "清除",
         Close: "关闭",
@@ -53,46 +49,55 @@ export const zh: SystemLanguage = {
         },
       },
     },
+    Search: {
+      Scopes: {
+        Label: "搜索范围",
+        quran: "古兰经",
+        roots: "词根",
+        hadith: "圣训",
+        jarhTadil: "传述人褒贬学",
+      },
+      Groups: {
+        Verses: "经文",
+        Roots: "词根",
+        Hadiths: "圣训",
+        Narrators: "传述人",
+        Critics: "评判学者",
+      },
+      Found: "{total} 条结果",
+      ShowMore: "显示更多",
+      Occurrences: "出现 {count, number} 次",
+      ArabicOnly: {
+        Text: "圣训原文和传述人姓名只有阿拉伯文，请用阿拉伯文搜索。",
+        OpenKeyboard: "打开阿拉伯文键盘",
+      },
+      SemanticUnavailable: {
+        Text: "语义搜索目前不可用。",
+        UseWordSearch: "改用按词搜索",
+      },
+    },
     Configuration: {
       Header: "搜索设置",
       Apply: "应用",
-      SearchAlgorithms: {
-        TranslationSearch: {
-          Header: "译文搜索",
-          Description: "按词语或短语在译文中搜索。",
-          Configuration: {
-            Methodology: {
-              Header: "搜索方式",
-              SearchPreference: {
-                MatchSearch: {
-                  Header: "精确匹配",
-                  Description: "只显示与关键词完全一致的结果。",
-                },
-                SemanticSearch: {
-                  Header: "语义搜索",
-                  Description: "结合同义词和上下文进行搜索。",
-                },
-              },
-              ResultConfigs: {
-                Header: "结果设置",
-                EmphasizeMatches: {
-                  Header: "高亮匹配",
-                  Description: "在结果中突出显示搜索词。",
-                },
-                FilterDuplicates: {
-                  Header: "过滤重复",
-                  Description: "避免出现重复的相似结果。",
-                },
-              },
-            },
-          },
+      Back: "返回",
+      Methodology: {
+        Header: "古兰经搜索方式",
+        Text: {
+          Header: "按词搜索",
+          Description: "在所有语言的译文中查找包含这些词的经文。",
         },
-        RootSearch: {
-          Header: "词根搜索（尚未开放）",
-          Description: "按阿拉伯文词根搜索。",
+        Semantic: {
+          Header: "语义搜索",
+          Description: "结合同义词和上下文进行搜索。",
         },
       },
-      Back: "返回",
+      Results: {
+        Header: "结果设置",
+        Emphasize: {
+          Header: "高亮匹配",
+          Description: "在结果中突出显示搜索词。",
+        },
+      },
     },
     Buttons: {
       LanguageChange: {

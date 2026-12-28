@@ -38,12 +38,8 @@ export const tr: SystemLanguage = {
       MobileSearchModal: {
         SearchInputPlaceholder: "Ara...",
         PressEnterToNavigateDirectly: "Enter tuşuna basın.",
-        IfThisPersistContactUs: "Bu durum devam ederse, bize ulaşın.",
         NoResultsFound: "Sonuç bulunamadı.",
         TryAdjustingYourSearch: "Aramayı değiştirerek tekrar deneyin.",
-        Translations: "Mealler",
-        Roots: "Kökler",
-        Local: "Diliniz",
         Back: "Geri",
         Clear: "Temizle",
         Close: "Kapat",
@@ -57,49 +53,55 @@ export const tr: SystemLanguage = {
         },
       },
     },
+    Search: {
+      Scopes: {
+        Label: "Nerede aransın",
+        quran: "Kur'an",
+        roots: "Kökler",
+        hadith: "Hadis",
+        jarhTadil: "Cerh ve Ta'dil",
+      },
+      Groups: {
+        Verses: "Ayetler",
+        Roots: "Kökler",
+        Hadiths: "Hadisler",
+        Narrators: "Raviler",
+        Critics: "Tenkitçiler",
+      },
+      Found: "{total} sonuç",
+      ShowMore: "Daha fazla göster",
+      Occurrences: "{count, number} yerde geçiyor",
+      ArabicOnly: {
+        Text: "Hadis metinleri ve ravi isimleri yalnızca Arapçadır. Bu bölümlerde aramak için Arapça yazın.",
+        OpenKeyboard: "Arapça klavyeyi aç",
+      },
+      SemanticUnavailable: {
+        Text: "Anlamsal arama şu an kullanılamıyor.",
+        UseWordSearch: "Kelime aramasına geç",
+      },
+    },
     Configuration: {
       Header: "Arama Ayarları",
       Apply: "Uygula",
-      SearchAlgorithms: {
-        TranslationSearch: {
-          Header: "Meal Araması",
-          Description: "Kelime veya cümle bazlı mealler içinde arama yapın.",
-          Configuration: {
-            Methodology: {
-              Header: "Arama Metodolojisi",
-              SearchPreference: {
-                MatchSearch: {
-                  Header: "Tam Eşleşme",
-                  Description:
-                    "Girdiğiniz kelimelerin tam olarak geçtiği sonuçları gösterir.",
-                },
-                SemanticSearch: {
-                  Header: "Anlamsal Arama",
-                  Description:
-                    "Kelimelerin anlamdaşlarını ve bağlamını dikkate alarak arama yapar.",
-                },
-              },
-              ResultConfigs: {
-                Header: "Sonuç Yapılandırması",
-                EmphasizeMatches: {
-                  Header: "Eşleşmeleri Vurgula",
-                  Description:
-                    "Arama terimlerini sonuçlar içinde belirginleştirir.",
-                },
-                FilterDuplicates: {
-                  Header: "Tekrarları Filtrele",
-                  Description: "Benzer sonuçların tekrar etmesini engeller.",
-                },
-              },
-            },
-          },
+      Back: "Geri",
+      Methodology: {
+        Header: "Kur'an'da Arama Yöntemi",
+        Text: {
+          Header: "Kelime Araması",
+          Description: "Yazdığınız kelimelerin geçtiği ayetleri her dilde bulur.",
         },
-        RootSearch: {
-          Header: "Kök Araması",
-          Description: "Kelimelerin Arapça köklerine göre arama yapın.",
+        Semantic: {
+          Header: "Anlamsal Arama",
+          Description: "Kelimelerin anlamdaşlarını ve bağlamını dikkate alarak arama yapar.",
         },
       },
-      Back: "Geri",
+      Results: {
+        Header: "Sonuçlar",
+        Emphasize: {
+          Header: "Eşleşmeleri Vurgula",
+          Description: "Arama terimlerini sonuçlar içinde belirginleştirir.",
+        },
+      },
     },
     Buttons: {
       LanguageChange: {

@@ -37,12 +37,8 @@ export type SystemLanguage = {
       MobileSearchModal: {
         SearchInputPlaceholder: string;
         PressEnterToNavigateDirectly: string;
-        IfThisPersistContactUs: string;
         NoResultsFound: string;
         TryAdjustingYourSearch: string;
-        Translations: string;
-        Roots: string;
-        Local: string;
         Back: string;
         Clear: string;
         Close: string;
@@ -56,50 +52,55 @@ export type SystemLanguage = {
         };
       };
     };
+    Search: {
+      Scopes: {
+        Label: string;
+        quran: string;
+        roots: string;
+        hadith: string;
+        jarhTadil: string;
+      };
+      Groups: {
+        Verses: string;
+        Roots: string;
+        Hadiths: string;
+        Narrators: string;
+        Critics: string;
+      };
+      Found: string;
+      ShowMore: string;
+      Occurrences: string;
+      ArabicOnly: {
+        Text: string;
+        OpenKeyboard: string;
+      };
+      SemanticUnavailable: {
+        Text: string;
+        UseWordSearch: string;
+      };
+    };
     Configuration: {
       Header: string;
       Apply: string;
-      SearchAlgorithms: {
-        TranslationSearch: {
+      Back: string;
+      Methodology: {
+        Header: string;
+        Text: {
           Header: string;
           Description: string;
-          Configuration: {
-            Methodology: {
-              Header: string;
-              SearchPreference: {
-                MatchSearch: {
-                  Header: string;
-                  Description: string;
-                };
-
-                SemanticSearch: {
-                  Header: string;
-                  Description: string;
-                };
-              };
-
-              ResultConfigs: {
-                Header: string;
-                EmphasizeMatches: {
-                  Header: string;
-                  Description: string;
-                };
-
-                FilterDuplicates: {
-                  Header: string;
-                  Description: string;
-                };
-              };
-            };
-          };
         };
-
-        RootSearch: {
+        Semantic: {
           Header: string;
           Description: string;
         };
       };
-      Back: string;
+      Results: {
+        Header: string;
+        Emphasize: {
+          Header: string;
+          Description: string;
+        };
+      };
     };
     Buttons: {
       Statistics: string;

@@ -35,12 +35,8 @@ export const en: SystemLanguage = {
       MobileSearchModal: {
         SearchInputPlaceholder: "Search...",
         PressEnterToNavigateDirectly: "Click to navigate directly",
-        IfThisPersistContactUs: "If this persists, contact us",
         NoResultsFound: "No results found",
         TryAdjustingYourSearch: "Try adjusting your search",
-        Translations: "Translations",
-        Roots: "Roots",
-        Local: "Your language",
         Back: "Back",
         Clear: "Clear",
         Close: "Close",
@@ -54,47 +50,55 @@ export const en: SystemLanguage = {
         },
       },
     },
+    Search: {
+      Scopes: {
+        Label: "Where to search",
+        quran: "Qur'an",
+        roots: "Roots",
+        hadith: "Hadith",
+        jarhTadil: "Jarh wa Ta'dil",
+      },
+      Groups: {
+        Verses: "Verses",
+        Roots: "Roots",
+        Hadiths: "Hadiths",
+        Narrators: "Narrators",
+        Critics: "Critics",
+      },
+      Found: "{total} found",
+      ShowMore: "Show more",
+      Occurrences: "{count, plural, one {occurs once} other {occurs # times}}",
+      ArabicOnly: {
+        Text: "Hadith texts and narrators' names are in Arabic only. Type in Arabic to search them.",
+        OpenKeyboard: "Open the Arabic keyboard",
+      },
+      SemanticUnavailable: {
+        Text: "Semantic search is not available right now.",
+        UseWordSearch: "Switch to word search",
+      },
+    },
     Configuration: {
-      Header: "Search Configuration",
+      Header: "Search Settings",
       Apply: "Apply",
-      SearchAlgorithms: {
-        TranslationSearch: {
-          Header: "Translation Search",
-          Description: "Search within translations based on words or phrases.",
-          Configuration: {
-            Methodology: {
-              Header: "Search Methodology",
-              SearchPreference: {
-                MatchSearch: {
-                  Header: "Exact Match",
-                  Description:
-                    "Shows results where your keywords appear exactly.",
-                },
-                SemanticSearch: {
-                  Header: "Semantic Search",
-                  Description: "Searches by considering synonyms and context.",
-                },
-              },
-              ResultConfigs: {
-                Header: "Result Configuration",
-                EmphasizeMatches: {
-                  Header: "Emphasize Matches",
-                  Description: "Highlights search terms within the results.",
-                },
-                FilterDuplicates: {
-                  Header: "Filter Duplicates",
-                  Description: "Prevents repetitive similar results.",
-                },
-              },
-            },
-          },
+      Back: "Back",
+      Methodology: {
+        Header: "How to search the Qur'an",
+        Text: {
+          Header: "Word Search",
+          Description: "Finds the verses that contain your words, in every language.",
         },
-        RootSearch: {
-          Header: "Root Search. NOT ACTIVE YET",
-          Description: "Search based on Arabic word roots.",
+        Semantic: {
+          Header: "Semantic Search",
+          Description: "Searches by considering synonyms and context.",
         },
       },
-      Back: "Back",
+      Results: {
+        Header: "Results",
+        Emphasize: {
+          Header: "Highlight Matches",
+          Description: "Highlights search terms within the results.",
+        },
+      },
     },
     Buttons: {
       LanguageChange: {
