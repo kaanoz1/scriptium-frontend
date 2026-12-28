@@ -182,6 +182,13 @@ export const enHadith = {
     EdgeTitle: "{count} chains",
     NodeChains: "{count} chains",
   },
+  Keyboard: {
+    Title: "Arabic keyboard",
+    Space: "Space",
+    Delete: "Delete letter",
+    Clear: "Clear",
+    Close: "Close",
+  },
   Search: {
     Eyebrow: "Full-text search",
     Title: "Search the hadith",

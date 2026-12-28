@@ -164,6 +164,13 @@ export const trHadith: HadithMessages = {
     EdgeTitle: "{count} sened",
     NodeChains: "{count} sened",
   },
+  Keyboard: {
+    Title: "Arapça klavye",
+    Space: "Boşluk",
+    Delete: "Harfi sil",
+    Clear: "Temizle",
+    Close: "Kapat",
+  },
   Search: {
     Eyebrow: "Tam metin arama",
     Title: "Hadislerde ara",

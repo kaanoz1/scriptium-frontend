@@ -181,6 +181,13 @@ export const deHadith: HadithMessages = {
     EdgeTitle: "{count} Ketten",
     NodeChains: "{count} Ketten",
   },
+  Keyboard: {
+    Title: "Arabische Tastatur",
+    Space: "Leerzeichen",
+    Delete: "Buchstaben löschen",
+    Clear: "Leeren",
+    Close: "Schließen",
+  },
   Search: {
     Eyebrow: "Volltextsuche",
     Title: "Hadithe durchsuchen",

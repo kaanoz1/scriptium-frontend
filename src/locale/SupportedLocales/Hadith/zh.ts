@@ -174,6 +174,13 @@ export const zhHadith: HadithMessages = {
     EdgeTitle: "{count} 条传述系统",
     NodeChains: "{count} 条传述系统",
   },
+  Keyboard: {
+    Title: "阿拉伯文键盘",
+    Space: "空格",
+    Delete: "删除字母",
+    Clear: "清空",
+    Close: "关闭",
+  },
   Search: {
     Eyebrow: "全文搜索",
     Title: "搜索圣训",
