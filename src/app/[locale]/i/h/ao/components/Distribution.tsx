@@ -1,78 +1,69 @@
 "use client";
 
 import React from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import LoadingLink from "@/components/LoadingLink";
 import { TCodeCount } from "@/dto/Islam/Hadith/ArabicOnly";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { CodeKind, useCodeLabel } from "@/app/[locale]/i/h/ao/components/useCodeLabel";
 import { cn } from "@/lib/utils";
-import { gradeInfo, GRADE_ORDER, rankInfo, Tone, TONE_FILL, typeInfo } from "@/util/Islam/Hadith/Codes";
-
-type Kind = "grade" | "type" | "rank";
+import { GRADE_ORDER, TONE_FILL } from "@/util/Islam/Hadith/Codes";
 
 type Props = {
   items: TCodeCount[];
-  kind: Kind;
+  kind: CodeKind;
   hrefFor?: (code: number) => string;
-  className?: string;
 };
 
-const Distribution: React.FC<Props> = ({ items, kind, hrefFor, className }) => {
+const positionOf = (kind: CodeKind, code: number): number =>
+  kind === "grade" ? GRADE_ORDER.indexOf(code) : code;
+
+const Distribution: React.FC<Props> = ({ items, kind, hrefFor }) => {
   const locale = useLocale();
-  const t = useTranslations("Pages.Islam.Hadith");
-  const total = items.reduce((a, b) => a + b.count, 0);
+  const labelOf = useCodeLabel(kind);
+  const total = items.reduce((sum, { count }) => sum + count, 0);
   if (total === 0) return null;
 
-  const meta = (code: number): { label: string; tone: Tone } => {
-    if (kind === "grade") {
-      const i = gradeInfo(code);
-      return { label: t(`Grades.${i.key}`), tone: i.tone };
-    }
-    if (kind === "type") {
-      const i = typeInfo(code);
-      return { label: t(`Types.${i.key}`), tone: i.tone };
-    }
-    const i = rankInfo(code);
-    return { label: t(`Ranks.${i.key}`), tone: i.tone };
-  };
-
-  const ordered =
-    kind === "grade"
-      ? [...items].sort((a, b) => GRADE_ORDER.indexOf(a.code) - GRADE_ORDER.indexOf(b.code))
-      : [...items].sort((a, b) => a.code - b.code);
+  const parts = [...items]
+    .sort((a, b) => positionOf(kind, a.code) - positionOf(kind, b.code))
+    .map(({ code, count }) => {
+      const { label, tone } = labelOf(code);
+      return {
+        code,
+        label,
+        fill: TONE_FILL[tone],
+        percent: (count / total) * 100,
+        count: count.toLocaleString(locale),
+      };
+    });
 
   return (
-    <div className={cn("flex flex-col gap-3", className)}>
+    <div className="flex flex-col gap-4">
       <div className="flex h-3 w-full overflow-hidden rounded-full bg-muted">
-        {ordered.map((i) => {
-          const m = meta(i.code);
-          const pct = (i.count / total) * 100;
-          return (
-            <Tooltip key={i.code}>
-              <TooltipTrigger asChild>
-                <div className={cn("h-full", TONE_FILL[m.tone])} style={{ width: `${pct}%` }} />
-              </TooltipTrigger>
-              <TooltipContent>
-                {m.label}: {i.count.toLocaleString(locale)} ({pct.toFixed(1)}%)
-              </TooltipContent>
-            </Tooltip>
-          );
-        })}
+        {parts.map(({ code, label, fill, percent, count }) => (
+          <Tooltip key={code}>
+            <TooltipTrigger asChild>
+              <div className={cn("h-full", fill)} style={{ width: `${percent}%` }} />
+            </TooltipTrigger>
+            <TooltipContent>
+              {label}: {count} ({percent.toFixed(1)}%)
+            </TooltipContent>
+          </Tooltip>
+        ))}
       </div>
-      <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-        {ordered.map((i) => {
-          const m = meta(i.code);
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {parts.map(({ code, label, fill, count }) => {
           const content = (
             <>
-              <span className={cn("h-2 w-2 rounded-full", TONE_FILL[m.tone])} />
-              <span>{m.label}</span>
-              <span className="tabular-nums text-muted-foreground">{i.count.toLocaleString(locale)}</span>
+              <span className={cn("h-2 w-2 rounded-full", fill)} />
+              <span>{label}</span>
+              <span className="tabular-nums text-muted-foreground">{count}</span>
             </>
           );
           return (
-            <li key={i.code}>
+            <li key={code}>
               {hrefFor ? (
-                <LoadingLink href={hrefFor(i.code)} className="flex items-center gap-1.5 hover:underline">
+                <LoadingLink href={hrefFor(code)} className="flex items-center gap-1.5 hover:underline">
                   {content}
                 </LoadingLink>
               ) : (
