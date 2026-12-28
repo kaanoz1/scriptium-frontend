@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { TIsnadGraph, TIsnadNode } from "@/dto/Islam/Hadith/ArabicOnly";
 import { rankInfo, TONE_STROKE } from "@/util/Islam/Hadith/Codes";
+import { shortName } from "@/util/Islam/Hadith/names";
 import LoadingLink from "@/components/LoadingLink";
 
 const NODE_W = 150;
@@ -115,7 +116,7 @@ const IsnadGraph: React.FC<{ graph: TIsnadGraph }> = ({ graph }) => {
           })}
           {nodes.map((n) => {
             const info = rankInfo(n.narrator.rankNo);
-            const label = n.narrator.nickname || n.narrator.name;
+            const label = shortName(n.narrator);
             return (
               <LoadingLink
                 key={n.narrator.id}
@@ -161,7 +162,7 @@ const IsnadGraph: React.FC<{ graph: TIsnadGraph }> = ({ graph }) => {
         </svg>
       </div>
       <p className="text-xs text-muted-foreground">
-        {t("Isnad.Legend", { chains: graph.chainCount.toLocaleString(locale) })}
+        {t("Isnad.Legend", { chains: graph.chainCount })}
         {graph.truncated && ` ${t("Isnad.Truncated", { min: graph.minEdgeCount })}`}
       </p>
     </div>

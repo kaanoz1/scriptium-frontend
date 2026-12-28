@@ -1,87 +1,60 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { observer } from "mobx-react-lite";
-import { usePreferences } from "@/context/PreferencesContext";
+import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { TIsnadGraph } from "@/dto/Islam/Hadith/ArabicOnly";
-import { TSerializedResponse } from "@/util/types/SerializedResponse";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
+import Disclosure from "@/app/[locale]/i/h/ao/components/Disclosure";
 import IsnadGraph from "@/app/[locale]/i/h/ao/components/IsnadGraph";
+import { LoadIsnadGraph, useIsnadGraph } from "@/app/[locale]/i/h/ao/components/useIsnadGraph";
 import SectionError from "@/util/components/Error/SectionError";
 
 type Props = {
-  title: string;
   description: string;
   graph?: TIsnadGraph | null;
-  load?: () => Promise<TSerializedResponse<TIsnadGraph>>;
+  load?: LoadIsnadGraph;
+  defaultOpen?: boolean;
 };
 
-const IsnadTree: React.FC<Props> = observer(({ title, description, graph: initial = null, load }) => {
+const IsnadTree: React.FC<Props> = ({ description, graph: initial = null, load, defaultOpen = false }) => {
   const t = useTranslations("Pages.Islam.Hadith.Isnad");
-  const prefs = usePreferences().hadithView;
-  const [graph, setGraph] = useState<TIsnadGraph | null>(initial);
-  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
-  const [attempt, setAttempt] = useState(0);
+  const { graph, hasFailed, request, retry } = useIsnadGraph(initial, load);
+  const [wasOpened, setWasOpened] = useState(defaultOpen);
 
-  const show = prefs.showIsnadTree;
-  const requested = useRef(false);
-  const mounted = useRef(true);
   useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-  useEffect(() => {
-    if (!show || graph || !load || requested.current) return;
-    requested.current = true;
-    setState("loading");
-    load().then((res) => {
-      if (!mounted.current) return;
-      if (res.ok && res.data) {
-        setGraph(res.data);
-        setState("idle");
-      } else setState("error");
-    });
-  }, [show, graph, load, attempt]);
+    if (defaultOpen) request();
+  }, [defaultOpen, request]);
 
-  const retry = () => {
-    requested.current = false;
-    setAttempt((n) => n + 1);
+  const open = () => {
+    setWasOpened(true);
+    request();
+  };
+
+  const content = () => {
+    if (graph && graph.nodes.length > 0) return <IsnadGraph graph={graph} />;
+    if (graph) return <p className="text-sm text-muted-foreground">{t("Empty")}</p>;
+    if (hasFailed) return <SectionError description={t("Error")} onRetry={retry} />;
+    return (
+      <p className="flex min-h-64 items-center justify-center text-sm text-muted-foreground">
+        {t("Loading")}
+      </p>
+    );
   };
 
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h3 className="font-semibold">{title}</h3>
+    <Disclosure
+      defaultOpen={defaultOpen}
+      title={t("Title")}
+      meta={initial ? t("NodeChains", { count: initial.chainCount }) : undefined}
+      onOpen={open}
+    >
+      {wasOpened && (
+        <div className="flex flex-col gap-4">
           <p className="text-sm text-muted-foreground">{description}</p>
+          {content()}
         </div>
-        <div className="flex items-center gap-2">
-          <Label htmlFor="isnad-tree-toggle" className="text-sm text-muted-foreground">
-            {t("Toggle")}
-          </Label>
-          <Switch id="isnad-tree-toggle" checked={show} onCheckedChange={(v) => (prefs.showIsnadTree = v)} />
-        </div>
-      </div>
-      {show &&
-        (graph ? (
-          graph.nodes.length > 0 ? (
-            <IsnadGraph graph={graph} />
-          ) : (
-            <p className="text-sm text-muted-foreground">{t("Empty")}</p>
-          )
-        ) : state === "error" ? (
-          <SectionError description={t("Error")} onRetry={retry} />
-        ) : (
-          <div className="flex h-40 items-center justify-center rounded-2xl border border-dashed border-border/60 text-sm text-muted-foreground">
-            {t("Loading")}
-          </div>
-        ))}
-    </section>
+      )}
+    </Disclosure>
   );
-});
+};
 
 export default IsnadTree;
