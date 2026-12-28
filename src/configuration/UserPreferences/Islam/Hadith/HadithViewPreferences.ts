@@ -9,7 +9,6 @@ export class HadithViewPreferences implements PreferenceStore {
 
   private _fontSize = 26;
   private _showIsnad = true;
-  private _showIsnadTree = true;
   private _highlightNarrators = true;
   private _highlightQuran = true;
 
@@ -22,8 +21,6 @@ export class HadithViewPreferences implements PreferenceStore {
     const values = saved as Record<string, unknown>;
     if (typeof values.fontSize === "number") this.fontSize = values.fontSize;
     if (typeof values.showIsnad === "boolean") this._showIsnad = values.showIsnad;
-    if (typeof values.showIsnadTree === "boolean")
-      this._showIsnadTree = values.showIsnadTree;
     if (typeof values.highlightNarrators === "boolean")
       this._highlightNarrators = values.highlightNarrators;
     if (typeof values.highlightQuran === "boolean")
@@ -34,7 +31,6 @@ export class HadithViewPreferences implements PreferenceStore {
     return {
       fontSize: this._fontSize,
       showIsnad: this._showIsnad,
-      showIsnadTree: this._showIsnadTree,
       highlightNarrators: this._highlightNarrators,
       highlightQuran: this._highlightQuran,
     };
@@ -55,13 +51,6 @@ export class HadithViewPreferences implements PreferenceStore {
   }
   set showIsnad(value: boolean) {
     this._showIsnad = value;
-  }
-
-  get showIsnadTree() {
-    return this._showIsnadTree;
-  }
-  set showIsnadTree(value: boolean) {
-    this._showIsnadTree = value;
   }
 
   get highlightNarrators() {
