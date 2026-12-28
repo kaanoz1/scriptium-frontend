@@ -12,7 +12,7 @@ import {
   LuSprout,
   LuGithub,
 } from "react-icons/lu";
-import { FaCross, FaStarAndCrescent, FaStarOfDavid } from "react-icons/fa6";
+import { ChristianityGlyph, IslamGlyph, JudaismGlyph } from "@/components/Icons/Traditions";
 import { FaDiscord, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { Info, Moon, Sparkles, Sun, Terminal } from "lucide-react";
@@ -69,7 +69,7 @@ const MobileHamburgerButton = () => {
     {
       label: ht("IslamCard.Title"),
       href: `/${locale}/i`,
-      icon: <FaStarAndCrescent size={15} />,
+      icon: <IslamGlyph size={20} />,
     },
     {
       label: it("Quran.this"),
@@ -86,12 +86,12 @@ const MobileHamburgerButton = () => {
     {
       label: ht("ChristianityCard.Title"),
       href: `/${locale}/c`,
-      icon: <FaCross size={14} />,
+      icon: <ChristianityGlyph size={20} />,
     },
     {
       label: ht("JudaismCard.Title"),
       href: `/${locale}/j`,
-      icon: <FaStarOfDavid size={14} />,
+      icon: <JudaismGlyph size={20} />,
     },
   ];
 
