@@ -16,7 +16,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t("About.Description"),
     path: `/${locale}/about`,
     locale,
-    absoluteTitle: true,
   });
 }
 

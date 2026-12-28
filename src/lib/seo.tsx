@@ -64,9 +64,38 @@ type BuildMetadataOptions = {
 export const absoluteUrl = (path: string) =>
   `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
+const LONG_DESCRIPTION_LENGTH = 5000;
+const SOCIAL_DESCRIPTION_LENGTH = 200;
+
+const LATIN_PUNCTUATION = { separator: ", ", end: ".", sentenceEnd: ". " };
+const CHINESE_PUNCTUATION = { separator: "，", end: "。", sentenceEnd: "。" };
+
+const punctuationOf = (locale: string) =>
+  asLocale(locale) === "zh" ? CHINESE_PUNCTUATION : LATIN_PUNCTUATION;
+
+const withSiteName = (description: string, locale: string): string => {
+  const text = description.trim();
+  if (text.includes(SITE_NAME)) return text;
+  return `${SITE_NAME}${punctuationOf(locale).sentenceEnd}${text}`;
+};
+
+export const longDescription = (intro: string, details: string[]): string =>
+  truncate([intro, ...details].join(" "), LONG_DESCRIPTION_LENGTH);
+
+export const listDescription = (intro: string, items: string[], locale: string): string => {
+  const { separator, end } = punctuationOf(locale);
+  let text = intro;
+  for (const [index, item] of items.entries()) {
+    const next = `${text}${index === 0 ? " " : separator}${item}`;
+    if (next.length >= LONG_DESCRIPTION_LENGTH) return `${text}…`;
+    text = next;
+  }
+  return items.length > 0 ? `${text}${end}` : text;
+};
+
 export const buildMetadata = ({
   title,
-  description,
+  description: rawDescription,
   path,
   locale,
   absoluteTitle = false,
@@ -77,6 +106,8 @@ export const buildMetadata = ({
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const alternates = localeAlternates(path, locale);
   const canonical = arabicOnly ? alternates["x-default"] : path;
+  const description = withSiteName(rawDescription, locale);
+  const socialDescription = truncate(description, SOCIAL_DESCRIPTION_LENGTH);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -89,7 +120,7 @@ export const buildMetadata = ({
       type,
       siteName: SITE_NAME,
       title: fullTitle,
-      description,
+      description: socialDescription,
       url: canonical,
       locale: OPEN_GRAPH_LOCALES[asLocale(locale)],
       alternateLocale: LOCALES.filter((l) => l !== asLocale(locale)).map((l) => OPEN_GRAPH_LOCALES[l]),
@@ -99,7 +130,7 @@ export const buildMetadata = ({
       card: "summary_large_image",
       site: TWITTER_HANDLE,
       title: fullTitle,
-      description,
+      description: socialDescription,
       images: [DEFAULT_OG_IMAGE.url],
     },
     ...(noindex && { robots: { index: false, follow: true } }),
