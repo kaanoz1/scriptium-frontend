@@ -1,69 +1,35 @@
-import {noCredentialsApiClient} from "@/lib/NoCredentialApiClient";
-import {Response} from "@/util/types/Response";
-import {EnvGuard} from "@/util/EnvGuard";
-import {logger} from "@/lib/Logger";
-import {SerializedResponseConverter} from "@/util/types/SerializedResponse";
-import {failureStatus} from "@/tool/Fetchers/failureStatus";
-import {SearchResultPlain} from "@/classes/Shared/SearchResult/Plain";
-import {TSearchResultPlain} from "@/dto/Shared/SearchResult/Plain";
+import { apiGet } from "@/tool/Fetchers/Controllers/apiGet";
+import { TPaged } from "@/dto/Islam/Hadith/ArabicOnly";
+import { TVerseMatch } from "@/dto/Islam/Quran/Verse/Match";
+import { TSearchResultPlain } from "@/dto/Shared/SearchResult/Plain";
+
+const BASE = "/api/islam/quranic";
 
 export class SearchController {
-    private static _instance: SearchController | null = null;
+  private static _instance: SearchController | null = null;
 
-    private constructor() {
-    }
+  private constructor() {}
 
-    public static getInstance(): SearchController {
-        if (!SearchController._instance) {
-            SearchController._instance = new SearchController();
-        }
-        return SearchController._instance;
-    }
+  public static getInstance(): SearchController {
+    if (!SearchController._instance) SearchController._instance = new SearchController();
+    return SearchController._instance;
+  }
 
-    public async contextSearch(query:string){
-        try {
-            const res = await noCredentialsApiClient.get<Response<TSearchResultPlain>>(`/api/islam/quranic/context-search?query=${encodeURIComponent(query)}`);
+  public contextSearch(query: string) {
+    return apiGet<TSearchResultPlain>(
+      BASE,
+      "/context-search",
+      { query },
+      "SearchController.contextSearch",
+    );
+  }
 
-            if (EnvGuard.isDevelopment)
-                logger.info("Requested to : " + res.config.url)
-
-
-            return SerializedResponseConverter.toSerializedResponse(res);
-        } catch (e) {
-
-            const fallbackData = undefined as unknown as object as TSearchResultPlain;
-
-
-            return SerializedResponseConverter.createErrorResponse<TSearchResultPlain>(
-                failureStatus(e, "SearchController.contextSearch"),
-                fallbackData
-            );
-        }
-
-    }
-
-    public async textSearch(query:string){
-        try {
-            const res = await noCredentialsApiClient.get<Response<TSearchResultPlain>>(`/api/islam/quranic/text-search?query=${encodeURIComponent(query)}`);
-
-            if (EnvGuard.isDevelopment)
-                logger.info("Requested to : " + res.config.url)
-
-
-            return SerializedResponseConverter.toSerializedResponse(res);
-        } catch (e) {
-
-            const fallbackData = undefined as unknown as object as TSearchResultPlain;
-
-
-            return SerializedResponseConverter.createErrorResponse<TSearchResultPlain>(
-                failureStatus(e, "SearchController.textSearch"),
-                fallbackData
-            );
-        }
-
-    }
-
-
-
+  public verseSearch(query: string, locale: string, page: number, pageSize: number) {
+    return apiGet<TPaged<TVerseMatch>>(
+      BASE,
+      "/verse-search",
+      { query, locale, page, pageSize },
+      "SearchController.verseSearch",
+    );
+  }
 }
