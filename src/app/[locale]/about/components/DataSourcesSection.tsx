@@ -1,13 +1,37 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Database } from "lucide-react";
 import { DataSourceCatalog } from "@/app/[locale]/about/logic/DataSourceCatalog";
 import DatasetGroupBlock from "@/app/[locale]/about/components/DatasetGroupBlock";
+import { useLocationHash } from "@/app/[locale]/about/logic/useLocationHash";
+import { prefersReducedMotion } from "@/util/media";
+import { Accordion } from "@/components/ui/accordion";
+
+const ACCORDION_SETTLE_MS = 350;
 
 const DataSourcesSection: React.FC = () => {
   const t = useTranslations("Pages.About.DataSources");
+  const hash = useLocationHash();
+  const targetGroup = DataSourceCatalog.groupOf(hash)?.key;
+  const [openGroups, setOpenGroups] = useState<string[]>([]);
+  const [handledHash, setHandledHash] = useState("");
+
+  if (hash !== handledHash) {
+    setHandledHash(hash);
+    if (targetGroup && !openGroups.includes(targetGroup)) setOpenGroups([...openGroups, targetGroup]);
+  }
+
+  useEffect(() => {
+    if (!targetGroup) return;
+    const timer = setTimeout(() => {
+      document
+        .getElementById(hash)
+        ?.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }, ACCORDION_SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [hash, targetGroup]);
 
   return (
     <section
@@ -25,11 +49,16 @@ const DataSourcesSection: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 md:gap-10">
+      <Accordion
+        type="multiple"
+        value={openGroups}
+        onValueChange={setOpenGroups}
+        className="overflow-hidden rounded-xl border border-border/60 bg-background/40"
+      >
         {DataSourceCatalog.groups.map((group) => (
-          <DatasetGroupBlock key={group.key} group={group} />
+          <DatasetGroupBlock key={group.key} group={group} highlighted={hash} />
         ))}
-      </div>
+      </Accordion>
     </section>
   );
 };

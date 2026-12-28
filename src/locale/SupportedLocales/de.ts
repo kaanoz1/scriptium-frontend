@@ -554,6 +554,7 @@ export const de: SystemLanguage = {
           Quran: "Koran",
           Hadith: "Hadith & Überlieferer",
         },
+        DatasetCount: "{count, plural, one {# Datensatz} other {# Datensätze}}",
         Datasets: {
           QuranText: {
             Title: "Korantext",

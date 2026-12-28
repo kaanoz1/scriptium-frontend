@@ -7,7 +7,7 @@ type Props = {
 };
 
 const CHIP_CLASS_NAME =
-  "inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 px-3 py-1.5 text-sm font-medium";
+  "inline-flex items-center gap-1 rounded-full border border-border/60 bg-background/70 px-2.5 py-1 text-xs font-medium";
 
 const DataSourceChip: React.FC<Props> = ({ source }) => {
   if (!source.hasLink) return <span className={CHIP_CLASS_NAME}>{source.name}</span>;
@@ -21,7 +21,7 @@ const DataSourceChip: React.FC<Props> = ({ source }) => {
     >
       {source.name}
       <ArrowUpRight
-        size={14}
+        size={12}
         className="text-muted-foreground transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
       />
     </a>

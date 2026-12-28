@@ -537,6 +537,7 @@ export const zh: SystemLanguage = {
           Quran: "古兰经",
           Hadith: "圣训与传述人",
         },
+        DatasetCount: "{count} 套数据",
         Datasets: {
           QuranText: {
             Title: "古兰经原文",

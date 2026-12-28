@@ -568,6 +568,7 @@ export const tr: SystemLanguage = {
           Quran: "Kur'an",
           Hadith: "Hadis ve Raviler",
         },
+        DatasetCount: "{count} veri kümesi",
         Datasets: {
           QuranText: {
             Title: "Kur'an metni",

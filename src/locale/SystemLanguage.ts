@@ -457,6 +457,7 @@ export type SystemLanguage = {
           Quran: string;
           Hadith: string;
         };
+        DatasetCount: string;
         Datasets: {
           QuranText: { Title: string; Description: string };
           QuranTranslations: { Title: string; Description: string };
