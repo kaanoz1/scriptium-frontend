@@ -112,7 +112,7 @@ export const enHadith = {
       "Read every narration in the original Arabic, follow each chain narrator by narrator, and see what the critics said about them.",
     GradeDistribution: "Hadiths by grade",
     BooksDescription: "{count} books, grouped by genre.",
-    BookCount: "{count} books",
+    BookCount: "{count, plural, one {# book} other {# books}}",
     TopNarrators: "Most prolific narrators",
     Explore: {
       Narrators: {
@@ -154,7 +154,7 @@ export const enHadith = {
     ChainsDescription:
       "Each chain runs from the companion at the top down to the author of the book.",
     ChainN: "Chain {n}",
-    ChainLength: "{n} narrators",
+    ChainLength: "{n, plural, one {# narrator} other {# narrators}}",
     Author: "Author",
     Origin: "Origin",
     UnknownNarrator: "Narrator not described in the source",
@@ -176,11 +176,11 @@ export const enHadith = {
     GroupDescription:
       "All chains of every narration of this hadith, merged: companions on top, book authors (dashed) at the bottom.",
     Legend:
-      "Merged from {chains} chains. Line width shows how many chains share a link; click a narrator to open their page.",
+      "Merged from {chains, plural, one {# chain} other {# chains}}. Line width shows how many chains share a link; click a narrator to open their page.",
     Truncated:
       "Links used by fewer than {min} chains are hidden to keep the tree readable.",
-    EdgeTitle: "{count} chains",
-    NodeChains: "{count} chains",
+    EdgeTitle: "{count, plural, one {# chain} other {# chains}}",
+    NodeChains: "{count, plural, one {# chain} other {# chains}}",
   },
   Keyboard: {
     Title: "Arabic keyboard",
@@ -250,8 +250,8 @@ export const enHadith = {
     Description:
       "Everyone who appears in a chain, with their grade, dates and the hadiths they transmitted.",
     SearchPlaceholder: "Name or kunya, e.g. أبو هريرة",
-    Found: "{count} narrators",
-    HadithCount: "{count} hadiths",
+    Found: "{count, plural, one {# narrator} other {# narrators}}",
+    HadithCount: "{count, plural, one {# hadith} other {# hadiths}}",
   },
   Narrator: {
     Born: "Born",
@@ -288,8 +288,8 @@ export const enHadith = {
       "The scholars whose judgements on narrators decide how chains are graded.",
     FilterPlaceholder: "Filter by name…",
     Sort: { Statements: "Most statements", Death: "Earliest first" },
-    Count: "{count} scholars",
-    StatementCount: "{count} statements",
+    Count: "{count, plural, one {# scholar} other {# scholars}}",
+    StatementCount: "{count, plural, one {# statement} other {# statements}}",
   },
   Scholar: {
     Statements: "Statements",
@@ -301,9 +301,9 @@ export const enHadith = {
     Title: "Subjects",
     Description:
       "A tree of subjects, from broad themes down to individual reports.",
-    LinkedGroup: "Hadith on this subject · {count} narrations",
-    Subtopics: "{count} entries",
-    Narrations: "{count} narrations",
+    LinkedGroup: "Hadith on this subject · {count, plural, one {# narration} other {# narrations}}",
+    Subtopics: "{count, plural, one {# entry} other {# entries}}",
+    Narrations: "{count, plural, one {# narration} other {# narrations}}",
   },
   Group: {
     Breadcrumb: "Narrations",

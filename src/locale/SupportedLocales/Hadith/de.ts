@@ -112,7 +112,7 @@ export const deHadith: HadithMessages = {
       "Lesen Sie jede Überlieferung im arabischen Original, verfolgen Sie jede Kette Überlieferer für Überlieferer und sehen Sie, was die Kritiker über sie sagten.",
     GradeDistribution: "Hadithe nach Bewertung",
     BooksDescription: "{count} Bücher, nach Gattung gruppiert.",
-    BookCount: "{count} Bücher",
+    BookCount: "{count, plural, one {# Buch} other {# Bücher}}",
     TopNarrators: "Die produktivsten Überlieferer",
     Explore: {
       Narrators: {
@@ -154,7 +154,7 @@ export const deHadith: HadithMessages = {
     ChainsDescription:
       "Jede Kette verläuft vom Gefährten an der Spitze hinunter bis zum Verfasser des Buches.",
     ChainN: "Kette {n}",
-    ChainLength: "{n} Überlieferer",
+    ChainLength: "{n, number} Überlieferer",
     Author: "Verfasser",
     Origin: "Ursprung",
     UnknownNarrator: "Überlieferer in der Quelle nicht beschrieben",
@@ -175,11 +175,11 @@ export const deHadith: HadithMessages = {
     GroupDescription:
       "Alle Ketten aller Überlieferungen dieses Hadith, zusammengeführt: oben die Gefährten, unten (gestrichelt) die Verfasser der Bücher.",
     Legend:
-      "Aus {chains} Ketten zusammengeführt. Die Linienstärke zeigt, wie viele Ketten eine Verbindung teilen; ein Klick auf einen Überlieferer öffnet seine Seite.",
+      "Aus {chains, plural, one {# Kette} other {# Ketten}} zusammengeführt. Die Linienstärke zeigt, wie viele Ketten eine Verbindung teilen; ein Klick auf einen Überlieferer öffnet seine Seite.",
     Truncated:
       "Verbindungen, die von weniger als {min} Ketten genutzt werden, sind ausgeblendet, damit der Baum lesbar bleibt.",
-    EdgeTitle: "{count} Ketten",
-    NodeChains: "{count} Ketten",
+    EdgeTitle: "{count, plural, one {# Kette} other {# Ketten}}",
+    NodeChains: "{count, plural, one {# Kette} other {# Ketten}}",
   },
   Keyboard: {
     Title: "Arabische Tastatur",
@@ -248,8 +248,8 @@ export const deHadith: HadithMessages = {
     Description:
       "Alle, die in einer Kette vorkommen, mit Rang, Lebensdaten und den Hadithen, die sie weitergegeben haben.",
     SearchPlaceholder: "Name oder Kunya, z. B. أبو هريرة",
-    Found: "{count} Überlieferer",
-    HadithCount: "{count} Hadithe",
+    Found: "{count, number} Überlieferer",
+    HadithCount: "{count, plural, one {# Hadith} other {# Hadithe}}",
   },
   Narrator: {
     Born: "Geboren",
@@ -284,8 +284,8 @@ export const deHadith: HadithMessages = {
       "Die Gelehrten, deren Urteile über die Überlieferer darüber entscheiden, wie die Ketten bewertet werden.",
     FilterPlaceholder: "Nach Namen filtern …",
     Sort: { Statements: "Meiste Urteile", Death: "Früheste zuerst" },
-    Count: "{count} Gelehrte",
-    StatementCount: "{count} Urteile",
+    Count: "{count, plural, one {# Gelehrter} other {# Gelehrte}}",
+    StatementCount: "{count, plural, one {# Urteil} other {# Urteile}}",
   },
   Scholar: {
     Statements: "Urteile",
@@ -295,9 +295,9 @@ export const deHadith: HadithMessages = {
     Eyebrow: "Themenverzeichnis",
     Title: "Themen",
     Description: "Ein Baum der Themen, von großen Bereichen bis hin zu einzelnen Berichten.",
-    LinkedGroup: "Hadith zu diesem Thema · {count} Überlieferungen",
-    Subtopics: "{count} Einträge",
-    Narrations: "{count} Überlieferungen",
+    LinkedGroup: "Hadith zu diesem Thema · {count, plural, one {# Überlieferung} other {# Überlieferungen}}",
+    Subtopics: "{count, plural, one {# Eintrag} other {# Einträge}}",
+    Narrations: "{count, plural, one {# Überlieferung} other {# Überlieferungen}}",
   },
   Group: {
     Breadcrumb: "Überlieferungen",
