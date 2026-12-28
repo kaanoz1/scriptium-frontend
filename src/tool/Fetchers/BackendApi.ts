@@ -5,6 +5,7 @@ import {SearchController} from "@/tool/Fetchers/Controllers/Search";
 import {TranslationController} from "@/tool/Fetchers/Controllers/Translation";
 import {HadithArabicOnlyController} from "@/tool/Fetchers/Controllers/HadithArabicOnly";
 import {JarhTadilArabicOnlyController} from "@/tool/Fetchers/Controllers/JarhTadilArabicOnly";
+import {StatisticsController} from "@/tool/Fetchers/Controllers/Statistics";
 
 export class BackendApi {
     public static ChapterController = ChapterController.getInstance();
@@ -14,6 +15,7 @@ export class BackendApi {
     public static TranslationController = TranslationController.getInstance();
     public static HadithArabicOnlyController = HadithArabicOnlyController.getInstance();
     public static JarhTadilArabicOnlyController = JarhTadilArabicOnlyController.getInstance();
+    public static StatisticsController = StatisticsController.getInstance();
 
     // noinspection JSUnusedLocalSymbols
     private constructor() {
