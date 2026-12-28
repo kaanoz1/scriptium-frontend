@@ -5,35 +5,45 @@ import { useLocale, useTranslations } from "next-intl";
 import { TScholarPlain } from "@/dto/Islam/Hadith/ArabicOnly";
 import PageShell from "@/components/Page/PageShell";
 import PageHeader from "@/components/Page/PageHeader";
-import LoadingLink from "@/components/LoadingLink";
 import { Button } from "@/components/ui/button";
 import JarhTadilBreadcrumbs from "@/app/[locale]/i/jt/ao/components/Breadcrumbs";
-import { cn } from "@/lib/utils";
+import FilterInput from "@/app/[locale]/i/h/ao/components/FilterInput";
+import PersonRow from "@/app/[locale]/i/h/ao/components/PersonRow";
+import { hijri } from "@/util/Islam/Hadith/Codes";
 import { normalizeArabic } from "@/util/Islam/Hadith/normalizeArabic";
 
-type Sort = "statements" | "death";
+const SORTS = ["Statements", "Death"] as const;
+type Sort = (typeof SORTS)[number];
 
-const STEP = 90;
+const STEP = 40;
+const UNKNOWN_YEAR = 9999;
+
+const byDeathYear = (a: TScholarPlain, b: TScholarPlain) =>
+  (a.deathYear || UNKNOWN_YEAR) - (b.deathYear || UNKNOWN_YEAR);
 
 const Main: React.FC<{ scholars: TScholarPlain[] }> = ({ scholars }) => {
   const locale = useLocale();
   const t = useTranslations("Pages.Islam.Hadith");
   const [filter, setFilter] = useState("");
-  const [sort, setSort] = useState<Sort>("statements");
+  const [sort, setSort] = useState<Sort>("Statements");
   const [limit, setLimit] = useState(STEP);
 
   const indexed = useMemo(
-    () => scholars.map((s) => ({ s, key: normalizeArabic(`${s.knownAs} ${s.name}`) })),
+    () =>
+      scholars.map((scholar) => ({
+        scholar,
+        key: normalizeArabic(`${scholar.knownAs} ${scholar.name}`),
+      })),
     [scholars],
   );
   const shown = useMemo(() => {
-    const f = normalizeArabic(filter);
-    const list = indexed.filter((x) => !f || x.key.includes(f)).map((x) => x.s);
-    return sort === "death" ? [...list].sort((a, b) => (a.deathYear || 9999) - (b.deathYear || 9999)) : list;
+    const needle = normalizeArabic(filter);
+    const found = indexed.filter(({ key }) => key.includes(needle)).map(({ scholar }) => scholar);
+    return sort === "Death" ? found.sort(byDeathYear) : found;
   }, [indexed, filter, sort]);
 
   return (
-    <PageShell size="xl">
+    <PageShell size="md">
       <JarhTadilBreadcrumbs items={[{ label: t("Common.Scholars") }]} />
       <PageHeader
         eyebrow={t("Scholars.Eyebrow")}
@@ -42,56 +52,64 @@ const Main: React.FC<{ scholars: TScholarPlain[] }> = ({ scholars }) => {
         nativeClassName="font-arabic"
         description={t("Scholars.Description")}
       />
-      <div className="flex flex-wrap items-center gap-3">
-        <input
-          type="search"
-          dir="rtl"
+      <div className="flex flex-col">
+        <FilterInput
           value={filter}
-          onChange={(e) => {
-            setFilter(e.target.value);
+          onChange={(value) => {
+            setFilter(value);
             setLimit(STEP);
           }}
-          placeholder={t("Scholars.FilterPlaceholder")}
-          aria-label={t("Scholars.FilterPlaceholder")}
-          className="h-10 min-w-0 flex-1 rounded-xl border border-border/60 bg-background/80 px-3 font-arabic text-lg outline-none focus:border-foreground/30"
+          label={t("Scholars.FilterPlaceholder")}
         />
-        <div className="flex gap-1.5 text-xs">
-          {(["statements", "death"] as Sort[]).map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => setSort(s)}
-              className={cn("rounded-full border px-3 py-1.5", sort === s ? "border-foreground/30 bg-foreground text-background" : "border-border/60 hover:bg-muted")}
-            >
-              {t(`Scholars.Sort.${s === "statements" ? "Statements" : "Death"}`)}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-border/60 py-4 text-sm">
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            {SORTS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={sort === s}
+                onClick={() => setSort(s)}
+                className={
+                  sort === s
+                    ? "font-medium underline underline-offset-4"
+                    : "text-muted-foreground hover:text-foreground"
+                }
+              >
+                {t(`Scholars.Sort.${s}`)}
+              </button>
+            ))}
+          </div>
+          <span className="tabular-nums text-muted-foreground">
+            {t("Scholars.Count", { count: shown.length })}
+          </span>
         </div>
+        <ul className="flex flex-col divide-y divide-border/60">
+          {shown.slice(0, limit).map((s) => {
+            const died = hijri(s.deathYear, t("Common.AH"));
+            return (
+              <li key={s.id}>
+                <PersonRow
+                  href={`/${locale}/i/jt/ao/scholar/${s.id}`}
+                  name={s.knownAs}
+                  fullName={s.name !== s.knownAs ? s.name : undefined}
+                  facts={[
+                    died && t("Common.DiedIn", { year: died }),
+                    t("Scholars.StatementCount", { count: s.statementCount }),
+                  ]}
+                />
+              </li>
+            );
+          })}
+        </ul>
+        {shown.length === 0 && (
+          <p className="py-16 text-center text-muted-foreground">{t("Common.NoResults")}</p>
+        )}
+        {shown.length > limit && (
+          <Button variant="ghost" onClick={() => setLimit((l) => l + STEP)} className="mt-6 self-center">
+            {t("Common.LoadMore", { shown: limit, total: shown.length })}
+          </Button>
+        )}
       </div>
-      <p className="text-sm text-muted-foreground tabular-nums">{t("Scholars.Count", { count: shown.length.toLocaleString(locale) })}</p>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.slice(0, limit).map((s) => (
-          <LoadingLink
-            key={s.id}
-            href={`/${locale}/i/jt/ao/scholar/${s.id}`}
-            className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card/60 p-4 transition-colors hover:bg-card"
-          >
-            <span className="flex shrink-0 flex-col items-start text-xs tabular-nums text-muted-foreground">
-              <span>{t("Scholars.StatementCount", { count: s.statementCount.toLocaleString(locale) })}</span>
-              {s.deathYear > 0 && <span>{t("Common.DiedIn", { year: `${s.deathYear} ${t("Common.AH")}` })}</span>}
-            </span>
-            <span dir="rtl" className="flex min-w-0 flex-col items-start">
-              <span className="font-arabic truncate text-xl">{s.knownAs}</span>
-              <span className="font-arabic line-clamp-1 text-sm text-muted-foreground">{s.name}</span>
-            </span>
-          </LoadingLink>
-        ))}
-      </div>
-      {shown.length > limit && (
-        <Button variant="outline" onClick={() => setLimit((l) => l + STEP)} className="self-center">
-          {t("Common.LoadMore", { shown: limit, total: shown.length })}
-        </Button>
-      )}
     </PageShell>
   );
 };
