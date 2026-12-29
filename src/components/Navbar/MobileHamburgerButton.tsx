@@ -31,7 +31,7 @@ import LoadingLink from "@/components/LoadingLink";
 import StatisticsCustomSvgIcon from "./StatisticsCustomSvgIcon";
 import ScriptiumText from "@/components/Navbar/ScriptiumText";
 import { Theme, useTheme } from "@/hooks/useTheme";
-import { LOCALES } from "@/locale/config";
+import { Locale } from "@/locale/config";
 import { LOCALE_NAMES } from "@/locale/names";
 import LanguageLink from "@/components/Navbar/LanguageLink";
 import { ClientUtils } from "@/util/ClientUtils";
@@ -53,7 +53,7 @@ const SectionTitle: React.FC<{ children: React.ReactNode }> = ({
   </h4>
 );
 
-const MobileHamburgerButton = () => {
+const MobileHamburgerButton = ({ languages }: { languages: Locale[] }) => {
   const locale = useLocale();
   const pathname = usePathname();
   const [theme, setTheme] = useTheme();
@@ -289,7 +289,7 @@ const MobileHamburgerButton = () => {
             <section>
               <SectionTitle>{t("Language")}</SectionTitle>
               <div className="flex flex-wrap gap-1.5">
-                {LOCALES.map((key) => {
+                {languages.map((key) => {
                   const info = LOCALE_NAMES[key];
                   const selected = key === locale;
                   return (

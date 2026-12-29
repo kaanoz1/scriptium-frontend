@@ -6,8 +6,13 @@ import SearchBar from "@/components/Navbar/SearchBar";
 import ScriptiumBrand from "@/components/Navbar/ScriptiumBrand";
 import {usePathname} from "@/navigation";
 import MobileHamburgerButton from "@/components/Navbar/MobileHamburgerButton";
+import {Locale} from "@/locale/config";
 
-const Navbar: React.FC = () => {
+type Props = {
+    languages: Locale[];
+};
+
+const Navbar: React.FC<Props> = ({languages}) => {
 
     const pathname = usePathname();
     const isHomePage = pathname === "/";
@@ -64,11 +69,11 @@ const Navbar: React.FC = () => {
 
                 <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                     <div className="hidden md:flex items-center">
-                        <NavbarButtons/>
+                        <NavbarButtons languages={languages}/>
                     </div>
 
                     <div className="flex md:hidden items-center">
-                        <MobileHamburgerButton/>
+                        <MobileHamburgerButton languages={languages}/>
                     </div>
                 </div>
             </div>

@@ -18,8 +18,9 @@ import DocumentationMenuContent from "@/components/Navbar/DocumentationMenuConte
 import { useLocale } from "use-intl";
 import { useTranslations } from "next-intl";
 import LoadingLink from "../LoadingLink";
+import { Locale } from "@/locale/config";
 
-const NavbarButtons = () => {
+const NavbarButtons = ({ languages }: { languages: Locale[] }) => {
   const locale = useLocale();
   const t = useTranslations("Navbar.Buttons");
 
@@ -56,7 +57,7 @@ const NavbarButtons = () => {
             <span className="sr-only">{t("LanguageChange.Header")}</span>
           </NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ChangeLanguageMenuContent />
+            <ChangeLanguageMenuContent languages={languages} />
           </NavigationMenuContent>
         </NavigationMenuItem>
 

@@ -1,4 +1,4 @@
-import {LOCALES} from "@/locale/config";
+import {Locale} from "@/locale/config";
 import {LOCALE_NAMES} from "@/locale/names";
 import {FiCheck} from "react-icons/fi";
 import {Sparkles} from "lucide-react";
@@ -6,7 +6,7 @@ import {useTranslations} from "next-intl";
 import {useLocale} from "use-intl";
 import LanguageLink from "@/components/Navbar/LanguageLink";
 
-const ChangeLanguageMenuContent = () => {
+const ChangeLanguageMenuContent = ({languages}: {languages: Locale[]}) => {
     const t = useTranslations("Navbar.Buttons.LanguageChange")
 
     const locale = useLocale();
@@ -29,7 +29,7 @@ const ChangeLanguageMenuContent = () => {
         </div>
 
         <ul className="flex flex-col gap-1">
-            {LOCALES.map((localeKey) => {
+            {languages.map((localeKey) => {
                 const localeInfo = LOCALE_NAMES[localeKey];
                 const isSelected = locale === localeKey;
 

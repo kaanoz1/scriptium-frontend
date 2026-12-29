@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar/Navbar";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getTranslationsOrEmpty } from "@/tool/Fetchers/quranRequests";
 import {
@@ -17,6 +17,7 @@ import {
 } from "@/configuration/UserPreferences/PreferencesSnapshot";
 import Footer from "@/components/Footer/Footer";
 import { metadataMessages } from "@/lib/seo";
+import { browserLocale, languageMenuOrder } from "@/locale/browserLocale";
 import {
   DEFAULT_LOCALE,
   HREFLANGS,
@@ -133,14 +134,19 @@ export default async function RootLayout({
 
   if (!isLocale(locale)) notFound();
 
-  const [messages, cookieStore, translations] = await Promise.all([
+  const [messages, cookieStore, requestHeaders, translations] = await Promise.all([
     getMessages({ locale }),
     cookies(),
+    headers(),
     getTranslationsOrEmpty(),
   ]);
   const clientMessages = { ...messages, Metadata: undefined };
   const preferences = parsePreferencesSnapshot(
     cookieStore.get(PREFERENCES_COOKIE)?.value,
+  );
+
+  const languages = languageMenuOrder(
+    browserLocale(requestHeaders.get("accept-language")),
   );
 
   return (
@@ -160,7 +166,7 @@ export default async function RootLayout({
       >
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <Providers preferences={preferences} translations={translations}>
-            <Navbar />
+            <Navbar languages={languages} />
             {children}
             <Footer />
           </Providers>
