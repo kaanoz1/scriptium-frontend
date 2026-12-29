@@ -7,7 +7,6 @@ import PageShell from "@/components/Page/PageShell";
 import ArabicText from "@/app/[locale]/i/h/ao/components/ArabicText";
 import HadithBreadcrumbs from "@/app/[locale]/i/h/ao/components/Breadcrumbs";
 import Section from "@/app/[locale]/i/h/ao/components/Section";
-import Disclosure, { DisclosureGroup } from "@/app/[locale]/i/h/ao/components/Disclosure";
 import VerdictNote from "@/app/[locale]/i/h/ao/components/VerdictNote";
 import Distribution from "@/app/[locale]/i/h/ao/components/Distribution";
 import EntityHeader from "@/app/[locale]/i/h/ao/components/EntityHeader";
@@ -65,18 +64,16 @@ const Main: React.FC<Props> = ({ book, hadiths }) => {
 
       <EntityHeader eyebrow={book.category.name} title={book.name} subtitle={authorWithDeathYear(book)} />
 
+      <Section title={t("Book.About")}>
+        <AboutBook book={book} />
+      </Section>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div className="min-w-0 flex-1">
           <SearchForm compact keep={{ book: String(book.id) }} placeholder={t("Book.SearchInBook")} />
         </div>
         <NumberJump book={book} />
       </div>
-
-      <DisclosureGroup>
-        <Disclosure title={t("Book.About")}>
-          <AboutBook book={book} />
-        </Disclosure>
-      </DisclosureGroup>
 
       <Section id={ANCHOR} title={t("Common.Hadiths")}>
         <HadithList
