@@ -1,5 +1,4 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { DEFAULT_LOCALE, LOCALES } from "@/locale/config";
 
@@ -12,6 +11,15 @@ const intlMiddleware = createMiddleware({
 const isTestRoute = (pathname: string) =>
   new RegExp(`^/((${LOCALES.join("|")})/)?test(/|$)`).test(pathname);
 
+const withPlainChinese = (request: NextRequest) => {
+  const accepted = request.headers.get("accept-language");
+  if (!accepted) return request;
+
+  const headers = new Headers(request.headers);
+  headers.set("accept-language", accepted.replace(/\bzh-[\w-]+/gi, "zh"));
+  return new NextRequest(request, { headers });
+};
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -23,7 +31,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  return intlMiddleware(request);
+  return intlMiddleware(withPlainChinese(request));
 }
 
 // noinspection JSUnusedGlobalSymbols
